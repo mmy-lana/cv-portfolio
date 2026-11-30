@@ -31,7 +31,9 @@
 
   <app-theme-nav class="print:hidden z-30 relative" />
 
-  <div
+  <main
+    id="main-content"
+    tabindex="-1"
     class="px-4 sm:px-6 md:px-16 py-12 sm:py-20 space-y-16 sm:space-y-24 min-h-screen relative z-10"
   >
     <!-- ABOUT -->
@@ -390,36 +392,6 @@
         </a>
 
         <a
-          [href]="'tel:' + ('contact.phone' | translate)"
-          (mousemove)="onMouseMove($event)"
-          class="flex items-center space-x-4 p-6 glass-card glass-spotlight rounded-2xl transition-all min-h-[88px]"
-          [class.bg-white/70]="!themeService.isDarkMode()"
-          [class.border-white/80]="!themeService.isDarkMode()"
-        >
-          <app-cv-icon
-            name="phone"
-            class="text-cyan-600 dark:text-cyan-400 shrink-0"
-            size="w-6 h-6"
-          />
-          <div class="overflow-hidden min-w-0 flex-1">
-            <p
-              class="text-xs font-bold uppercase tracking-wider"
-              [class.text-slate-600]="!themeService.isDarkMode()"
-              [class.text-slate-400]="themeService.isDarkMode()"
-            >
-              Phone
-            </p>
-            <p
-              class="text-sm font-bold truncate"
-              [class.text-slate-900]="!themeService.isDarkMode()"
-              [class.text-white]="themeService.isDarkMode()"
-            >
-              {{ 'contact.phone' | translate }}
-            </p>
-          </div>
-        </a>
-
-        <a
           [href]="'https://' + ('contact.linkedin' | translate)"
           target="_blank"
           rel="noopener noreferrer"
@@ -452,5 +424,5 @@
         </a>
       </div>
     </section>
-  </div>
+  </main>
 </div>

@@ -7,7 +7,9 @@
     type="button"
     (click)="openDevModal()"
     title="Click to view Developer Dossier"
-    aria-label="Open developer dossier"
+    [attr.aria-label]="
+      'mmylana ' + ('about.name' | translate) + ' — ' + ('actions.open_dossier' | translate)
+    "
     class="flex items-center space-x-3 cursor-pointer group p-1.5 -ml-1.5 me-0 rounded-2xl transition-all duration-200 hover:bg-white/5 active:scale-95 text-left"
   >
     <app-cv-logo size="w-9 h-9 shadow-md group-hover:scale-110 transition-transform" />
@@ -45,7 +47,7 @@
         [class.hover:text-slate-900]="!themeService.isDarkMode()"
       >
         <app-cv-icon name="arrow-left" size="w-3.5 h-3.5" />
-        <span>{{ 'actions.all_themes' | translate }}</span>
+        <span>{{ 'actions.back_to_cv' | translate }}</span>
       </button>
     }
     <app-theme-mode-toggle />

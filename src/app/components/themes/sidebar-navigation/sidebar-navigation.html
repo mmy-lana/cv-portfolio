@@ -1,3 +1,11 @@
+<!-- SKIP LINK (WCAG 2.4.1): first focusable element — this theme does not use app-theme-nav -->
+<a
+  href="#main-content"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-xl focus:text-sm focus:font-bold focus:bg-blue-600 focus:text-white"
+>
+  Skip to content
+</a>
+
 <div
   class="theme-wrapper flex min-h-screen font-sans transition-colors duration-300"
   [class.bg-[#0f172a]]="themeService.isDarkMode()"
@@ -24,6 +32,8 @@
 
   <!-- MAIN DASHBOARD WORKSPACE PANE -->
   <main
+    id="main-content"
+    tabindex="-1"
     class="flex-1 pt-20 pb-12 md:pt-0 md:pb-8 px-4 md:px-12 space-y-12 transition-all duration-300 min-h-screen"
     [class.md:ml-64]="!isCollapsed()"
     [class.md:ml-20]="isCollapsed()"
@@ -425,29 +435,6 @@
               [attr.title]="'contact.email' | translate"
             >
               {{ 'contact.email' | translate }}
-            </p>
-          </div>
-        </a>
-
-        <a
-          [href]="'tel:' + ('contact.phone' | translate)"
-          class="dashboard-card p-6 rounded-2xl flex items-center space-x-4 min-h-[88px]"
-        >
-          <app-cv-icon name="phone" class="text-blue-500 shrink-0" size="w-6 h-6" />
-          <div class="overflow-hidden min-w-0 flex-1">
-            <p
-              class="text-[10px] font-bold uppercase"
-              [class.text-slate-400]="themeService.isDarkMode()"
-              [class.text-slate-500]="!themeService.isDarkMode()"
-            >
-              Phone
-            </p>
-            <p
-              class="text-sm font-bold truncate"
-              [class.text-white]="themeService.isDarkMode()"
-              [class.text-slate-800]="!themeService.isDarkMode()"
-            >
-              {{ 'contact.phone' | translate }}
             </p>
           </div>
         </a>

@@ -20,6 +20,8 @@
   />
 
   <main
+    id="main-content"
+    tabindex="-1"
     class="flex-1 min-h-0 w-full max-w-5xl mx-auto px-2 sm:px-4 md:px-8 py-2 sm:py-4 md:py-6 flex flex-col relative z-10"
   >
     <h1 class="sr-only">{{ 'about.name' | translate }} — {{ 'about.title' | translate }}</h1>
@@ -413,14 +415,7 @@
                       >{{ 'about.email' | translate }}</a
                     >
                   </p>
-                  <p>
-                    PHONE:
-                    <a
-                      [href]="'tel:' + ('about.phone' | translate)"
-                      class="underline font-bold hover:bg-[#003399] hover:text-white dark:hover:bg-[#00ff66] dark:hover:text-black px-1"
-                      >{{ 'about.phone' | translate }}</a
-                    >
-                  </p>
+                  <p>PHONE:</p>
                   <p>
                     LINKEDIN:
                     <a
