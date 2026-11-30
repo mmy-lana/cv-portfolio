@@ -1,8 +1,13 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+// Route matrix for the axe scans. `/` is the CV homepage (DECISIONS.md D-050),
+// `/themes` is the theme gallery and `/projects` is the project destination (D-052);
+// the nine original theme routes are unchanged. Coverage grows, never shrinks.
 const themeRoutes = [
   '/',
+  '/themes',
+  '/projects',
   '/minimalist',
   '/cyberpunk',
   '/glassmorphism',
@@ -75,9 +80,25 @@ async function renderFullPage(
 
   // (4) Let lazy chunks and translation fetches settle before measuring.
   await page.waitForLoadState('networkidle');
+
+  // (5) Settle every *finite* entrance animation. Scrolling the document triggers the
+  //     scroll-reveal transitions (opacity 0 -> 1); a text node measured mid-fade is a
+  //     lighter colour than its final one and produces phantom colour-contrast failures
+  //     that disappear on the next run. Infinite loops (e.g. the teaser status dot) never
+  //     finish, so they are excluded — they animate opacity of a decorative element only.
+  await page.waitForFunction(
+    () =>
+      document.getAnimations().every((animation) => {
+        const timing = animation.effect?.getComputedTiming();
+        if (timing?.iterations === Infinity) return true;
+        return animation.playState !== 'running';
+      }),
+    undefined,
+    { timeout: 10_000 },
+  );
 }
 
-test.describe('Accessibility & Readability Audit across All 9 Themes', () => {
+test.describe('Accessibility & Readability Audit across the 12-route matrix (CV, gallery, projects, 9 themes)', () => {
   for (const state of scanStates) {
     for (const route of themeRoutes) {
       test(`Route "${route}"${state.titleSuffix} should pass WCAG 2.1 AA accessibility checks`, async ({
@@ -247,8 +268,14 @@ test.describe('Batch A2 targeted regressions (naming, contrast, document languag
       .first()
       .click();
     await expect.poll(() => page.evaluate(() => document.documentElement.lang)).toBe('id');
+    // `availability.title` is the section heading on the CV homepage and differs per locale
+    // ("Availability" / "Ketersediaan" / "Kasadiaan"), so it proves the switch actually
+    // re-rendered copy rather than only flipping the lang attribute. The heading is
+    // uppercased by CSS, and innerText reflects text-transform, so compare case-insensitively.
     await expect
-      .poll(async () => (await page.locator('body').innerText()).includes('Katalog'))
+      .poll(async () =>
+        (await page.locator('body').innerText()).toLowerCase().includes('ketersediaan'),
+      )
       .toBe(true);
 
     await page.locator('app-language-toggle button').first().click();
@@ -267,4 +294,120 @@ test.describe('Batch A2 targeted regressions (naming, contrast, document languag
       .click();
     await expect.poll(() => page.evaluate(() => document.documentElement.lang)).toBe('en');
   });
+});
+
+// ---------------------------------------------------------------------------
+// Batch B targeted regressions: skip-link resolution (WCAG 2.4.1) and
+// label-in-name (WCAG 2.5.3).
+//
+// Both were verified broken on the shipped build while the axe suite stayed green:
+// axe's `skip-link` rule checks focusability, not target resolution, and no axe rule
+// in the configured tag set implements 2.5.3. These assertions close both blind spots.
+// ---------------------------------------------------------------------------
+
+type InteractiveLabelSample = {
+  tag: string;
+  ariaLabel: string;
+  visibleText: string;
+};
+
+/** First skip link in DOM order (it must be the first focusable element on every route). */
+async function firstSkipLink(page: Page) {
+  return page.evaluate(() => {
+    const link = document.querySelector<HTMLAnchorElement>('a[href^="#"]');
+    if (!link) return null;
+    return {
+      href: link.getAttribute('href') ?? '',
+      text: (link.textContent ?? '').trim(),
+      isFirstInBody:
+        link === document.body.querySelector('a, button, [tabindex]:not([tabindex="-1"])'),
+    };
+  });
+}
+
+/** Resolve the skip-link target the way a browser would on activation. */
+async function skipLinkTarget(page: Page, href: string) {
+  return page.evaluate((hash) => {
+    if (!hash || hash === '#') return null;
+    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!target) return null;
+    const rect = target.getBoundingClientRect();
+    return {
+      tag: target.tagName,
+      tabindex: target.getAttribute('tabindex'),
+      rendered: rect.width > 0 && rect.height > 0,
+    };
+  }, href);
+}
+
+/**
+ * Collect interactive controls that expose an `aria-label` and also render visible text.
+ * WCAG 2.5.3 (Label in Name) requires the accessible name to contain that visible text.
+ * Icon-only controls (empty visible text) are out of scope by design — their aria-label
+ * is their only name and is governed by 4.1.2 instead.
+ */
+async function collectInteractiveLabels(page: Page): Promise<InteractiveLabelSample[]> {
+  return page.evaluate(() => {
+    const selector = [
+      'a',
+      'button',
+      '[role="button"]',
+      '[role="switch"]',
+      '[role="menuitem"]',
+      '[role="tab"]',
+      'input',
+      'select',
+      'textarea',
+    ].join(',');
+    const normalize = (value: string) => value.replace(/\s+/g, ' ').trim();
+    const out: InteractiveLabelSample[] = [];
+    for (const el of Array.from(document.querySelectorAll<HTMLElement>(selector))) {
+      const ariaLabel = normalize(el.getAttribute('aria-label') ?? '');
+      if (!ariaLabel) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) continue;
+      const style = getComputedStyle(el);
+      if (style.visibility === 'hidden' || style.display === 'none') continue;
+      // innerText honours CSS: `hidden sm:inline` labels are excluded at narrow widths,
+      // which is exactly when they are not part of the visible label.
+      const visibleText = normalize(el.innerText ?? '');
+      if (!visibleText) continue;
+      out.push({ tag: el.tagName, ariaLabel, visibleText });
+    }
+    return out;
+  });
+}
+
+test.describe('Batch B: skip-link targets resolve and label-in-name holds', () => {
+  for (const route of themeRoutes) {
+    test(`skip link on "${route}" points at an existing, focusable target`, async ({ page }) => {
+      await renderFullPage(page, route, {});
+
+      const skipLink = await firstSkipLink(page);
+      expect(skipLink, `route "${route}" renders no skip link at all`).not.toBeNull();
+      expect(skipLink!.href).toBe('#main-content');
+      expect(skipLink!.isFirstInBody, 'skip link must be the first focusable element').toBe(true);
+
+      const target = await skipLinkTarget(page, skipLink!.href);
+      expect(target, `route "${route}" has no element with id "main-content"`).not.toBeNull();
+      expect(target!.rendered).toBe(true);
+      // tabindex="-1" is what actually moves screen-reader focus on activation.
+      expect(target!.tabindex, 'skip target must be programmatically focusable').toBe('-1');
+    });
+
+    test(`every labelled control on "${route}" satisfies WCAG 2.5.3`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await renderFullPage(page, route, {});
+
+      const samples = await collectInteractiveLabels(page);
+      for (const sample of samples) {
+        const name = sample.ariaLabel.toLowerCase();
+        const visible = sample.visibleText.toLowerCase();
+        expect(
+          name.includes(visible),
+          `<${sample.tag.toLowerCase()}> aria-label "${sample.ariaLabel}" does not contain its visible text "${sample.visibleText}"`,
+        ).toBe(true);
+      }
+    });
+  }
 });
