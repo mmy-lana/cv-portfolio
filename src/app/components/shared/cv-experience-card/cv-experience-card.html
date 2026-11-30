@@ -1,6 +1,7 @@
 <div
   class="group relative overflow-hidden transition-all duration-300"
-  [class.p-6]="layoutVariant !== 'retro'"
+  [class.p-6]="layoutVariant === 'cyber'"
+  [class.p-5]="layoutVariant === 'clean'"
   [class.bg-transparent]="layoutVariant === 'clean'"
   [class.border-0]="layoutVariant === 'clean'"
   [class.bg-[#0b0518]/80]="layoutVariant === 'cyber'"
@@ -17,7 +18,7 @@
   [class.hover:shadow-[0_0_20px_rgba(0,240,255,0.15)]]="layoutVariant === 'cyber'"
 >
   <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-    <div class="space-y-1.5">
+    <div class="min-w-0 space-y-1.5">
       <h3
         class="text-lg font-bold leading-tight transition-colors"
         [class.text-slate-900]="layoutVariant === 'clean' && !themeService.isDarkMode()"
@@ -54,7 +55,7 @@
 
     <div class="flex flex-col items-start md:items-end gap-2">
       <span
-        class="inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-md transition-colors"
+        class="inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-md whitespace-nowrap shrink-0 transition-colors"
         [class.bg-slate-200/80]="layoutVariant === 'clean' && !themeService.isDarkMode()"
         [class.text-slate-800]="layoutVariant === 'clean' && !themeService.isDarkMode()"
         [class.bg-slate-800]="layoutVariant === 'clean' && themeService.isDarkMode()"
