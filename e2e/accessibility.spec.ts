@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { PROJECT_COUNTS } from '../src/app/data/projects';
 
 // Route matrix for the axe scans. `/` is the CV homepage (DECISIONS.md D-050),
 // `/themes` is the theme gallery and `/projects` is the project destination (D-052);
@@ -410,4 +411,191 @@ test.describe('Batch B: skip-link targets resolve and label-in-name holds', () =
       }
     });
   }
+});
+
+// ---------------------------------------------------------------------------
+// Batch C: footer grid colours.
+//
+// The footer panels are white at rest in light mode and keep their original dark panels in dark
+// mode; hovering or focusing a panel brings the dark surface and the neon accent back, which is
+// what the crack / scanline / typewriter effects were drawn for. axe only ever scans a page in its
+// resting state, so the hover state needs its own measurement — and the resting surface changing
+// from dark to light is exactly the kind of colour change that silently breaks contrast.
+// ---------------------------------------------------------------------------
+
+interface FooterContrastSample {
+  cell: string;
+  title: number;
+  subtitle: number;
+  badge: number;
+}
+
+/**
+ * Contrast of every footer label against the surface the card actually paints. Colours are
+ * normalised through canvas pixels (Tailwind v4 emits oklch), the card's own `opacity` is folded
+ * into its text alpha (the badge sits at 0.85, the subtitle at 0.7 on dark panels), and the card
+ * surface is composited over the section surface, which is what the browser paints.
+ */
+async function measureFooterContrast(page: Page): Promise<FooterContrastSample[]> {
+  return page.evaluate(() => {
+    const toRgba = (value: string): [number, number, number, number] => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1;
+      canvas.height = 1;
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('no 2d context');
+      context.clearRect(0, 0, 1, 1);
+      context.fillStyle = value;
+      context.fillRect(0, 0, 1, 1);
+      const data = context.getImageData(0, 0, 1, 1).data;
+      return [data[0], data[1], data[2], data[3] / 255];
+    };
+    const over = (
+      top: [number, number, number, number],
+      bottom: [number, number, number, number],
+    ): [number, number, number, number] => [
+      top[0] * top[3] + bottom[0] * (1 - top[3]),
+      top[1] * top[3] + bottom[1] * (1 - top[3]),
+      top[2] * top[3] + bottom[2] * (1 - top[3]),
+      1,
+    ];
+    const luminance = (rgb: [number, number, number, number]): number => {
+      const channel = (value: number): number => {
+        const scaled = value / 255;
+        return scaled <= 0.04045 ? scaled / 12.92 : Math.pow((scaled + 0.055) / 1.055, 2.4);
+      };
+      return 0.2126 * channel(rgb[0]) + 0.7152 * channel(rgb[1]) + 0.0722 * channel(rgb[2]);
+    };
+    const contrast = (
+      foreground: [number, number, number, number],
+      background: [number, number, number, number],
+    ): number => {
+      const first = luminance(foreground);
+      const second = luminance(background);
+      return (
+        Math.round(((Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05)) * 100) /
+        100
+      );
+    };
+
+    const section = document.querySelector('app-footer-grid section');
+    if (!section) throw new Error('no footer section');
+    const surface = over(
+      toRgba(getComputedStyle(section).backgroundColor),
+      toRgba(getComputedStyle(document.body).backgroundColor),
+    );
+
+    const targets: [keyof Omit<FooterContrastSample, 'cell'>, string][] = [
+      ['title', '.fg2-name'],
+      ['subtitle', '.fg2-desc'],
+      ['badge', '.fg2-tag'],
+    ];
+
+    return Array.from(document.querySelectorAll('app-footer-grid .fg2-cell')).map((cell) => {
+      const card = over(toRgba(getComputedStyle(cell).backgroundColor), surface);
+      const sample: FooterContrastSample = {
+        cell: cell.className.match(/fg2-cell--(\w+)/)?.[1] ?? 'cell',
+        title: 0,
+        subtitle: 0,
+        badge: 0,
+      };
+      for (const [key, selector] of targets) {
+        const element = cell.querySelector(selector);
+        if (!element) continue;
+        const style = getComputedStyle(element);
+        const colour = toRgba(style.color);
+        colour[3] *= Number.parseFloat(style.opacity) || 1;
+        sample[key] = contrast(over(colour, card), card);
+      }
+      return sample;
+    });
+  });
+}
+
+function expectAllAtLeast(samples: FooterContrastSample[], state: string, minimum = 4.5): void {
+  expect(samples.length).toBe(5);
+  for (const sample of samples) {
+    for (const key of ['title', 'subtitle', 'badge'] as const) {
+      expect(
+        sample[key],
+        `${sample.cell} ${key} is ${sample[key]}:1 ${state}`,
+      ).toBeGreaterThanOrEqual(minimum);
+    }
+  }
+}
+
+test.describe('Batch C: footer grid', () => {
+  for (const width of [320, 768, 1440]) {
+    test(`the five exits tile the footer without scrolling sideways at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await renderFullPage(page, '/', {});
+
+      const layout = await page.evaluate(() => {
+        const row = document.querySelector('app-footer-grid .fg2-row');
+        if (!row) throw new Error('no footer row');
+        const rowRect = row.getBoundingClientRect();
+        const cells = Array.from(document.querySelectorAll('app-footer-grid .fg2-cell'));
+        return {
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          count: cells.length,
+          insideRow: cells.every((cell) => {
+            const rect = cell.getBoundingClientRect();
+            return (
+              rect.left >= rowRect.left - 1 &&
+              rect.right <= rowRect.right + 1 &&
+              rect.width > 40 &&
+              rect.height > 40
+            );
+          }),
+        };
+      });
+
+      expect(layout.overflow, 'the footer scrolls sideways').toBe(0);
+      expect(layout.count).toBe(5);
+      expect(layout.insideRow, 'a footer panel overflows its row').toBe(true);
+    });
+  }
+
+  for (const mode of ['light', 'dark'] as const) {
+    test(`footer labels keep 4.5:1 at rest (${mode} mode)`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await renderFullPage(page, '/', { 'preferred-mode': mode });
+
+      // Light mode rests on a white panel with dark copy; dark mode rests on the original dark
+      // panel with neon copy. Both have to clear 4.5:1 on their own surface.
+      expectAllAtLeast(await measureFooterContrast(page), `at rest (${mode})`);
+    });
+
+    test(`footer labels keep 4.5:1 on hover (${mode} mode)`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await renderFullPage(page, '/', { 'preferred-mode': mode });
+
+      const cells = page.locator('app-footer-grid .fg2-cell');
+      // Hovering swaps in the dark panel and the neon accent. The projects panel is left out of
+      // the hover pass on purpose: its counter effect dims its own labels to 15% while the number
+      // counts, which is the effect, not a colour regression.
+      for (const index of [0, 1, 3, 4]) {
+        await cells.nth(index).hover();
+        const samples = await measureFooterContrast(page);
+        expect(samples[index].title, `hover ${mode}`).toBeGreaterThanOrEqual(4.5);
+        expect(samples[index].subtitle, `hover ${mode}`).toBeGreaterThanOrEqual(4.5);
+        expect(samples[index].badge, `hover ${mode}`).toBeGreaterThanOrEqual(4.5);
+      }
+    });
+  }
+});
+
+test.describe('Batch C: the footer projects counter states a real figure', () => {
+  test('counts to the number of records /projects lists', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await renderFullPage(page, '/', {});
+
+    // The counter used to climb to a typed-in 47 that matched nothing on the site. It is now
+    // derived from the data module, so this asserts the animation and the shortlist agree.
+    const panel = page.locator('app-footer-grid .fg2-cell--projects');
+    await panel.hover();
+    await expect(panel.locator('.fg2-counter')).toHaveText(String(PROJECT_COUNTS.shortlistRecords));
+  });
 });

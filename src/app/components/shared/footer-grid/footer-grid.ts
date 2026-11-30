@@ -2,6 +2,7 @@ import { Component, OnDestroy, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { CvIcon } from '../atoms/cv-icon/cv-icon';
+import { PROJECT_COUNTS } from '../../../data/projects';
 
 /** Per-cell teardown registered on hover-in and always run on hover-out / destroy. */
 type Stop = () => void;
@@ -13,7 +14,7 @@ type Stop = () => void;
  * waits 50 ms, then plays one unique effect:
  *   1. glass crack (stroke-dashoffset reveal) + download progress bar
  *   2. background swatch cycle through the nine theme surfaces
- *   3. eased 0 → 47 kill-feed counter over a faded content layer
+ *   3. eased kill-feed counter up to the project-record count over a faded content layer
  *   4. repeating corrupted-data glitch (scanline → glyph waves → CATALOG_LOADED flash)
  *   5. typewriter that erases the description and retypes a rotating line
  *
@@ -31,8 +32,12 @@ export class FooterGrid implements OnDestroy {
   readonly catalogUrl = 'https://portfolio.mmylana.my.id';
   readonly notesHubUrl = 'https://underthehood.mmylana.my.id';
 
-  /** Cell 3 counts up to the number of project records listed on this route. */
-  private readonly projectCount = 47;
+  /**
+   * Cell 3 counts up to the number of project records `/projects` actually lists — the same
+   * `shortlistRecords` figure the site publishes, taken from the data module so the animation can
+   * never drift away from the shortlist.
+   */
+  private readonly projectCount = PROJECT_COUNTS.shortlistRecords;
 
   /** Cell 2 cycles these nine surfaces, one every 300 ms. */
   private readonly themeSwatches = [
@@ -151,7 +156,7 @@ export class FooterGrid implements OnDestroy {
     stops.push(() => cell.style.removeProperty('--theme-bg'));
   }
 
-  /** Cell 3 — eased 0 → 47 count over 600 ms, content dimmed behind it. */
+  /** Cell 3 — eased count up to `projectCount` over 600 ms, content dimmed behind it. */
   private runProjects(cell: HTMLElement, stops: Stop[]): void {
     const counter = cell.querySelector<HTMLElement>('.fg2-counter');
     if (!counter) return;
