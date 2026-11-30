@@ -28,6 +28,11 @@ const routeMeta: Record<string, { title: string; description: string }> = {
     description:
       'Nine presentation presets for the same CV: minimalist, cyberpunk, glassmorphism, dark, retro computer, gradient flow, sidebar navigation, parallax scrolling and timeline. The CV itself is on the homepage.',
   },
+  'cover-letter': {
+    title: 'Cover Letter Builder — Muhammad Maulana Yusuf',
+    description:
+      'Private, unlisted cover-letter builder. Not indexed, not linked from the CV, and not part of the published site.',
+  },
   projects: {
     title: 'Projects — Muhammad Maulana Yusuf',
     description:
@@ -99,6 +104,15 @@ export const routes: Routes = [
     loadComponent: () => import('./components/pages/cv-home/cv-home').then((m) => m.CvHome),
   },
   { path: 'themes', component: HomeGate, resolve: { meta: metaResolver } },
+  // Unlisted personal tool: never linked from the nav, the teaser, the footer or the sitemap, and
+  // the component adds `<meta name="robots" content="noindex, nofollow">` for as long as it is
+  // mounted. Lazy so it stays out of the initial bundle.
+  {
+    path: 'cover-letter',
+    resolve: { meta: metaResolver },
+    loadComponent: () =>
+      import('./components/pages/cover-letter/cover-letter').then((m) => m.CoverLetter),
+  },
   {
     path: 'projects',
     resolve: { meta: metaResolver },

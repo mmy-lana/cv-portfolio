@@ -324,6 +324,16 @@ html:not(.dark) body {
   .print\:break-inside-avoid {
     break-inside: avoid;
   }
+
+  /* The unlisted cover-letter builder prints one A4 sheet of its own. */
+  .cl-page {
+    page: cover-letter;
+  }
+}
+
+@page cover-letter {
+  size: A4;
+  margin: 14mm;
 }
 
 /* Glassmorphism Spotlight Glare & Ambient Blobs */

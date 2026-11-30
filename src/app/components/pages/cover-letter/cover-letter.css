@@ -1,0 +1,266 @@
+/* === cover-letter builder === */
+/* `/cover-letter` builder chrome: one token set per mode (the letter itself is in the template). */
+.cl-page {
+  --cl-ink: #0f172a;
+  --cl-ink-soft: #334155;
+  --cl-ink-muted: #475569;
+  --cl-surface: #fff;
+  --cl-surface-soft: #f8fafc;
+  --cl-surface-tint: #f1f5f9;
+  --cl-border: #cbd5e1;
+  --cl-border-strong: #94a3b8;
+  --cl-accent: #1d4ed8;
+  --cl-accent-soft: #eff6ff;
+  --cl-danger: #b91c1c;
+  --cl-danger-soft: #fff5f5;
+  --cl-danger-border: #fecaca;
+  --cl-warn: #92400e;
+}
+
+.dark .cl-page {
+  --cl-ink: #f8fafc;
+  --cl-ink-soft: #cbd5e1;
+  --cl-ink-muted: #94a3b8;
+  --cl-surface: #111c2e;
+  --cl-surface-soft: #0b1220;
+  --cl-surface-tint: #1e293b;
+  --cl-border: #334155;
+  --cl-border-strong: #475569;
+  --cl-accent: #3b82f6;
+  --cl-accent-soft: #11203a;
+  --cl-danger: #fca5a5;
+  --cl-danger-soft: #1f1011;
+  --cl-danger-border: #7f1d1d;
+  --cl-warn: #fcd34d;
+}
+
+.cl-label {
+  display: block;
+  margin-bottom: 0.375rem;
+  color: var(--cl-ink-soft);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cl-hint {
+  display: block;
+  color: var(--cl-ink-muted);
+  font-size: 0.6875rem;
+}
+
+.cl-input {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--cl-border);
+  border-radius: 0.5rem;
+  background-color: var(--cl-surface);
+  color: var(--cl-ink);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.cl-input::placeholder {
+  color: var(--cl-ink-muted);
+}
+
+.cl-button,
+.cl-icon-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--cl-border);
+  border-radius: 0.5rem;
+  background-color: var(--cl-surface);
+  color: var(--cl-ink);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cl-icon-button:disabled {
+  opacity: 0.45;
+}
+
+.cl-button:hover,
+.cl-icon-button:hover:enabled {
+  border-color: var(--cl-border-strong);
+}
+
+.cl-button:focus-visible,
+.cl-icon-button:focus-visible,
+.cl-input:focus-visible {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 2px;
+}
+
+.cl-button--primary {
+  /* Fixed pair in both modes: white on #1d4ed8 is 6.4:1, while a lighter blue would drop to 3.6:1. */
+  border-color: #1d4ed8;
+  background-color: #1d4ed8;
+  color: #fff;
+}
+
+.cl-button--danger {
+  border-color: var(--cl-danger-border);
+  background-color: var(--cl-danger-soft);
+  color: var(--cl-danger);
+}
+
+.cl-chip {
+  padding: 0.125rem 0.375rem;
+  border: 1px solid var(--cl-border);
+  border-radius: 0.375rem;
+  background-color: var(--cl-surface-tint);
+  color: var(--cl-ink);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+}
+
+.cl-block {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--cl-border);
+  border-radius: 0.5rem;
+  background-color: var(--cl-surface-soft);
+  cursor: grab;
+}
+
+.cl-block--over {
+  border-color: var(--cl-accent);
+  background-color: var(--cl-accent-soft);
+}
+
+.cl-dropzone {
+  padding: 0.875rem;
+  border: 1px dashed var(--cl-border-strong);
+  border-radius: 0.75rem;
+  background-color: var(--cl-surface-soft);
+  color: var(--cl-ink);
+  text-align: center;
+}
+
+.cl-dropzone--active {
+  border-color: var(--cl-accent);
+  background-color: var(--cl-accent-soft);
+}
+
+.cl-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--cl-ink);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.cl-checkbox input {
+  margin-top: 0.15rem;
+  accent-color: var(--cl-accent);
+}
+
+.cl-recommendation {
+  padding: 0.375rem 0.5rem;
+  border-left: 2px solid var(--cl-accent);
+  border-radius: 0.25rem;
+  background-color: var(--cl-surface-tint);
+  color: var(--cl-ink);
+  font-size: 0.8125rem;
+}
+
+.cl-count {
+  padding: 0.125rem 0.375rem;
+  border: 1px solid var(--cl-border);
+  border-radius: 999px;
+  background-color: var(--cl-surface);
+  color: var(--cl-ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.cl-count--over {
+  color: var(--cl-warn);
+}
+
+/* Print: only the letter, on one A4 sheet (~670px column), so type and rhythm are tightened. */
+@media print {
+  .cl-chrome {
+    display: none !important;
+  }
+
+  .cl-page {
+    min-height: 0;
+    padding: 0;
+    background: #fff;
+    color: #000;
+  }
+
+  .cl-page main,
+  .cl-page .grid {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cl-page .grid {
+    display: block;
+  }
+
+  .cl-letter {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+    font-size: 9.5pt;
+    line-height: 1.4;
+  }
+
+  .cl-letter__head {
+    padding-bottom: 6pt;
+    border-color: #000;
+  }
+
+  .cl-letter__name,
+  .cl-letter__role,
+  .cl-letter__contacts,
+  .cl-letter__lead {
+    color: #000;
+  }
+
+  .cl-letter__name {
+    font-size: 13pt;
+  }
+
+  .cl-letter__contacts {
+    font-size: 8pt;
+  }
+
+  .cl-letter__date,
+  .cl-letter__recipient,
+  .cl-letter__subject,
+  .cl-letter__greeting {
+    margin-top: 8pt;
+  }
+
+  .cl-letter__body {
+    margin-top: 5pt;
+  }
+
+  .cl-letter__lead {
+    margin-top: 8pt;
+  }
+
+  .cl-letter__list {
+    margin-top: 2pt;
+    padding-left: 14pt;
+    break-inside: avoid;
+  }
+}
