@@ -9,6 +9,7 @@ import { LanguageToggleComponent } from '../../shared/atoms/language-toggle/lang
 import { ThemeModeToggleComponent } from '../../shared/atoms/theme-mode-toggle/theme-mode-toggle';
 import { AvailabilityBanner } from '../../shared/availability-banner/availability-banner';
 import { CvExperienceCard } from '../../shared/cv-experience-card/cv-experience-card';
+import { SkillsEvidenceTiers } from '../../shared/skills-evidence-tiers/skills-evidence-tiers';
 import { ProjectCard } from '../../shared/project-card/project-card';
 import { ThemesTeaser } from '../../shared/themes-teaser/themes-teaser';
 import { FooterGrid } from '../../shared/footer-grid/footer-grid';
@@ -35,6 +36,7 @@ import { CV_PROJECTS, FLAGSHIP_PROJECTS, PROJECT_COUNTS } from '../../../data/pr
     ThemeModeToggleComponent,
     AvailabilityBanner,
     CvExperienceCard,
+    SkillsEvidenceTiers,
     ProjectCard,
     ThemesTeaser,
     FooterGrid,
@@ -47,7 +49,4 @@ export class CvHome {
   readonly visibleProjects = FLAGSHIP_PROJECTS;
   readonly counts = PROJECT_COUNTS;
   readonly totalEntries = CV_PROJECTS.length;
-
-  /** Rendered in order; each key maps to `skills_tiers.<key>.label` and `.items`. */
-  readonly skillTiers = ['professional', 'portfolio', 'not_claimed'] as const;
 }

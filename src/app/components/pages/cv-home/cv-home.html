@@ -32,102 +32,110 @@
     </div>
   </header>
 
-  <main id="main-content" tabindex="-1" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-12">
-    <!-- 1. IDENTITY -->
-    <section aria-labelledby="identity-heading" class="space-y-5">
-      <div class="space-y-2">
-        <h1
-          id="identity-heading"
-          class="text-3xl sm:text-4xl font-black tracking-tight leading-none"
-          [class.text-slate-900]="!themeService.isDarkMode()"
-          [class.text-white]="themeService.isDarkMode()"
-        >
-          {{ 'about.name' | translate }}
-        </h1>
-        <p
-          class="text-base sm:text-lg font-bold"
-          [class.text-blue-700]="!themeService.isDarkMode()"
-          [class.text-blue-300]="themeService.isDarkMode()"
-        >
-          {{ 'about.title' | translate }}
-        </p>
-        <p
-          class="flex items-center gap-1.5 text-sm font-medium"
-          [class.text-slate-600]="!themeService.isDarkMode()"
+  <main
+    id="main-content"
+    tabindex="-1"
+    class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-8 md:pb-10 space-y-10 md:space-y-12"
+  >
+    <!-- HEADER FLOW: identity -> summary -> availability read as one block, so the gap between
+         them is deliberately tighter than the rhythm between major sections. -->
+    <div class="space-y-6">
+      <!-- 1. IDENTITY -->
+      <section aria-labelledby="identity-heading" class="space-y-5">
+        <div class="space-y-2">
+          <h1
+            id="identity-heading"
+            class="text-3xl sm:text-4xl font-black tracking-tight leading-none"
+            [class.text-slate-900]="!themeService.isDarkMode()"
+            [class.text-white]="themeService.isDarkMode()"
+          >
+            {{ 'about.name' | translate }}
+          </h1>
+          <p
+            class="text-base sm:text-lg font-bold"
+            [class.text-blue-700]="!themeService.isDarkMode()"
+            [class.text-blue-300]="themeService.isDarkMode()"
+          >
+            {{ 'about.title' | translate }}
+          </p>
+          <p
+            class="flex items-center gap-1.5 text-sm font-medium"
+            [class.text-slate-600]="!themeService.isDarkMode()"
+            [class.text-slate-400]="themeService.isDarkMode()"
+          >
+            <app-cv-icon name="location" size="w-4 h-4" />
+            <span>{{ 'about.location' | translate }}</span>
+          </p>
+        </div>
+
+        <!-- Contact row: email, LinkedIn, GitHub. No phone number on any web surface (D-014). -->
+        <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
+          <li>
+            <a
+              [href]="'mailto:' + ('about.email' | translate)"
+              class="inline-flex items-center gap-1.5 underline underline-offset-4 decoration-1 hover:opacity-80 transition-opacity"
+              [class.text-slate-700]="!themeService.isDarkMode()"
+              [class.text-slate-300]="themeService.isDarkMode()"
+            >
+              <app-cv-icon name="email" size="w-4 h-4" />
+              <span>{{ 'about.email' | translate }}</span>
+            </a>
+          </li>
+          <li>
+            <a
+              [href]="'https://' + ('about.linkedin' | translate)"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 underline underline-offset-4 decoration-1 hover:opacity-80 transition-opacity"
+              [class.text-slate-700]="!themeService.isDarkMode()"
+              [class.text-slate-300]="themeService.isDarkMode()"
+            >
+              <app-cv-icon name="linkedin" size="w-4 h-4" />
+              <span>{{ 'about.linkedin' | translate }}</span>
+            </a>
+          </li>
+          <li>
+            <a
+              [href]="'https://' + ('about.github' | translate)"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 underline underline-offset-4 decoration-1 hover:opacity-80 transition-opacity"
+              [class.text-slate-700]="!themeService.isDarkMode()"
+              [class.text-slate-300]="themeService.isDarkMode()"
+            >
+              <app-cv-icon name="github" size="w-4 h-4" />
+              <span>{{ 'about.github' | translate }}</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <app-download-cv-btn variant="primary" size="lg" />
+        </div>
+      </section>
+
+      <!-- 2. SUMMARY -->
+      <section aria-labelledby="summary-heading" class="space-y-5">
+        <h2
+          id="summary-heading"
+          class="text-xs font-black uppercase tracking-widest"
+          [class.text-slate-500]="!themeService.isDarkMode()"
           [class.text-slate-400]="themeService.isDarkMode()"
         >
-          <app-cv-icon name="location" size="w-4 h-4" />
-          <span>{{ 'about.location' | translate }}</span>
+          {{ 'nav.about' | translate }}
+        </h2>
+        <p
+          class="text-base leading-relaxed max-w-3xl"
+          [class.text-slate-700]="!themeService.isDarkMode()"
+          [class.text-slate-300]="themeService.isDarkMode()"
+        >
+          {{ 'about.summary' | translate }}
         </p>
-      </div>
+      </section>
 
-      <!-- Contact row: email, LinkedIn, GitHub. No phone number on any web surface (D-014). -->
-      <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
-        <li>
-          <a
-            [href]="'mailto:' + ('about.email' | translate)"
-            class="inline-flex items-center gap-1.5 underline underline-offset-4 decoration-1 hover:opacity-80 transition-opacity"
-            [class.text-slate-700]="!themeService.isDarkMode()"
-            [class.text-slate-300]="themeService.isDarkMode()"
-          >
-            <app-cv-icon name="email" size="w-4 h-4" />
-            <span>{{ 'about.email' | translate }}</span>
-          </a>
-        </li>
-        <li>
-          <a
-            [href]="'https://' + ('about.linkedin' | translate)"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 underline underline-offset-4 decoration-1 hover:opacity-80 transition-opacity"
-            [class.text-slate-700]="!themeService.isDarkMode()"
-            [class.text-slate-300]="themeService.isDarkMode()"
-          >
-            <app-cv-icon name="linkedin" size="w-4 h-4" />
-            <span>{{ 'about.linkedin' | translate }}</span>
-          </a>
-        </li>
-        <li>
-          <a
-            [href]="'https://' + ('about.github' | translate)"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 underline underline-offset-4 decoration-1 hover:opacity-80 transition-opacity"
-            [class.text-slate-700]="!themeService.isDarkMode()"
-            [class.text-slate-300]="themeService.isDarkMode()"
-          >
-            <app-cv-icon name="github" size="w-4 h-4" />
-            <span>{{ 'about.github' | translate }}</span>
-          </a>
-        </li>
-      </ul>
-
-      <div class="flex flex-wrap items-center gap-3">
-        <app-download-cv-btn variant="primary" size="lg" />
-      </div>
-    </section>
-
-    <!-- 2. SUMMARY -->
-    <section aria-labelledby="summary-heading" class="space-y-3">
-      <h2
-        id="summary-heading"
-        class="text-xs font-black uppercase tracking-widest"
-        [class.text-slate-500]="!themeService.isDarkMode()"
-        [class.text-slate-400]="themeService.isDarkMode()"
-      >
-        {{ 'nav.about' | translate }}
-      </h2>
-      <p
-        class="text-base leading-relaxed max-w-3xl"
-        [class.text-slate-700]="!themeService.isDarkMode()"
-        [class.text-slate-300]="themeService.isDarkMode()"
-      >
-        {{ 'about.summary' | translate }}
-      </p>
-    </section>
-
-    <!-- 3. AVAILABILITY (D-046) -->
-    <app-availability-banner />
+      <!-- 3. AVAILABILITY (D-046) -->
+      <app-availability-banner />
+    </div>
 
     <!-- 4. SELECTED WORK -->
     <section aria-labelledby="selected-work-heading" class="space-y-5">
@@ -161,7 +169,7 @@
     </section>
 
     <!-- 5. EVIDENCE STRIP -->
-    <section aria-labelledby="evidence-heading" class="space-y-4">
+    <section aria-labelledby="evidence-heading" class="space-y-5">
       <h2
         id="evidence-heading"
         class="text-xl sm:text-2xl font-black tracking-tight"
@@ -333,7 +341,7 @@
       >
         {{ 'experience.title' | translate }}
       </h2>
-      <div class="grid grid-cols-1 gap-5">
+      <div class="grid grid-cols-1 gap-4">
         @for (job of 'experience.items' | translate; track $index) {
           <app-cv-experience-card [data]="job" layoutVariant="clean" class="block rounded-xl" />
         }
@@ -360,26 +368,34 @@
         </p>
       </div>
 
-      <!-- items-start: each tier card hugs its own chip count instead of stretching to the
-           tallest column and leaving dead space under the short ones. -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
-        @for (tierKey of skillTiers; track tierKey) {
-          <div
-            class="rounded-2xl border p-5"
+      <!-- The inverted-T card and the two trailing cards share one 12-column grid and one gap-4
+           gutter, so the whole block reads as a single grid. The component owns the T geometry
+           (see its own comments); this page only decides where the block sits. -->
+      <div class="space-y-4">
+        <app-skills-evidence-tiers />
+
+        <!-- 8. LANGUAGES, EDUCATION (two independent landmarks, each labelled by its own heading).
+             Languages takes the 4-column slot its two badges fill; education takes the remaining 8
+             so a degree entry stays on one line instead of leaving a wide empty column. -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <section
+            aria-labelledby="languages-heading"
+            class="rounded-2xl border p-5 lg:col-span-4"
             [class.bg-white]="!themeService.isDarkMode()"
             [class.border-slate-200]="!themeService.isDarkMode()"
             [class.bg-slate-900]="themeService.isDarkMode()"
             [class.border-slate-800]="themeService.isDarkMode()"
           >
-            <h3
+            <h2
+              id="languages-heading"
               class="text-xs font-black uppercase tracking-widest"
               [class.text-slate-500]="!themeService.isDarkMode()"
               [class.text-slate-400]="themeService.isDarkMode()"
             >
-              {{ 'skills_tiers.' + tierKey + '.label' | translate }}
-            </h3>
+              {{ 'spoken_languages.title' | translate }}
+            </h2>
             <ul class="mt-3 flex flex-wrap gap-1.5">
-              @for (item of 'skills_tiers.' + tierKey + '.items' | translate; track item) {
+              @for (language of 'spoken_languages.items' | translate; track language) {
                 <li
                   class="px-2 py-1 rounded-md text-[11px] font-mono border"
                   [class.bg-slate-100]="!themeService.isDarkMode()"
@@ -389,90 +405,62 @@
                   [class.border-slate-700]="themeService.isDarkMode()"
                   [class.text-slate-200]="themeService.isDarkMode()"
                 >
-                  {{ item }}
+                  {{ language }}
                 </li>
               }
             </ul>
-          </div>
-        }
+          </section>
+
+          <section
+            aria-labelledby="education-heading"
+            class="rounded-2xl border p-5 lg:col-span-8"
+            [class.bg-white]="!themeService.isDarkMode()"
+            [class.border-slate-200]="!themeService.isDarkMode()"
+            [class.bg-slate-900]="themeService.isDarkMode()"
+            [class.border-slate-800]="themeService.isDarkMode()"
+          >
+            <h2
+              id="education-heading"
+              class="text-xs font-black uppercase tracking-widest"
+              [class.text-slate-500]="!themeService.isDarkMode()"
+              [class.text-slate-400]="themeService.isDarkMode()"
+            >
+              {{ 'education.title' | translate }}
+            </h2>
+            <ul class="mt-3 space-y-2">
+              @for (item of 'education.items' | translate; track $index) {
+                <li
+                  class="text-sm leading-relaxed"
+                  [class.text-slate-700]="!themeService.isDarkMode()"
+                  [class.text-slate-300]="themeService.isDarkMode()"
+                >
+                  <span
+                    class="font-bold"
+                    [class.text-slate-900]="!themeService.isDarkMode()"
+                    [class.text-white]="themeService.isDarkMode()"
+                    >{{ item.school }}</span
+                  >
+                  — {{ item.degree }}
+                </li>
+              }
+            </ul>
+          </section>
+        </div>
       </div>
     </section>
 
-    <!-- 8. LANGUAGES, EDUCATION (two independent landmarks, each labelled by its own heading) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      <section
-        aria-labelledby="languages-heading"
-        class="rounded-2xl border p-5"
-        [class.bg-white]="!themeService.isDarkMode()"
-        [class.border-slate-200]="!themeService.isDarkMode()"
-        [class.bg-slate-900]="themeService.isDarkMode()"
-        [class.border-slate-800]="themeService.isDarkMode()"
-      >
-        <h2
-          id="languages-heading"
-          class="text-xs font-black uppercase tracking-widest"
-          [class.text-slate-500]="!themeService.isDarkMode()"
-          [class.text-slate-400]="themeService.isDarkMode()"
-        >
-          {{ 'spoken_languages.title' | translate }}
-        </h2>
-        <ul class="mt-3 flex flex-wrap gap-1.5">
-          @for (language of 'spoken_languages.items' | translate; track language) {
-            <li
-              class="px-2 py-1 rounded-md text-[11px] font-mono border"
-              [class.bg-slate-100]="!themeService.isDarkMode()"
-              [class.border-slate-300]="!themeService.isDarkMode()"
-              [class.text-slate-700]="!themeService.isDarkMode()"
-              [class.bg-slate-800]="themeService.isDarkMode()"
-              [class.border-slate-700]="themeService.isDarkMode()"
-              [class.text-slate-200]="themeService.isDarkMode()"
-            >
-              {{ language }}
-            </li>
-          }
-        </ul>
-      </section>
+    <!-- CLOSING BLOCK: themes teaser -> footer showcase. Both are full-bleed bands with their own
+         top border and tinted surface, so they sit directly against each other (no extra vertical
+         rhythm between them) and the footer's border is what separates it from the teaser. Each
+         band keeps its own py-6/py-8 padding, and `main`'s bottom padding keeps the page from
+         ending flush against the viewport edge. -->
+    <div>
+      <!-- The visitor's first signal that this CV is also a craft demo; all nine presets stay
+           reachable through `/themes`. -->
+      <app-themes-teaser />
 
-      <section
-        aria-labelledby="education-heading"
-        class="rounded-2xl border p-5"
-        [class.bg-white]="!themeService.isDarkMode()"
-        [class.border-slate-200]="!themeService.isDarkMode()"
-        [class.bg-slate-900]="themeService.isDarkMode()"
-        [class.border-slate-800]="themeService.isDarkMode()"
-      >
-        <h2
-          id="education-heading"
-          class="text-xs font-black uppercase tracking-widest"
-          [class.text-slate-500]="!themeService.isDarkMode()"
-          [class.text-slate-400]="themeService.isDarkMode()"
-        >
-          {{ 'education.title' | translate }}
-        </h2>
-        <ul class="mt-3 space-y-2">
-          @for (item of 'education.items' | translate; track $index) {
-            <li
-              class="text-sm leading-relaxed"
-              [class.text-slate-700]="!themeService.isDarkMode()"
-              [class.text-slate-300]="themeService.isDarkMode()"
-            >
-              <span
-                class="font-bold"
-                [class.text-slate-900]="!themeService.isDarkMode()"
-                [class.text-white]="themeService.isDarkMode()"
-                >{{ item.school }}</span
-              >
-              — {{ item.degree }}
-            </li>
-          }
-        </ul>
-      </section>
+      <!-- Page footer: download, theme gallery, projects, catalog and notes exits. -->
+      <app-footer-grid />
     </div>
-
-    <!-- THEMES TEASER: the visitor's first signal that this CV is also a craft demo. -->
-    <app-themes-teaser />
-
-    <!-- 9. FOOTER SHOWCASE GRID (replaces the old Download CV + exits row) -->
-    <app-footer-grid />
   </main>
 </div>
