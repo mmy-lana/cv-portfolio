@@ -1,19 +1,21 @@
 {
   "home": {
     "title": "Hiji Portofolio CV, Rupa-rupa Téma",
-    "subtitle": "Eusi informasi anu sami kalayan rupa-rupa gaya visual. Mangga pilih saluyu karesep anjeun.",
+    "subtitle": "Eusi CV anu sami, dipidangkeun dina salapan gaya visual. Ieu galeri presentasi opsional — CV utamina aya di halaman hareup.",
     "badge": "Eusi CV Sami",
-    "explore": "Kotéktak"
+    "explore": "Kotéktak",
+    "gallery_hint": "Galeri ieu téh tampilan alternatif tina CV anu sami. Unggal prését di handap muka CV lengkep kalayan tata perenah anu béda.",
+    "back_to_cv": "Balik deui ka CV"
   },
   "ecosystem": {
     "title": "Ékosistem & Platform Live",
-    "subtitle": "Platform produksi, pakakas diagnostik, sareng puseur dokumentasi arsitektur",
-    "projects_title": "Katalog 110+ Proyék",
-    "projects_badge": "Aplikasi & Tools",
-    "projects_desc": "Katalog interaktif ngawengku 110+ aplikasi wéb, devtools, sareng pakakas diagnostik utami (leak-doctor, fetch-doctor).",
+    "subtitle": "Aplikasi live, pakét terbit, sareng puseur catetan",
+    "projects_title": "Katalog Proyék",
+    "projects_badge": "Katalog & Devtools",
+    "projects_desc": "Katalog interaktif ngawengku aplikasi, pakakas pamekar, sareng pakét terbit, kalayan URL live upami parantos diverifikasi.",
     "uth_title": "Under The Hood",
-    "uth_badge": "Engineering Hub",
-    "uth_desc": "Pedaran jero arsitektur téknis ngawengku 285+ konsép rékayasa parangkat lunak kalawan pedaran lengkep."
+    "uth_badge": "Catetan dibantuan AI",
+    "uth_desc": "Puseur catetan sareng pangajaran dibantuan AI. Asal-usul eusina dipedar dina situsna sorangan; ieu kumpulan bacaan, sanés publikasi téknis atanapi kredensial rékayasa."
   },
   "themes_data": {
     "minimalist": {
@@ -55,66 +57,215 @@
   },
   "about": {
     "name": "Muhammad Maulana Yusuf",
-    "title": "Frontend Developer",
-    "summary": "Frontend Developer pangalaman kalayan kasang tukang atikan Téknik Informatika (IPK: 3.54). Gaduh rékam jejak anu kabuktosan dina ngarobih desain Figma kompléks janten aplikasi wéb enterprise anu responsif sareng kinerja saé. Pangalaman ngawangun sareng ngarawat modul perbankan korporasi (Bank Mandiri) sareng platform layanan pamaréntah (Bea Cukai) ngagunakeun Angular, React.js, sareng TypeScript.",
-    "location": "Bogor Kidul, Jawa Barat",
+    "title": "Frontend Developer — Angular · React · TypeScript",
+    "summary": "Frontend Developer anu ngawangun aplikasi enterprise pikeun sistem perbankan sareng pamaréntahan Indonésia — modul perbankan korporasi di Kopra by Bank Mandiri, sareng platform layanan kapabean di Bea Cukai. Abdi damel nganggo Angular sareng React, sareng ngirim antarbeungeut anu dilengkepan pamariksaan aksésibilitas otomatis, test suite, sareng gerbang CI, sanés UI tanpa uji. Portofolio abdi publik sareng tiasa dipariksa: aplikasi live, pakét npm terbit, sareng repositori anu test suite sareng deployment-na tiasa dicek langsung.",
+    "location": "Bogor Kidul, Jawa Barat, Indonésia (WIB / UTC+7)",
     "email": "mmaulanayusuf777@gmail.com",
-    "phone": "+6281292316096",
     "linkedin": "linkedin.com/in/muhammad-maulana-yusuf",
     "github": "github.com/mmy-lana"
+  },
+  "availability": {
+    "title": "Kasadiaan",
+    "remote": "Kabuka pikeun kasempetan remote ti Indonésia, kalebet peran remote internasional salami perusahaan ngijinkeun damel ti Indonésia.",
+    "timezone": "Berbasis di WIB (UTC+7), kalayan kalenturan pikeun tumpang tindih zona waktu anu wajar.",
+    "notice": "Masa béwara sakitar sabulan; pelepasan langkung awal tiasa dironjatkeun."
+  },
+  "evidence": {
+    "title": "Bukti anu tiasa diverifikasi",
+    "a11y_label": "Aksésibilitas otomatis",
+    "a11y_body": "Hiji éksekusi Playwright + axe anu kacatet ngahasilkeun 96 test case lulus: 72 pamariksaan axe per-rute (12 rute × 3 state × 2 proyék browser — Desktop Chrome sareng Pixel 5) ditambah 24 asersi tertarget. Unggal pamariksaan rute mastikeun nol pelanggaran axe dina set aturan axe-core WCAG 2.0/2.1 A+AA.",
+    "a11y_caveat": "96 téh jumlah test case: sanés jumlah rute, sanés jumlah audit, sareng sanés tinjauan manual atanapi sertifikasi. Pamariksaan otomatis teu tiasa ngadeteksi sadaya halangan.",
+    "build_label": "Gerbang mutu situs",
+    "build_body": "Situs ieu dijaga ku Prettier, build produksi, unit test, rangkéan Playwright + axe di luhur, sareng Lighthouse CI dina hasil build.",
+    "gates_note": "Unggal angka di halaman ieu tiasa direproduksi ku ngajalankeun skrip repositori sorangan."
+  },
+  "spoken_languages": {
+    "title": "Basa",
+    "items": ["Basa Indonésia", "Basa Inggris"]
+  },
+  "skills_tiers": {
+    "title": "Kaahlian dumasar tingkat bukti",
+    "note": "Téknologi anu dipaké dina pagawéan profésional teu sami sareng anu dipaké dina proyék pribadi, sareng duanana teu sami sareng anu ngan ukur katingali nalika nilik kode batur.",
+    "professional": {
+      "label": "Dipaké dina pagawéan profésional",
+      "items": ["Angular", "React", "Ant Design", "PrimeNG", "Tailwind CSS", "REST API"]
+    },
+    "portfolio": {
+      "label": "Dipaké dina proyék pribadi sareng portofolio",
+      "items": [
+        "TypeScript (strict — diverifikasi dina konfigurasi repositori)",
+        "Vue 3",
+        "Svelte 5 / SvelteKit",
+        "Next.js",
+        "Pinia",
+        "Angular Signals",
+        "Dexie / IndexedDB",
+        "Zod",
+        "Vitest",
+        "Playwright",
+        "axe-core",
+        "node --test",
+        "GitHub Actions (SHA-pinned)",
+        "Lighthouse CI",
+        "pnpm",
+        "Turborepo",
+        "tsup",
+        "Docker"
+      ]
+    },
+    "not_claimed": {
+      "label": "Aya dina proyék anu ditilik, henteu diklaim salaku pangalaman pribadi",
+      "items": ["Supabase", "Firebase", "Mux"]
+    }
+  },
+  "projects": {
+    "title": "Proyék",
+    "subtitle": "Aplikasi live sareng pakét terbit. Unggal tautan di handap parantos ditariksa nalika verifikasi, sareng unggal angka nyebatkeun jinis pangukuranna.",
+    "home_title": "Karya pilihan",
+    "home_cta": "Sadaya proyék sareng tautan pangrojong",
+    "flagship_title": "Aplikasi unggulan",
+    "flagship_recipe": "Kumaha klasifikasi unggulan ditangtukeun",
+    "flagship_note": "Klasifikasi disalin tina daptar verifikasi, henteu pernah dipeunteun deui: dua aplikasi sareng hiji pakét ngagaduhan status unggulan; sésana pangrojong atanapi ngan ukur kadaptar.",
+    "package_title": "Pakét unggulan",
+    "supporting_title": "Aplikasi live pangrojong",
+    "listed_title": "Ngan ukur kadaptar",
+    "counts": {
+      "title": "Angka disebatkeun sakali supados henteu kedah disimpulkeun di tempat sanés",
+      "flagships": "{{flagships}} unggulan — {{flagshipApplications}} aplikasi sareng {{verifiedPackageSets}} pakét",
+      "additional": "{{supportingApplications}} aplikasi live pangrojong sareng {{listedOnlyPackages}} proyék ngan ukur kadaptar",
+      "applications": "{{verifiedLiveApplications}} aplikasi live terverifikasi sadayana",
+      "playground": "{{playgroundUrls}} URL playground, nyaéta situs demo — henteu pernah diitung salaku aplikasi atanapi proyék",
+      "entries": "{{count}} éntri di halaman ieu"
+    },
+    "kind": {
+      "application": "Aplikasi",
+      "package": "Pakét",
+      "cli": "CLI"
+    },
+    "classification": {
+      "verified": "Terverifikasi",
+      "listed": "Ngan ukur kadaptar"
+    },
+    "tier": {
+      "flagship": "Unggulan",
+      "supporting": "Pangrojong",
+      "listed": "Ngan ukur kadaptar"
+    },
+    "measurement": {
+      "test_cases": "{{count}} test case otomatis ({{command}})",
+      "test_files": "{{count}} berkas uji ({{command}})",
+      "test_cases_suites": "{{count}} test case dina {{suites}} suite ({{command}})",
+      "harness_assertions": "{{count}} asersi harness tina lima skrip verifikasi ({{command}})"
+    },
+    "links_label": "Tautan",
+    "disclosure_label": "Katerangan",
+    "items": {
+      "social-scheduler": {
+        "summary": "Perencanaan kontén local-first: itungan antrean, komprési média, sareng logika publikasi sadayana jalan di browser.",
+        "detail": "State hirup di Pinia di luhur IndexedDB, ku kituna unggal aturan penjadwalan tiasa diuji tanpa backend — éta anu dilakukeun ku test suite-na. Publikasi dimodelkeun, sanés dikirim: teu aya jejaring sosial anu dihubungan."
+      },
+      "crypto-terminal": {
+        "summary": "Terminal finansial berbasis keyboard kalayan order book, ledger, analitik, sareng éksekusi tersimulasi.",
+        "detail": "Pasar téh simulasi random-walk lokal sareng aplikasi henteu ngalakukeun panggilan jaringan, ku kituna antarbeungeutna deterministik sareng tiasa diuji. Data simulasi, rékayasa interaksi nyata."
+      },
+      "fetch-doctor": {
+        "summary": "Ngadeteksi zombie fetch sareng AbortController anu leungit dina React 19.",
+        "detail": "Bagian anu paling hese nyaéta ngabédakeun pamundut in-flight anu kalacak sareng anu henteu kalacak, ku kituna unmount ngalaporkeun persis hiji kabocoran sanés hiji itungan — bédana éta anu dikonci ku test suite.",
+        "note": "URL playground téh situs demo. Éta sanés pakétna sareng sanés aplikasi anu dideploy."
+      },
+      "crm-workspace": {
+        "summary": "Konsol CRM Angular + NG-ZORRO kalayan tampilan executive pipeline."
+      },
+      "help-desk": {
+        "summary": "Sistem tikét Angular + Supabase kalayan fallback offline anu kadokuméntasikeun.",
+        "note": "Integrasi Supabase henteu diéksekusi nalika verifikasi sareng kacatet salaku can terverifikasi; fallback offline-na kadokuméntasikeun sareng dijalankeun."
+      },
+      "svelte-reads": {
+        "summary": "Komunitas buku SvelteKit 5 Runes.",
+        "note": "Pamundut Firestore kahalangan nalika verifikasi, ku kituna integrasi backend kacatet salaku can terverifikasi."
+      },
+      "form-builder": {
+        "summary": "Studio formulir drag-and-drop kalayan logika kondisional."
+      },
+      "board-games": {
+        "summary": "Genep set aturan kaulinan papan di luhur Supabase Realtime kalayan antrean sinkronisasi IndexedDB.",
+        "note": "Integrasi Supabase Realtime henteu diéksekusi nalika verifikasi sareng kacatet salaku can terverifikasi."
+      },
+      "habit-grid": {
+        "summary": "Palacak kabiasaan Vue 3."
+      },
+      "commerce-admin": {
+        "summary": "Dasbor inventaris Ant Design kalayan panyimpenan Dexie offline-first.",
+        "note": "Repositori ieu henteu ngagaduhan skrip test; 4.295 asersina asalna tina lima skrip verifikasi mandiri, janten éta asersi harness, sanés itungan unit test."
+      },
+      "apograph": {
+        "summary": "CLI TypeScript 17 rébu baris kalayan modul crawler, harvester, synthesizer, compiler, verifier, sareng MCP server.",
+        "note": "Kadaptar, sanés diunggulkeun: teu aya deployment, sareng hiji klaim README anu nopang (baseline visual/struktural 75–85%) teu tiasa direproduksi."
+      }
+    }
   },
   "experience": {
     "title": "Pangalaman Gawé",
     "items": [
       {
-        "company": "Direktorat Jenderal Bea dan Cukai (Outsourced via PT Altros Teknologi)",
-        "role": "Frontend Developer",
+        "company": "Direktorat Jenderal Bea dan Cukai (Outsourced by PT Altros Teknologi)",
+        "role": "Frontend Developer · React · Ant Design",
         "period": "Pébruari 2025 – Ayeuna",
         "location": "Jakarta, Indonésia",
         "desc": [
-          "Ngamekarkeun sareng ngarawat modul microfrontend inti dina sistem CEISA 4.0 sareng Portal Pengguna Jasa ngagunakeun React.js sareng Ant Design.",
-          "Gawé bareng raket sareng tim backend dina integrasi RESTful API pikeun mastikeun kaamanan data sareng responsivitas antarbeungeut.",
-          "Nganalisis, ngalakukeun debugging, sareng ngabereskeun masalah téknis kritis pikeun ningkatkeun stabilitas platform pikeun pamaké éksternal."
+          "Ngawangun sareng ngarawat layar frontend pikeun CEISA 4.0 sareng Portal Pengguna Jasa, platform layanan kapabean anu dipaké ku pamaké éksternal.",
+          "Ngahijikeun endpoint REST backend kana tampilan React + Ant Design, damel tina kontrak API anu dipiboga ku tim backend.",
+          "Nyelidik sareng ngalereskeun cacat frontend anu dilaporkeun dina platform layanan."
         ]
       },
       {
-        "company": "PT Bank Mandiri (Persero) Tbk (Outsourced via PT Lawencon International)",
-        "role": "Software Engineer",
+        "company": "PT Bank Mandiri (Persero) Tbk — Kopra by Bank Mandiri (Outsourced by PT Lawencon International)",
+        "role": "Software Engineer · Angular · Tailwind CSS",
         "period": "April 2024 – Désémber 2024",
         "location": "Jakarta, Indonésia",
         "desc": [
-          "Ngamekarkeun modul frontend perbankan korporasi (Export Letter of Credit, Document Tracker, Auto-Debit, EIPP, sareng VA Collection) ngagunakeun Angular sareng TypeScript.",
-          "Ngawangun komponén antarbeungeut anu responsif sareng modular dumasar kana Tailwind CSS saluyu sareng spésifikasi desain Figma.",
-          "Ilubiung dina code review tim, ngaoptimalkeun arsitektur modular komponén, sareng nyusun dokuméntasi téknis dina Confluence."
+          "Ngawangun modul frontend pikeun Export Letter of Credit, Document Tracker, Auto-Debit, EIPP, sareng VA Collection — produk perbankan korporasi.",
+          "Ngalaksanakeun layar transaksi sareng palacakan nganggo Angular sareng Tailwind CSS, kana layanan backend anu dipiboga ku tim sanés.",
+          "Nijiaui sareng ngarévisi komponén babarengan sangkan paripolah UI tetep konsisten antar modul."
         ]
       },
       {
         "company": "PT Lawencon Internasional",
-        "role": "Frontend Developer",
+        "role": "Frontend Developer · Angular · PrimeNG",
         "period": "Pébruari 2024 – Maret 2024",
         "location": "Jakarta, Indonésia",
         "desc": [
-          "Ngamekarkeun fitur frontend HRIS (Linov) pikeun modul payroll, presénsi, sareng manajemén karyawan ngagunakeun Angular sareng PrimeNG.",
-          "Ngarobih wireframe janten antarbeungeut modular anu responsif pikeun ningkatkeun kapulihan sareng éfisiénsi basis kode."
+          "Nyumbang kana pagawéan frontend HRIS (Linov) — fitur payroll, presénsi, sareng manajemén karyawan."
         ]
       },
       {
         "company": "PT Dyandra Promosindo",
-        "role": "Project Officer",
+        "role": "Project Officer · peran non-rékayasa",
         "period": "Juni 2021 – Nopémber 2022",
         "location": "Jakarta, Indonésia",
         "desc": [
-          "Ngalarapkeun infrastruktur téknis virtual (integrasi VMIX/Zoom) sareng operasional siaran langsung (live streaming) pikeun webinar skala nasional."
+          "Ngalola infrastruktur acara virtual (VMIX/Zoom) sareng logistik siaran langsung pikeun webinar skala nasional."
         ]
       }
     ]
   },
   "actions": {
     "download_cv": "Unduh CV",
-    "all_themes": "Sadaya Téma"
+    "all_themes": "Sadaya Téma",
+    "back_to_cv": "Balik deui ka CV",
+    "explore_themes": "Kotéktak 9 prését téma",
+    "view_projects": "Sadaya proyék sareng tautan",
+    "view_notes_hub": "Puseur catetan dibantuan AI",
+    "view_catalog": "Katalog proyék",
+    "back_to_home": "Balik deui ka halaman CV",
+    "theme_panel": "panel prését téma",
+    "select_language": "pilih basa",
+    "open_dossier": "buka dossier developer",
+    "toggle_sort": "robah urutan"
   },
   "nav": {
     "about": "Ngeunaan Simkuring",
+    "projects": "Proyék",
     "experience": "Pangalaman",
     "skills": "Kaahlian",
     "education": "Atikan",
@@ -169,8 +320,67 @@
   "contact": {
     "title": "Kontak",
     "email": "mmaulanayusuf777@gmail.com",
-    "phone": "+6281292316096",
     "linkedin": "linkedin.com/in/muhammad-maulana-yusuf",
     "github": "github.com/mmy-lana"
+  },
+  "themes_teaser": {
+    "_todo": "TODO: translate themes_teaser to Sundanese. English strings duplicated below so the section never renders blank.",
+    "aria_section": "Themes showcase",
+    "eyebrow": "ALSO BUILT BY THIS PERSON",
+    "heading": "The same CV. Nine different ways.",
+    "sub": "Each theme is a fully working frontend — different layout, different motion, same data.",
+    "cyberpunk": {
+      "chip": "MATRIX DAY",
+      "name": "Cyberpunk Neon",
+      "desc": "Digital rain canvas · glitch effects · dark only",
+      "explore": "Explore theme"
+    },
+    "gradient_flow": {
+      "chip": "SUNRISE MESH",
+      "name": "Gradient Flow",
+      "desc": "WebGL aurora mesh · cursor-reactive · light + dark",
+      "explore": "Explore theme"
+    },
+    "retro_computer": {
+      "chip": "DOS 3.30 SHELL",
+      "name": "Retro Computer",
+      "desc": "Pigura jandéla MS-DOS · parser paréntah CLI anu jalan · ngan poék",
+      "explore": "Kotéktak téma"
+    },
+    "view_all": "Tingali sadaya 9 téma"
+  },
+  "footer_grid": {
+    "_todo": "TODO: translate footer_grid to Sundanese. English duplicated below.",
+    "aria_section": "Footer showcase",
+    "download": {
+      "tag": "DOWNLOAD",
+      "label": "Download CV",
+      "desc": "PDF · always current"
+    },
+    "themes": {
+      "tag": "THEMES",
+      "label": "Explore themes",
+      "desc": "9 layouts, one CV"
+    },
+    "projects": {
+      "tag": "PROJECTS",
+      "label": "All projects",
+      "desc": "Every link, one place"
+    },
+    "catalog": {
+      "tag": "CATALOG",
+      "label": "Project catalog",
+      "desc": "113 entries, filtered"
+    },
+    "notes": {
+      "tag": "NOTES",
+      "label": "Notes hub",
+      "desc": "AI-assisted, sourced",
+      "alts": [
+        "Thinking out loud, sourced.",
+        "Every note has a reference.",
+        "AI writes, human verifies."
+      ]
+    }
   }
 }

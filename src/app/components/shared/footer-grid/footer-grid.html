@@ -1,0 +1,144 @@
+<section
+  class="fg2-section -mx-4 border-t-[0.5px] border-slate-200/80 bg-slate-50/50 px-4 py-6 sm:-mx-6 sm:px-6 dark:border-white/10 dark:bg-white/[0.03]"
+  [attr.aria-label]="'footer_grid.aria_section' | translate"
+>
+  <div class="fg2-row">
+    <!-- 1. Download CV — glass crack + download bar, then a burst on activation. -->
+    <button
+      type="button"
+      tabindex="0"
+      class="fg2-cell fg2-cell--download"
+      data-fg="download"
+      (mouseenter)="enter($event)"
+      (mouseleave)="leave($event)"
+      (focus)="enter($event)"
+      (blur)="leave($event)"
+      (keydown)="onKeydown($event)"
+      (click)="onDownloadClick($event)"
+    >
+      <span class="fg2-tag">{{ 'footer_grid.download.tag' | translate }}</span>
+      <span class="fg2-icon">
+        <app-cv-icon name="download" size="w-[18px] h-[18px]" />
+      </span>
+      <span class="fg2-bottom">
+        <span class="fg2-name">{{ 'footer_grid.download.label' | translate }}</span>
+        <span class="fg2-desc">{{ 'footer_grid.download.desc' | translate }}</span>
+      </span>
+
+      <svg
+        class="fg2-crack"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path pathLength="1" d="M35 40 L 10 6" />
+        <path pathLength="1" d="M35 40 L 42 4" />
+        <path pathLength="1" d="M35 40 L 80 14" />
+        <path pathLength="1" d="M35 40 L 97 42" />
+        <path pathLength="1" d="M35 40 L 76 80" />
+        <path pathLength="1" d="M35 40 L 44 97" />
+        <path pathLength="1" d="M35 40 L 8 82" />
+        <path pathLength="1" d="M35 40 L 2 30" />
+      </svg>
+      <span class="fg2-progress" aria-hidden="true"></span>
+    </button>
+
+    <!-- 2. Explore themes — surface cycle across the nine presets. -->
+    <a
+      routerLink="/themes"
+      tabindex="0"
+      class="fg2-cell fg2-cell--themes"
+      data-fg="themes"
+      (mouseenter)="enter($event)"
+      (mouseleave)="leave($event)"
+      (focus)="enter($event)"
+      (blur)="leave($event)"
+      (keydown)="onKeydown($event)"
+    >
+      <span class="fg2-tag">{{ 'footer_grid.themes.tag' | translate }}</span>
+      <span class="fg2-icon">
+        <app-cv-icon name="palette" size="w-[18px] h-[18px]" />
+      </span>
+      <span class="fg2-bottom">
+        <span class="fg2-name">{{ 'footer_grid.themes.label' | translate }}</span>
+        <span class="fg2-desc">{{ 'footer_grid.themes.desc' | translate }}</span>
+      </span>
+    </a>
+
+    <!-- 3. All projects — kill-feed counter. -->
+    <a
+      routerLink="/projects"
+      tabindex="0"
+      class="fg2-cell fg2-cell--projects"
+      data-fg="projects"
+      (mouseenter)="enter($event)"
+      (mouseleave)="leave($event)"
+      (focus)="enter($event)"
+      (blur)="leave($event)"
+      (keydown)="onKeydown($event)"
+    >
+      <span class="fg2-tag">{{ 'footer_grid.projects.tag' | translate }}</span>
+      <span class="fg2-icon">
+        <app-cv-icon name="rocket" size="w-[18px] h-[18px]" />
+      </span>
+      <span class="fg2-bottom">
+        <span class="fg2-name">{{ 'footer_grid.projects.label' | translate }}</span>
+        <span class="fg2-desc">{{ 'footer_grid.projects.desc' | translate }}</span>
+      </span>
+      <span class="fg2-counter" aria-hidden="true">0</span>
+    </a>
+
+    <!-- 4. Project catalog — repeating corrupted-data glitch. -->
+    <a
+      [href]="catalogUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+      tabindex="0"
+      class="fg2-cell fg2-cell--catalog"
+      data-fg="catalog"
+      (mouseenter)="enter($event)"
+      (mouseleave)="leave($event)"
+      (focus)="enter($event)"
+      (blur)="leave($event)"
+      (keydown)="onKeydown($event)"
+    >
+      <span class="fg2-tag">{{ 'footer_grid.catalog.tag' | translate }}</span>
+      <span class="fg2-icon">
+        <app-cv-icon name="layers" size="w-[18px] h-[18px]" />
+      </span>
+      <span class="fg2-bottom">
+        <span class="fg2-name">{{ 'footer_grid.catalog.label' | translate }}</span>
+        <span class="fg2-desc">{{ 'footer_grid.catalog.desc' | translate }}</span>
+      </span>
+      <span class="fg2-scanline" aria-hidden="true"></span>
+    </a>
+
+    <!-- 5. Notes hub — AI typewriter with a blinking cursor. -->
+    <a
+      [href]="notesHubUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+      tabindex="0"
+      class="fg2-cell fg2-cell--notes"
+      data-fg="notes"
+      (mouseenter)="enter($event)"
+      (mouseleave)="leave($event)"
+      (focus)="enter($event)"
+      (blur)="leave($event)"
+      (keydown)="onKeydown($event)"
+    >
+      <span class="fg2-tag">{{ 'footer_grid.notes.tag' | translate }}</span>
+      <span class="fg2-icon">
+        <app-cv-icon name="book-open" size="w-[18px] h-[18px]" />
+      </span>
+      <span class="fg2-bottom">
+        <span class="fg2-name">{{ 'footer_grid.notes.label' | translate }}</span>
+        <span class="fg2-desc">
+          <span class="fg2-typed">{{ 'footer_grid.notes.desc' | translate }}</span
+          ><span class="fg2-cursor" aria-hidden="true">|</span>
+        </span>
+      </span>
+    </a>
+  </div>
+</section>

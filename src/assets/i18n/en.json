@@ -1,19 +1,21 @@
 {
   "home": {
     "title": "One CV, Multiple Themes",
-    "subtitle": "Same content, different styles. Choose your vibe.",
+    "subtitle": "The same CV content, rendered nine different ways. This is an optional presentation gallery — the CV itself lives on the homepage.",
     "badge": "Same CV",
-    "explore": "Explore"
+    "explore": "Explore",
+    "gallery_hint": "This gallery is an alternative presentation of the same CV. Each preset below opens the full CV in a different layout.",
+    "back_to_cv": "Back to the CV"
   },
   "ecosystem": {
     "title": "Developer Ecosystem & Live Platforms",
-    "subtitle": "Production platforms, diagnostics, and technical knowledge hubs",
-    "projects_title": "110+ Projects Catalog",
-    "projects_badge": "Live Apps & Tools",
-    "projects_desc": "Interactive catalog with 110+ applications, devtools, and flagship diagnostic suites (leak-doctor, fetch-doctor).",
+    "subtitle": "Live applications, published packages, and a notes hub",
+    "projects_title": "Project Catalog",
+    "projects_badge": "Catalog & Devtools",
+    "projects_desc": "Interactive catalog of applications, developer tooling, and published packages, with a live URL wherever one was verified.",
     "uth_title": "Under The Hood",
-    "uth_badge": "Engineering Hub",
-    "uth_desc": "Deep architectural breakdowns across 285+ technical topics with 4-depth conceptual breakdowns."
+    "uth_badge": "AI-assisted notes",
+    "uth_desc": "An AI-assisted learning and notes hub. Content provenance is disclosed on the site itself; it is a reading collection, not a technical publication or an engineering credential."
   },
   "themes_data": {
     "minimalist": {
@@ -55,66 +57,215 @@
   },
   "about": {
     "name": "Muhammad Maulana Yusuf",
-    "title": "Frontend Developer",
-    "summary": "Experienced Frontend Developer with a solid background in Informatics Engineering (GPA: 3.54). Proven track record of translating complex Figma designs into responsive enterprise applications. Experienced in building and maintaining web modules across financial systems (Bank Mandiri) and government service platforms (Bea Cukai) using Angular, React.js, and TypeScript.",
-    "location": "South Bogor, West Java",
+    "title": "Frontend Developer — Angular · React · TypeScript",
+    "summary": "Frontend Developer building enterprise applications for Indonesian banking and government systems — corporate banking modules at Kopra by Bank Mandiri, and customs service platforms at Bea Cukai. I work in Angular and React, and I ship interfaces with automated accessibility checks, test suites and CI gates rather than untested UI. My portfolio is public and verifiable: live applications, published npm packages, and repositories whose test suites and deployments can be checked directly.",
+    "location": "South Bogor, West Java, Indonesia (WIB / UTC+7)",
     "email": "mmaulanayusuf777@gmail.com",
-    "phone": "+6281292316096",
     "linkedin": "linkedin.com/in/muhammad-maulana-yusuf",
     "github": "github.com/mmy-lana"
+  },
+  "availability": {
+    "title": "Availability",
+    "remote": "Open to remote opportunities from Indonesia, including international remote roles where the employer supports working from Indonesia.",
+    "timezone": "Based in WIB (UTC+7), with flexibility for reasonable timezone overlap.",
+    "notice": "Approximately one month's notice; earlier release may be negotiable."
+  },
+  "evidence": {
+    "title": "Verifiable evidence",
+    "a11y_label": "Automated accessibility",
+    "a11y_body": "One recorded Playwright + axe run finished 96 passing test cases: 72 route-level axe scans (12 routes × 3 states × 2 browser projects — Desktop Chrome and Pixel 5) plus 24 targeted assertions. Every route scan asserts zero axe violations under axe-core's WCAG 2.0/2.1 A+AA rule sets.",
+    "a11y_caveat": "96 is a count of test cases: not a route count, not an audit count, and not a manual review or certification. Automated scanning cannot detect every barrier.",
+    "build_label": "Site quality gates",
+    "build_body": "This site is gated by Prettier, a production build, unit tests, the Playwright + axe suite above, and Lighthouse CI on the built artifact.",
+    "gates_note": "Every figure on this page can be reproduced by running the repository's own scripts."
+  },
+  "spoken_languages": {
+    "title": "Languages",
+    "items": ["Indonesian", "English"]
+  },
+  "skills_tiers": {
+    "title": "Skills by evidence tier",
+    "note": "A technology used in professional employment is not the same as one used in a personal project, and neither is the same as one merely observed while reviewing someone else's code.",
+    "professional": {
+      "label": "Used in professional employment",
+      "items": ["Angular", "React", "Ant Design", "PrimeNG", "Tailwind CSS", "REST APIs"]
+    },
+    "portfolio": {
+      "label": "Used in personal and portfolio projects",
+      "items": [
+        "TypeScript (strict — verified in repository configs)",
+        "Vue 3",
+        "Svelte 5 / SvelteKit",
+        "Next.js",
+        "Pinia",
+        "Angular Signals",
+        "Dexie / IndexedDB",
+        "Zod",
+        "Vitest",
+        "Playwright",
+        "axe-core",
+        "node --test",
+        "GitHub Actions (SHA-pinned)",
+        "Lighthouse CI",
+        "pnpm",
+        "Turborepo",
+        "tsup",
+        "Docker"
+      ]
+    },
+    "not_claimed": {
+      "label": "Present in work reviewed, not claimed as personal experience",
+      "items": ["Supabase", "Firebase", "Mux"]
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "Live applications and published packages. Every link below was probed during verification, and every figure names its measurement type.",
+    "home_title": "Selected work",
+    "home_cta": "All projects and supporting links",
+    "flagship_title": "Flagship applications",
+    "flagship_recipe": "How the flagship classification works",
+    "flagship_note": "Classification is copied from the verification shortlist, never re-ranked: two applications and one package are flagships; everything else is supporting or listed-only.",
+    "package_title": "Flagship package",
+    "supporting_title": "Supporting live applications",
+    "listed_title": "Listed only",
+    "counts": {
+      "title": "Counts, stated once so nothing downstream has to infer them",
+      "flagships": "{{flagships}} flagships — {{flagshipApplications}} applications and {{verifiedPackageSets}} package",
+      "additional": "{{supportingApplications}} supporting live applications and {{listedOnlyPackages}} listed-only project",
+      "applications": "{{verifiedLiveApplications}} verified live applications in total",
+      "playground": "{{playgroundUrls}} playground URL, which is a demo site — never counted as an application or as a project",
+      "entries": "{{count}} entries on this page"
+    },
+    "kind": {
+      "application": "Application",
+      "package": "Package",
+      "cli": "CLI"
+    },
+    "classification": {
+      "verified": "Verified",
+      "listed": "Listed only"
+    },
+    "tier": {
+      "flagship": "Flagship",
+      "supporting": "Supporting",
+      "listed": "Listed only"
+    },
+    "measurement": {
+      "test_cases": "{{count}} automated test cases ({{command}})",
+      "test_files": "{{count}} test files ({{command}})",
+      "test_cases_suites": "{{count}} test cases across {{suites}} suites ({{command}})",
+      "harness_assertions": "{{count}} harness assertions across five verify scripts ({{command}})"
+    },
+    "links_label": "Links",
+    "disclosure_label": "Disclosure",
+    "items": {
+      "social-scheduler": {
+        "summary": "Local-first content planning: queue maths, media compression and publication logic all run in the browser.",
+        "detail": "State lives in Pinia over IndexedDB, so every scheduling rule is exercisable without a backend — which is what the test suite does. Publishing is modelled, not delivered: no social network is contacted."
+      },
+      "crypto-terminal": {
+        "summary": "Keyboard-first financial terminal with an order book, ledger, analytics and simulated execution.",
+        "detail": "The market is a local random-walk simulation and the app makes zero network calls, so the interface is deterministic and testable. Simulated data, real interaction engineering."
+      },
+      "fetch-doctor": {
+        "summary": "Detects zombie fetches and missing AbortControllers in React 19.",
+        "detail": "The hard part was distinguishing tracked from untracked in-flight requests, so an unmount reports exactly one leak instead of a count — that distinction is what the suite pins down.",
+        "note": "The playground URL is a demo site. It is not the package and not a deployed application."
+      },
+      "crm-workspace": {
+        "summary": "Angular + NG-ZORRO CRM console with an executive pipeline view."
+      },
+      "help-desk": {
+        "summary": "Angular + Supabase ticketing system with a documented offline fallback.",
+        "note": "The Supabase integration was not executed during verification and is recorded as unverified; the offline fallback is documented and was exercised."
+      },
+      "svelte-reads": {
+        "summary": "SvelteKit 5 Runes book community.",
+        "note": "Firestore requests were blocked during verification, so the backend integration is recorded as unverified."
+      },
+      "form-builder": {
+        "summary": "Drag-and-drop form studio with conditional logic."
+      },
+      "board-games": {
+        "summary": "Six board-game rulesets over Supabase Realtime with an IndexedDB sync queue.",
+        "note": "The Supabase Realtime integration was not executed during verification and is recorded as unverified."
+      },
+      "habit-grid": {
+        "summary": "Vue 3 habit tracker."
+      },
+      "commerce-admin": {
+        "summary": "Ant Design inventory dashboard with offline-first Dexie storage.",
+        "note": "The repository has no test script; its 4,295 assertions come from five standalone verify scripts, so they are harness assertions rather than a unit-test count."
+      },
+      "apograph": {
+        "summary": "A 17k-line TypeScript CLI with crawler, harvester, synthesizer, compiler, verifier and MCP server modules.",
+        "note": "Listed rather than promoted: there is no deployment, and one load-bearing README claim (a 75–85% visual/structural baseline) could not be reproduced."
+      }
+    }
   },
   "experience": {
     "title": "Work Experience",
     "items": [
       {
         "company": "Direktorat Jenderal Bea dan Cukai (Outsourced by PT Altros Teknologi)",
-        "role": "Frontend Developer",
+        "role": "Frontend Developer · React · Ant Design",
         "period": "February 2025 – Present",
         "location": "Jakarta, Indonesia",
         "desc": [
-          "Developed and maintained core microfrontend modules within the CEISA 4.0 and Portal Pengguna Jasa systems using React.js and Ant Design.",
-          "Collaborated closely with backend teams to integrate RESTful APIs, ensuring secure data handling and responsive layouts.",
-          "Identified, debugged, and resolved system-critical frontend bugs, enhancing portal stability for external users."
+          "Built and maintained frontend screens for CEISA 4.0 and Portal Pengguna Jasa, the customs service platforms used by external users.",
+          "Integrated backend REST endpoints into React + Ant Design views, working from API contracts owned by the backend team.",
+          "Investigated and fixed frontend defects reported against the service platforms."
         ]
       },
       {
-        "company": "PT Bank Mandiri (Persero) Tbk (Outsourced by PT Lawencon International)",
-        "role": "Software Engineer",
+        "company": "PT Bank Mandiri (Persero) Tbk — Kopra by Bank Mandiri (Outsourced by PT Lawencon International)",
+        "role": "Software Engineer · Angular · Tailwind CSS",
         "period": "April 2024 – December 2024",
         "location": "Jakarta, Indonesia",
         "desc": [
-          "Developed core frontend modules for corporate banking services (Export Letter of Credit, Document Tracker, Auto-Debit, EIPP, and VA Collection) using Angular and TypeScript.",
-          "Built responsive, utility-first UI elements with Tailwind CSS based on Figma design specifications.",
-          "Participated in team code reviews, optimized component modularity, and maintained technical documentation in Confluence."
+          "Built frontend modules for Export Letter of Credit, Document Tracker, Auto-Debit, EIPP and VA Collection — corporate banking products.",
+          "Implemented transaction and tracking screens in Angular with Tailwind CSS, against backend services owned by other teams.",
+          "Reviewed and revised shared components so UI behaviour stayed consistent across modules."
         ]
       },
       {
         "company": "PT Lawencon Internasional",
-        "role": "Frontend Developer",
+        "role": "Frontend Developer · Angular · PrimeNG",
         "period": "February 2024 – March 2024",
         "location": "Jakarta, Indonesia",
         "desc": [
-          "Developed HRIS (Linov) frontend features for payroll, attendance, and employee management using Angular and PrimeNG.",
-          "Translated wireframes into responsive modular UIs, improving codebase cleanliness and maintainability."
+          "Contributed frontend work on HRIS (Linov) — payroll, attendance and employee-management features."
         ]
       },
       {
         "company": "PT Dyandra Promosindo",
-        "role": "Project Officer",
+        "role": "Project Officer · non-engineering role",
         "period": "June 2021 – November 2022",
         "location": "Jakarta, Indonesia",
         "desc": [
-          "Managed technical virtual infrastructure (VMIX/Zoom integration) and live stream logistics for national-scale webinars."
+          "Managed virtual event infrastructure (VMIX/Zoom) and live-stream logistics for national-scale webinars."
         ]
       }
     ]
   },
   "actions": {
     "download_cv": "Download CV",
-    "all_themes": "All Themes"
+    "all_themes": "All Themes",
+    "back_to_cv": "Back to the CV",
+    "explore_themes": "Explore the 9 theme presets",
+    "view_projects": "All projects and links",
+    "view_notes_hub": "AI-assisted notes hub",
+    "view_catalog": "Project catalog",
+    "back_to_home": "Back to the CV homepage",
+    "theme_panel": "theme preset panel",
+    "select_language": "select language",
+    "open_dossier": "open developer dossier",
+    "toggle_sort": "toggle sort order"
   },
   "nav": {
     "about": "About Me",
+    "projects": "Projects",
     "experience": "Experience",
     "skills": "Skills",
     "education": "Education",
@@ -169,8 +320,65 @@
   "contact": {
     "title": "Contact",
     "email": "mmaulanayusuf777@gmail.com",
-    "phone": "+6281292316096",
     "linkedin": "linkedin.com/in/muhammad-maulana-yusuf",
     "github": "github.com/mmy-lana"
+  },
+  "themes_teaser": {
+    "aria_section": "Themes showcase",
+    "eyebrow": "ALSO BUILT BY THIS PERSON",
+    "heading": "The same CV. Nine different ways.",
+    "sub": "Each theme is a fully working frontend — different layout, different motion, same data.",
+    "cyberpunk": {
+      "chip": "MATRIX DAY",
+      "name": "Cyberpunk Neon",
+      "desc": "Digital rain canvas · glitch effects · dark only",
+      "explore": "Explore theme"
+    },
+    "gradient_flow": {
+      "chip": "SUNRISE MESH",
+      "name": "Gradient Flow",
+      "desc": "WebGL aurora mesh · cursor-reactive · light + dark",
+      "explore": "Explore theme"
+    },
+    "retro_computer": {
+      "chip": "DOS 3.30 SHELL",
+      "name": "Retro Computer",
+      "desc": "MS-DOS window frame · working CLI command parser · dark only",
+      "explore": "Explore theme"
+    },
+    "view_all": "See all 9 themes"
+  },
+  "footer_grid": {
+    "aria_section": "Footer showcase",
+    "download": {
+      "tag": "DOWNLOAD",
+      "label": "Download CV",
+      "desc": "PDF · always current"
+    },
+    "themes": {
+      "tag": "THEMES",
+      "label": "Explore themes",
+      "desc": "9 layouts, one CV"
+    },
+    "projects": {
+      "tag": "PROJECTS",
+      "label": "All projects",
+      "desc": "Every link, one place"
+    },
+    "catalog": {
+      "tag": "CATALOG",
+      "label": "Project catalog",
+      "desc": "113 entries, filtered"
+    },
+    "notes": {
+      "tag": "NOTES",
+      "label": "Notes hub",
+      "desc": "AI-assisted, sourced",
+      "alts": [
+        "Thinking out loud, sourced.",
+        "Every note has a reference.",
+        "AI writes, human verifies."
+      ]
+    }
   }
 }

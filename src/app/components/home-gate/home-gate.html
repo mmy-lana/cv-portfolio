@@ -13,14 +13,14 @@
   [class.bg-[#f8fafc]]="!themeService.isDarkMode()"
   [class.text-slate-800]="!themeService.isDarkMode()"
 >
-  <app-global-navbar />
+  <app-global-navbar [showHomeButton]="true" />
 
   <h1 class="sr-only">{{ 'home.title' | translate }} — {{ 'about.name' | translate }}</h1>
 
   <!-- ECOSYSTEM SPOTLIGHT STRIP (MOBILE OPTIMIZED) -->
   <section class="max-w-6xl mx-auto pt-8 pb-4">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <!-- 110+ PROJECTS CATALOG BANNER -->
+      <!-- PROJECT CATALOG BANNER -->
       <a
         href="https://portfolio.mmylana.my.id"
         target="_blank"
@@ -68,7 +68,7 @@
                 [class.text-amber-300]="themeService.isDarkMode()"
                 [class.bg-amber-100]="!themeService.isDarkMode()"
                 [class.text-amber-800]="!themeService.isDarkMode()"
-                >110+ APPS</span
+                >{{ 'ecosystem.projects_badge' | translate }}</span
               >
             </div>
             <p
@@ -139,7 +139,7 @@
                 [class.text-emerald-300]="themeService.isDarkMode()"
                 [class.bg-emerald-100]="!themeService.isDarkMode()"
                 [class.text-emerald-800]="!themeService.isDarkMode()"
-                >285+ TOPICS</span
+                >{{ 'ecosystem.uth_badge' | translate }}</span
               >
             </div>
             <p
@@ -172,7 +172,7 @@
         [class.text-slate-400]="themeService.isDarkMode()"
         [class.text-slate-500]="!themeService.isDarkMode()"
       >
-        Select a theme preset to preview layout architecture ({{ themes.length }} presets)
+        {{ 'home.gallery_hint' | translate }} ({{ themes.length }} presets)
       </p>
     </div>
 

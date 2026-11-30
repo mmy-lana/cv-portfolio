@@ -1,0 +1,134 @@
+<section
+  #teaserRoot
+  class="-mx-4 border-t border-slate-200/80 bg-slate-50/50 px-4 py-6 sm:-mx-6 sm:px-6 sm:py-8 dark:border-white/10 dark:bg-white/[0.03]"
+  [attr.aria-label]="'themes_teaser.aria_section' | translate"
+>
+  <!-- Eyebrow + heading + sub reveal together, before the card stagger. -->
+  <div class="teaser-reveal max-w-2xl" [class.is-visible]="isVisible()">
+    <p
+      class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-600 dark:text-slate-400"
+    >
+      <span
+        class="teaser-dot h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"
+        aria-hidden="true"
+      ></span>
+      {{ 'themes_teaser.eyebrow' | translate }}
+    </p>
+
+    <h2
+      class="mt-3 text-xl font-medium tracking-tight text-slate-900 sm:text-[22px] dark:text-white"
+    >
+      {{ 'themes_teaser.heading' | translate }}
+    </h2>
+
+    <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+      {{ 'themes_teaser.sub' | translate }}
+    </p>
+  </div>
+
+  <!--
+    One clean row of three featured demos. The entrance animation lives on each wrapper,
+    never on the card itself: the reveal animation's fill-mode owns `transform` once it
+    finishes, so a card that animated itself could never apply its own hover lift.
+  -->
+  <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+    <div class="teaser-reveal teaser-delay-1 flex min-w-0" [class.is-visible]="isVisible()">
+      <a
+        [routerLink]="['/', 'cyberpunk']"
+        class="teaser-card teaser-card--cyber flex w-full flex-col justify-between rounded-xl border-[0.5px] border-white/15 bg-[#0a0f1e] p-3.5 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:p-5"
+      >
+        <div>
+          <span
+            class="inline-flex items-center rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2 py-0.5 font-mono text-[10px] font-bold tracking-[0.12em] text-[#00f0ff]"
+          >
+            {{ 'themes_teaser.cyberpunk.chip' | translate }}
+          </span>
+
+          <h3 class="mt-2.5 text-sm font-bold text-white">
+            {{ 'themes_teaser.cyberpunk.name' | translate }}
+          </h3>
+
+          <p class="mt-1 text-[11px] leading-relaxed text-slate-400">
+            {{ 'themes_teaser.cyberpunk.desc' | translate }}
+          </p>
+        </div>
+
+        <p class="mt-4 flex items-center gap-1.5 text-[11px] font-bold text-[#00f0ff]">
+          <span>{{ 'themes_teaser.cyberpunk.explore' | translate }}</span>
+          <span class="teaser-arrow" aria-hidden="true">→</span>
+        </p>
+      </a>
+    </div>
+
+    <div class="teaser-reveal teaser-delay-2 flex min-w-0" [class.is-visible]="isVisible()">
+      <a
+        [routerLink]="['/', 'gradient-flow']"
+        class="teaser-card teaser-card--flow flex w-full flex-col justify-between rounded-xl border-[0.5px] border-slate-200 bg-gradient-to-br from-rose-500/10 to-purple-500/10 p-3.5 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:p-5 dark:border-white/10"
+      >
+        <div>
+          <span
+            class="inline-flex items-center rounded-full border border-rose-400/30 bg-rose-500/10 px-2 py-0.5 font-mono text-[10px] font-bold tracking-[0.12em] text-rose-600 dark:text-rose-300"
+          >
+            {{ 'themes_teaser.gradient_flow.chip' | translate }}
+          </span>
+
+          <h3 class="mt-2.5 text-sm font-bold text-slate-900 dark:text-white">
+            {{ 'themes_teaser.gradient_flow.name' | translate }}
+          </h3>
+
+          <p class="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
+            {{ 'themes_teaser.gradient_flow.desc' | translate }}
+          </p>
+        </div>
+
+        <p
+          class="mt-4 flex items-center gap-1.5 text-[11px] font-bold text-rose-600 dark:text-rose-300"
+        >
+          <span>{{ 'themes_teaser.gradient_flow.explore' | translate }}</span>
+          <span class="teaser-arrow" aria-hidden="true">→</span>
+        </p>
+      </a>
+    </div>
+
+    <div class="teaser-reveal teaser-delay-3 flex min-w-0" [class.is-visible]="isVisible()">
+      <a
+        [routerLink]="['/', 'retro-computer']"
+        class="teaser-card teaser-card--retro flex w-full flex-col justify-between rounded-xl border-[0.5px] border-amber-300/40 bg-amber-500/[0.06] p-3.5 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:p-5 dark:border-amber-300/20"
+      >
+        <div>
+          <span
+            class="inline-flex items-center rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 font-mono text-[10px] font-bold tracking-[0.12em] text-amber-800 dark:text-amber-300"
+          >
+            {{ 'themes_teaser.retro_computer.chip' | translate }}
+          </span>
+
+          <h3 class="mt-2.5 text-sm font-bold text-slate-900 dark:text-white">
+            {{ 'themes_teaser.retro_computer.name' | translate }}
+          </h3>
+
+          <p class="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
+            {{ 'themes_teaser.retro_computer.desc' | translate }}
+          </p>
+        </div>
+
+        <p
+          class="mt-4 flex items-center gap-1.5 text-[11px] font-bold text-amber-800 dark:text-amber-300"
+        >
+          <span>{{ 'themes_teaser.retro_computer.explore' | translate }}</span>
+          <span class="teaser-arrow" aria-hidden="true">→</span>
+        </p>
+      </a>
+    </div>
+  </div>
+
+  <!-- Single, unambiguous exit to the full gallery. -->
+  <div class="teaser-reveal mt-4 flex sm:justify-end" [class.is-visible]="isVisible()">
+    <a
+      routerLink="/themes"
+      class="teaser-more inline-flex min-h-11 items-center gap-1.5 rounded-xl border-[0.5px] border-slate-200 bg-white/60 px-4 text-xs font-bold text-slate-700 outline-none hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-white"
+    >
+      <span>{{ 'themes_teaser.view_all' | translate }}</span>
+      <span class="teaser-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
