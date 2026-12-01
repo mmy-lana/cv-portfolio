@@ -599,3 +599,47 @@ test.describe('Batch C: the footer projects counter states a real figure', () =>
     await expect(panel.locator('.fg2-counter')).toHaveText(String(PROJECT_COUNTS.shortlistRecords));
   });
 });
+
+// ---------------------------------------------------------------------------
+// Batch D: document head metadata.
+//
+// Canonical, sitemap and theme-color are invisible to axe and to the layout specs,
+// but they are what a crawler and a mobile browser chrome actually read.
+// ---------------------------------------------------------------------------
+test.describe('Batch D: canonical, sitemap and theme-color', () => {
+  const canonicalRoutes: [string, string][] = [
+    ['/', 'https://www.mmylana.my.id/'],
+    ['/projects', 'https://www.mmylana.my.id/projects'],
+    ['/themes', 'https://www.mmylana.my.id/themes'],
+    ['/minimalist', 'https://www.mmylana.my.id/minimalist'],
+    ['/timeline-style', 'https://www.mmylana.my.id/timeline-style'],
+  ];
+
+  for (const [route, expected] of canonicalRoutes) {
+    test(`"${route}" declares its own canonical URL`, async ({ page }) => {
+      await renderFullPage(page, route, {});
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', expected);
+    });
+  }
+
+  test('the sitemap lists the CV, the project list and the theme gallery', async ({ page }) => {
+    const response = await page.request.get('/sitemap.xml');
+    expect(response.status()).toBe(200);
+    const xml = await response.text();
+    for (const path of ['/', '/projects', '/themes', '/minimalist']) {
+      expect(xml, `sitemap is missing ${path}`).toContain(
+        `<loc>https://www.mmylana.my.id${path}</loc>`,
+      );
+    }
+  });
+
+  for (const [mode, colour] of [
+    ['light', '#f8fafc'],
+    ['dark', '#070913'],
+  ] as const) {
+    test(`theme-color matches the ${mode} surface`, async ({ page }) => {
+      await renderFullPage(page, '/', { 'preferred-mode': mode });
+      await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', colour);
+    });
+  }
+});

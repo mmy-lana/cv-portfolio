@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, ResolveFn, Routes } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
@@ -85,12 +86,37 @@ const routeMeta: Record<string, { title: string; description: string }> = {
   },
 };
 
+/** Origin used for canonical and sitemap URLs. One deployment, one origin (vercel.json/environment). */
+const SITE_ORIGIN = 'https://www.mmylana.my.id';
+
+/**
+ * Point `<link rel="canonical">` at the route that is actually being rendered. Before this, every
+ * route inherited the homepage canonical baked into `index.html`, so `/projects` and the ten theme
+ * presets each told a crawler they were a duplicate of `/` while `sitemap.xml` asked for them to be
+ * indexed. The wildcard route canonicalises to the homepage: a 404 must never mint a canonical URL
+ * for a path that does not exist.
+ */
+function setCanonicalPath(routePath: string): void {
+  const document = inject(DOCUMENT);
+  const href = routePath && routePath !== '**' ? `${SITE_ORIGIN}/${routePath}` : `${SITE_ORIGIN}/`;
+
+  let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement('link');
+    link.rel = 'canonical';
+    document.head.appendChild(link);
+  }
+  link.setAttribute('href', href);
+}
+
 export const metaResolver: ResolveFn<boolean> = (route: ActivatedRouteSnapshot) => {
-  const meta = routeMeta[route.routeConfig?.path ?? ''];
+  const routePath = route.routeConfig?.path ?? '';
+  const meta = routeMeta[routePath];
   if (meta) {
     inject(Title).setTitle(meta.title);
     inject(Meta).updateTag({ name: 'description', content: meta.description });
   }
+  setCanonicalPath(routePath);
   return true;
 };
 
