@@ -15,6 +15,7 @@
 // Requires the Playwright Chromium that the e2e suite already uses (npm ci installs it).
 import zlib from 'node:zlib';
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { dirname } from 'node:path';
 import { chromium } from 'playwright';
 import { CV_PDF, checkCvFreshness, describeFreshness, writeManifest } from './cv-freshness.mjs';
@@ -62,7 +63,34 @@ const PAGE = { width: 210 * MM, height: 297 * MM };
 const ROW_RIGHT_INSET = 6; // CSS px
 
 const locales = JSON.parse(await readFile(I18N, 'utf8'));
-const { CV_PROJECTS, PROJECT_COUNTS } = await import('../src/app/data/projects.ts');
+
+/**
+ * Load `src/app/data/projects.ts` without depending on the running Node's TypeScript support.
+ *
+ * `await import('../src/app/data/projects.ts')` works only on Node >= 22.18, where native type
+ * stripping is enabled by default. CI pins Node 20, and there the bare import threw
+ * `ERR_UNKNOWN_FILE_EXTENSION: Unknown file extension ".ts"`. Because it sat at module top level —
+ * *before* the `--if-possible` Chromium fallback — it failed `prebuild` and with it the whole
+ * `npm run build`, instead of degrading to "keep the shipped PDF", which is what that path is for.
+ *
+ * The data module imports nothing and contains only erasable TypeScript, so it is transpiled with
+ * the TypeScript compiler that is already a devDependency (`npm ci` installs it) and evaluated from
+ * a `data:` URL. That keeps `projects.ts` the single source of truth while making the generator work
+ * on every Node this project can build with — 20.19 (Angular 21's floor), 22 and 24.
+ */
+async function loadProjectData() {
+  const require = createRequire(import.meta.url);
+  const { transpileModule, ModuleKind, ScriptTarget } = require('typescript');
+  const source = await readFile(DATA, 'utf8');
+  const { outputText } = transpileModule(source, {
+    fileName: DATA,
+    compilerOptions: { module: ModuleKind.ESNext, target: ScriptTarget.ES2022 },
+  });
+  const dataUrl = `data:text/javascript;base64,${Buffer.from(outputText, 'utf8').toString('base64')}`;
+  return import(dataUrl);
+}
+
+const { CV_PROJECTS, PROJECT_COUNTS } = await loadProjectData();
 
 /** Resolve a dotted key path against the locale bundle ("projects.counts.entries"). */
 function pick(path) {
