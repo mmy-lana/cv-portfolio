@@ -891,7 +891,13 @@ html:not(.dark) .teaser-more:hover {
   position: relative;
   flex: 1 1 0;
   min-width: 0;
-  height: 150px;
+  /*
+   * The panel sizes to its copy: a translated label (id/su) or a longer description is allowed
+   * to grow the tile instead of being squeezed into a hard 150px box. min-height keeps the five
+   * panels visually equal when the copy is short.
+   */
+  height: auto;
+  min-height: 120px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -991,7 +997,7 @@ html:not(.dark) .teaser-more:hover {
   padding: 2px 6px;
   border: 1px solid var(--fg2-accent-soft);
   color: var(--fg2-accent);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1030,12 +1036,16 @@ html:not(.dark) .teaser-more:hover {
 .fg2-desc {
   margin-left: auto;
   color: #475569;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.04em;
   line-height: 1.4;
   opacity: 1;
   text-align: right;
-  white-space: nowrap;
+  /* The description wraps rather than running past the tile: with nowrap it used to be clipped
+     by the cell's clip-path between 640px and ~800px, where the five panels are only ~123-149px
+     wide. */
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .fg2-cell:hover .fg2-desc,
@@ -1219,12 +1229,12 @@ html:not(.dark) .teaser-more:hover {
 }
 
 /*
-  Mobile fallback: a five-across row compresses each panel to ~76px on a phone, which forces
-  the 11px name into 3-4 wrapped lines. Below 640px the panels tile 2-up instead, keeping the
-  clipped shape and the 150px height while leaving the labels readable. The seamless -6px
+  Narrow fallback: five panels across a tablet-sized row leave each one ~123-149px wide, which is
+  what used to clip the descriptions. Below 1024px the panels tile 2-up instead and the last panel
+  takes the full row, so no panel is ever narrower than half the container. The seamless -6px
   overlap is a horizontal-row effect, so it is replaced by a matching 6px gap here.
 */
-@media (max-width: 639px) {
+@media (max-width: 1023px) {
   .fg2-row {
     flex-wrap: wrap;
     gap: 6px;
@@ -1236,5 +1246,22 @@ html:not(.dark) .teaser-more:hover {
 
   .fg2-cell + .fg2-cell {
     margin-left: 0;
+  }
+
+  /* Fifth tile on its own row, at full width. */
+  .fg2-cell:last-child {
+    flex: 0 0 100%;
+  }
+}
+
+/*
+  Windows High Contrast / forced colors drops box-shadow entirely, which is the only focus
+  indicator these clipped panels have. Draw a real outline instead; the negative offset keeps it
+  inside the clip-path polygon so the chamfered corners cannot cut it away.
+*/
+@media (forced-colors: active) {
+  .fg2-cell:focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: -4px;
   }
 }
