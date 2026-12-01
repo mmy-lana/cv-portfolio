@@ -32,25 +32,31 @@
       </h3>
 
       <p
-        class="text-sm font-semibold flex flex-wrap items-center gap-2 transition-colors"
+        class="text-sm font-semibold transition-colors"
         [class.text-blue-600]="layoutVariant === 'clean' && !themeService.isDarkMode()"
         [class.text-blue-400]="layoutVariant === 'clean' && themeService.isDarkMode()"
         [class.text-[#00ff41]]="layoutVariant === 'cyber'"
         [class.text-zinc-300]="layoutVariant === 'retro'"
         [class.font-mono]="layoutVariant !== 'clean'"
       >
-        <span>{{ subtitle }}</span>
-        @if (data.location) {
-          <span
-            class="text-xs font-normal opacity-90 flex items-center transition-colors"
-            [class.text-slate-600]="layoutVariant === 'clean' && !themeService.isDarkMode()"
-            [class.text-slate-300]="layoutVariant === 'clean' && themeService.isDarkMode()"
-          >
-            <app-cv-icon name="location" size="w-3.5 h-3.5" class="mr-1" />
-            {{ data.location }}
-          </span>
-        }
+        {{ subtitle }}
       </p>
+
+      <!-- The location always gets its own line, directly under the company/school. Inline it was
+           only inline while it happened to fit: a long employer name ("PT Bank Mandiri (Persero)
+           Tbk — Kopra by Bank Mandiri (Outsourced by PT Lawencon International)") pushed it onto a
+           second line at 1440px, so one role carried its location in a different position from the
+           other three. One line for every role, at every width. -->
+      @if (data.location) {
+        <p
+          class="text-xs font-normal opacity-90 flex items-center transition-colors"
+          [class.text-slate-600]="layoutVariant === 'clean' && !themeService.isDarkMode()"
+          [class.text-slate-300]="layoutVariant === 'clean' && themeService.isDarkMode()"
+        >
+          <app-cv-icon name="location" size="w-3.5 h-3.5" class="mr-1" />
+          {{ data.location }}
+        </p>
+      }
     </div>
 
     <div class="flex flex-col items-start md:items-end gap-2">
