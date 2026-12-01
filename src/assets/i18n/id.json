@@ -128,7 +128,7 @@
     "flagship_note": "Klasifikasi disalin dari daftar verifikasi, tidak pernah diperingkat ulang: dua aplikasi dan satu paket berstatus unggulan; sisanya pendukung atau hanya tercantum.",
     "package_title": "Paket unggulan",
     "supporting_title": "Aplikasi live pendukung",
-    "listed_title": "Hanya tercantum",
+    "listed_title": "Tercantum, tidak dipromosikan",
     "counts": {
       "title": "Angka disebutkan sekali agar tidak perlu disimpulkan di tempat lain",
       "flagships": "{{flagships}} unggulan — {{flagshipApplications}} aplikasi dan {{verifiedPackageSets}} paket",

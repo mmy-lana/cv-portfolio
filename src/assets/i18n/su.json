@@ -128,7 +128,7 @@
     "flagship_note": "Klasifikasi disalin tina daptar verifikasi, henteu pernah dipeunteun deui: dua aplikasi sareng hiji pakét ngagaduhan status unggulan; sésana pangrojong atanapi ngan ukur kadaptar.",
     "package_title": "Pakét unggulan",
     "supporting_title": "Aplikasi live pangrojong",
-    "listed_title": "Ngan ukur kadaptar",
+    "listed_title": "Kadaptar, henteu dipromosikeun",
     "counts": {
       "title": "Angka disebatkeun sakali supados henteu kedah disimpulkeun di tempat sanés",
       "flagships": "{{flagships}} unggulan — {{flagshipApplications}} aplikasi sareng {{verifiedPackageSets}} pakét",

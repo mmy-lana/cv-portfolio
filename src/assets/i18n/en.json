@@ -128,7 +128,7 @@
     "flagship_note": "Classification is copied from the verification shortlist, never re-ranked: two applications and one package are flagships; everything else is supporting or listed-only.",
     "package_title": "Flagship package",
     "supporting_title": "Supporting live applications",
-    "listed_title": "Listed only",
+    "listed_title": "Listed, not promoted",
     "counts": {
       "title": "Counts, stated once so nothing downstream has to infer them",
       "flagships": "{{flagships}} flagships — {{flagshipApplications}} applications and {{verifiedPackageSets}} package",
