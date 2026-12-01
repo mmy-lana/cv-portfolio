@@ -122,7 +122,17 @@ function measurement(project) {
   });
 }
 
-const TIERS = ['skills_tiers.professional', 'skills_tiers.portfolio', 'skills_tiers.not_claimed'];
+/**
+ * The two tiers the PDF prints — professional, then portfolio.
+ *
+ * The site keeps all three (DECISIONS.md D-057): the reviewed tier and the explanatory note only do
+ * their job next to the other two cards, where a reader can see the boundary being drawn. On paper
+ * they would be a disclaimer paragraph and a third list competing for lines a two-page budget does
+ * not have, so the PDF states the two tiers it can actually defend on a page and drops the rest.
+ * `apograph-agents` and the disclosures are handled the same way: kept out of the compact artefact
+ * by construction, and asserted to be gone rather than assumed to be.
+ */
+const TIERS = ['skills_tiers.professional', 'skills_tiers.portfolio'];
 
 /** The three flagships, in shortlist order: two applications and the package. */
 const FLAGSHIP = CV_PROJECTS.filter((project) => project.tier === 'flagship');
@@ -132,9 +142,20 @@ const OTHER = CV_PROJECTS.filter((project) => project.tier !== 'flagship');
 
 const PROJECTS_URL = 'www.mmylana.my.id/projects';
 
+/**
+ * The phone number, and the only place it exists.
+ *
+ * It is deliberately absent from `src/assets/i18n/*.json` and from every Angular component: the web
+ * surfaces carry no phone number at all (DECISIONS.md D-014), so nothing here can leak into the
+ * site, the sitemap or the JSON-LD `Person`. A recruiter who downloads the CV is the one reader who
+ * needs to call, so the number belongs to the printed artefact — and to nothing else.
+ */
+const PHONE = '+6281292316096';
+
 const byline = [
   locales.about.location,
   locales.about.email,
+  PHONE,
   locales.about.linkedin,
   locales.about.github,
 ]
@@ -249,7 +270,6 @@ const experience = `<section id="experience">
 
 const skills = `<section id="skills">
   <h2 data-heading>${esc(locales.skills_tiers.title)}</h2>
-  <p>${esc(locales.skills_tiers.note)}</p>
   ${TIERS.map(
     (key) => `<div class="tier">
     <p class="tier-label">${esc(pick(key).label)}</p>
@@ -384,11 +404,11 @@ const html = `<!doctype html>
 <body>
 ${header}
 ${about}
-${availability}
 ${experience}
 ${skills}
 ${FULL ? projectsFull : projectsCompact}
 ${education}
+${availability}
 </body>
 </html>
 `;
@@ -552,17 +572,23 @@ function pdfPagesText(pdf) {
 const required = [
   locales.about.name,
   locales.about.email,
+  // The phone number exists only here: if it ever stops being printed, the CV loses the one contact
+  // detail a paper copy cannot get from a link, so it is asserted like any other claim.
+  PHONE,
   locales.nav.about,
-  locales.availability.title,
-  locales.availability.notice,
   locales.experience.title,
   locales.experience.items[0].role,
   locales.experience.items.at(-1).role,
   locales.skills_tiers.title,
   ...TIERS.flatMap((key) => [pick(key).label, ...pick(key).items]),
+  locales.projects.title,
   locales.education.title,
   locales.education.items[0].school,
-  locales.projects.title,
+  // Availability moved below Education, but it is still on the page and still says all three things.
+  locales.availability.title,
+  locales.availability.remote,
+  locales.availability.timezone,
+  locales.availability.notice,
 ];
 
 if (FULL) {
@@ -627,6 +653,42 @@ try {
   if (missing.length > 0) {
     throw new Error(
       `the rendered CV is missing ${missing.length} required string(s):\n- ${missing.join('\n- ')}`,
+    );
+  }
+
+  // The PDF prints two tiers and no explanatory note. Asserting the rendered shape (not the
+  // `required` list, which would pass on a page that also printed the third tier) is what keeps the
+  // removal from silently reverting: a stray `not_claimed` block or the note paragraph costs lines a
+  // two-page budget cannot spare, and TypeScript missing from the *professional* list would quietly
+  // drop the claim that both Angular roles were TypeScript work.
+  const renderedTiers = await page.evaluate(() =>
+    Array.from(document.querySelectorAll('#skills .tier')).map((tier) => ({
+      label: tier.querySelector('.tier-label')?.textContent?.trim() ?? '',
+      items: Array.from(tier.querySelectorAll('.chips'))
+        .map((chips) => chips.textContent.trim())
+        .join(' '),
+    })),
+  );
+  if (renderedTiers.length !== TIERS.length) {
+    throw new Error(
+      `the PDF must print exactly ${TIERS.length} skill tiers, found ${renderedTiers.length}: ` +
+        JSON.stringify(renderedTiers.map((tier) => tier.label)),
+    );
+  }
+  if (!renderedTiers[0].items.includes('TypeScript')) {
+    throw new Error(
+      `TypeScript is missing from the professional tier in the PDF; it reads: ${JSON.stringify(
+        renderedTiers[0].items,
+      )}`,
+    );
+  }
+  const dropFromPdf = [locales.skills_tiers.not_claimed.label, locales.skills_tiers.note];
+  const stillPrinted = dropFromPdf.filter((value) =>
+    text.includes(String(value).replace(/\s+/g, ' ')),
+  );
+  if (stillPrinted.length > 0) {
+    throw new Error(
+      `the PDF must omit the web-only skills copy, but still prints:\n- ${stillPrinted.join('\n- ')}`,
     );
   }
 

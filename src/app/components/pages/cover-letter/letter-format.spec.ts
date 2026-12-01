@@ -151,7 +151,8 @@ describe('buildLetterModel', () => {
     const line = model.blocks[0].bullets[0];
 
     expect(model.blocks[0].lead).toBe('Selected experience:');
-    expect(line.startsWith('Software Engineer (Angular, Tailwind CSS) at ')).toBe(true);
+    // The CV role line for Kopra names TypeScript too, and `roleProse` copies it verbatim.
+    expect(line.startsWith('Software Engineer (Angular, TypeScript, Tailwind CSS) at ')).toBe(true);
     expect(line).toContain(': Built frontend modules');
     // The "·" separators of the CV role line are gone.
     expect(line.split(':')[0]).not.toContain('·');

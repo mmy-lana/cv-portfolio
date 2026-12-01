@@ -88,12 +88,19 @@
     "note": "Teknologi yang dipakai dalam pekerjaan profesional tidak sama dengan yang dipakai di proyek pribadi, dan keduanya tidak sama dengan yang hanya terlihat saat meninjau kode orang lain.",
     "professional": {
       "label": "Dipakai dalam pekerjaan profesional",
-      "items": ["Angular", "React", "Ant Design", "PrimeNG", "Tailwind CSS", "REST API"]
+      "items": [
+        "Angular",
+        "React",
+        "TypeScript",
+        "Ant Design",
+        "PrimeNG",
+        "Tailwind CSS",
+        "REST API"
+      ]
     },
     "portfolio": {
       "label": "Dipakai dalam proyek pribadi dan portofolio",
       "items": [
-        "TypeScript (strict — terverifikasi di konfigurasi repositori)",
         "Vue 3",
         "Svelte 5 / SvelteKit",
         "Next.js",
@@ -220,7 +227,7 @@
       },
       {
         "company": "PT Bank Mandiri (Persero) Tbk — Kopra by Bank Mandiri (Outsourced by PT Lawencon International)",
-        "role": "Software Engineer · Angular · Tailwind CSS",
+        "role": "Software Engineer · Angular · TypeScript · Tailwind CSS",
         "period": "April 2024 – Desember 2024",
         "location": "Jakarta, Indonesia",
         "desc": [
@@ -231,7 +238,7 @@
       },
       {
         "company": "PT Lawencon Internasional",
-        "role": "Frontend Developer · Angular · PrimeNG",
+        "role": "Frontend Developer · Angular · TypeScript · PrimeNG",
         "period": "Februari 2024 – Maret 2024",
         "location": "Jakarta, Indonesia",
         "desc": [

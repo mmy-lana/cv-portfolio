@@ -55,21 +55,13 @@ export interface CvProject {
   disclosureKey?: string;
 }
 
+/**
+ * Shortlist order is presentation order: `/`, `/projects` and the PDF all render this array in place
+ * rather than re-sorting it. The React + TypeScript flagship leads so the first project a reader
+ * meets under the headline (`Frontend Developer — Angular · React · TypeScript`) is built from that
+ * stack; the Vue flagship, the package, the supporting applications and the listed-only entry follow.
+ */
 export const CV_PROJECTS: CvProject[] = [
-  {
-    id: 'social-scheduler',
-    name: 'Social Scheduler',
-    tier: 'flagship',
-    kind: 'application',
-    classification: 'verified',
-    stack: 'Vue 3 · Pinia · TypeScript · Dexie/IndexedDB',
-    primaryLink: {
-      url: 'https://vue-pinia-social-scheduler.vercel.app',
-      label: 'vue-pinia-social-scheduler.vercel.app',
-    },
-    secondaryLinks: [],
-    evidence: { count: 623, unit: 'test_cases', command: 'vitest run' },
-  },
   {
     id: 'crypto-terminal',
     name: 'Crypto Terminal',
@@ -83,6 +75,20 @@ export const CV_PROJECTS: CvProject[] = [
     },
     secondaryLinks: [],
     evidence: { count: 311, unit: 'test_cases', command: 'vitest run' },
+  },
+  {
+    id: 'social-scheduler',
+    name: 'Social Scheduler',
+    tier: 'flagship',
+    kind: 'application',
+    classification: 'verified',
+    stack: 'Vue 3 · Pinia · TypeScript · Dexie/IndexedDB',
+    primaryLink: {
+      url: 'https://vue-pinia-social-scheduler.vercel.app',
+      label: 'vue-pinia-social-scheduler.vercel.app',
+    },
+    secondaryLinks: [],
+    evidence: { count: 623, unit: 'test_cases', command: 'vitest run' },
   },
   {
     id: 'fetch-doctor',
