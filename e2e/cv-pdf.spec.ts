@@ -22,14 +22,28 @@ test('the shipped CV PDF is a real, regenerated document within its page budget'
 
   const body = await response.body();
   expect(body.subarray(0, 5).toString('latin1')).toBe('%PDF-');
-  expect(body.length, 'the CV PDF is suspiciously small').toBeGreaterThan(60 * 1024);
+
+  // Truncation guard, NOT a font-size proxy. The byte size of this document depends on which fonts
+  // the build host embeds: measured 117,440 bytes on macOS (10 embedded Helvetica/Helvetica-Bold/
+  // CourierNew subsets = 74.6% of the file) and 51,113 bytes on the Ubuntu CI runner, where the CSS
+  // families resolve to Nimbus Sans / Liberation Mono and subset much smaller. Both are correct
+  // renderings of the same two pages. The old floor was `> 60 KiB`, which encoded the macOS number
+  // and failed the moment the suite first got to run on Linux. 20 KiB is well under either host's
+  // output and still catches a truncated, empty or placeholder artifact.
+  expect(body.length, 'the CV PDF is suspiciously small').toBeGreaterThan(20 * 1024);
 
   // Chrome writes the page tree uncompressed, so the page count is readable off the buffer.
-  const pages = Number.parseInt(
-    (body.toString('latin1').match(/\/Count (\d+)/) ?? [])[1] ?? '0',
-    10,
-  );
+  const pageTree = body.toString('latin1');
+  const pages = Number.parseInt((pageTree.match(/\/Count (\d+)/) ?? [])[1] ?? '0', 10);
   expect(pages, 'the compact CV must stay inside its two-page budget').toBe(2);
+
+  // The document has to be self-contained: a font program must be embedded, otherwise a viewer
+  // without Helvetica renders a substituted face and the CV stops looking like the site. This is
+  // platform-independent in a way the byte floor above is not.
+  expect(
+    /\/FontFile[23]?\s+\d+\s+0\s+R/.test(pageTree),
+    'the CV PDF embeds no font program, so viewers will substitute fonts',
+  ).toBe(true);
 });
 
 test('the homepage points its Download CV link at that file', async ({ page }) => {
