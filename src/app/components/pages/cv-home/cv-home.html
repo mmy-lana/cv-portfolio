@@ -112,6 +112,16 @@
         <div class="flex flex-wrap items-center gap-3">
           <app-download-cv-btn variant="primary" size="lg" />
         </div>
+
+        <!-- Paper gets the address in plain text: the themed button and the whole footer block are
+             hidden by the print stylesheet, so a printed CV would otherwise carry no link to the
+             file it was printed from. -->
+        <p class="hidden print:block text-sm">
+          {{ 'actions.download_cv' | translate }}:
+          <a href="assets/cv/CV_Muhammad_Maulana_Yusuf.pdf"
+            >www.mmylana.my.id/assets/cv/CV_Muhammad_Maulana_Yusuf.pdf</a
+          >
+        </p>
       </section>
 
       <!-- 2. SUMMARY -->

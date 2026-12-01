@@ -305,7 +305,16 @@ html:not(.dark) body {
     font-size: 12pt;
   }
 
+  /*
+   * Screen-only chrome. The theme teaser, the five exit panels and the two display toggles have no
+   * meaning on paper — and the panels were printing as four dead navigation links around a hidden
+   * Download button. The plain CV link in the identity block replaces them.
+   */
   app-theme-nav,
+  app-themes-teaser,
+  app-theme-mode-toggle,
+  app-language-toggle,
+  .fg2-section,
   button,
   .print\:hidden {
     display: none !important;
