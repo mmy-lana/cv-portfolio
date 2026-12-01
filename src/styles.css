@@ -1024,14 +1024,17 @@ html:not(.dark) .teaser-more:hover {
   transition: opacity 200ms ease-out;
 }
 
-/* Bottom block: name left, description right (wraps to its own line if it cannot fit). */
+/*
+  Bottom block: label and description stacked, both starting at the tile's left padding edge, so the
+  tile reads as one block. The description used to be pushed to the right edge (`margin-left: auto`
+  + `text-align: right`), which left it floating across from the label it belongs to and made each
+  tile look like two unrelated pieces of text.
+*/
 .fg2-bottom {
   margin-top: auto;
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 4px 8px;
+  flex-direction: column;
+  gap: 3px;
   transition: opacity 200ms ease-out;
 }
 
@@ -1043,13 +1046,13 @@ html:not(.dark) .teaser-more:hover {
 }
 
 .fg2-desc {
-  margin-left: auto;
   color: #475569;
   font-size: 11px;
   letter-spacing: 0.04em;
   line-height: 1.4;
   opacity: 1;
-  text-align: right;
+  /* Left-aligned under the label it describes, not right-aligned against the tile edge. */
+  text-align: left;
   /* The description wraps rather than running past the tile: with nowrap it used to be clipped
      by the cell's clip-path between 640px and ~800px, where the five panels are only ~123-149px
      wide. */
@@ -1064,10 +1067,11 @@ html:not(.dark) .teaser-more:hover {
   opacity: 0.7;
 }
 
-/* The typewriter owns its own line so retyping can never reflow the cell. */
-.fg2-cell--notes .fg2-desc {
-  flex: 1 0 100%;
-}
+/*
+  The typewriter used to need its own line forced (`flex: 1 0 100%`), so retyping could not reflow
+  the cell. Every description is on its own line now that `.fg2-bottom` is a column, so the rule is
+  gone — in a column flex container that basis would have meant 100% of the *height*.
+*/
 
 .fg2-typed {
   white-space: pre;
