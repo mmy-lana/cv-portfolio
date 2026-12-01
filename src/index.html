@@ -52,6 +52,21 @@
       rel="stylesheet"
     />
 
+    <script>
+      // Paint the right surface before the app boots. Bootstrap is blocked on the i18n bundle, and
+      // a returning dark-mode visitor used to watch a blank light page for as long as that request
+      // took. This runs synchronously in <head>, so the first paint is already correct.
+      // Byte-for-byte stable on purpose: vercel.json pins its sha256 in the Content-Security-Policy.
+      try {
+        if (localStorage.getItem('preferred-mode') === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = 'dark';
+        }
+      } catch (error) {
+        // Storage can be unavailable (private mode, blocked cookies): keep the default surface.
+      }
+    </script>
+
     <!-- Person JSON-LD Structured Data with Ecosystem Cross-Linking -->
     <script type="application/ld+json">
       {
