@@ -1,11 +1,13 @@
-<!-- Evidence tiers. From `lg` up the middle card owns the left column across two rows and the two
-     short tiers stack down the right; below `lg` this is a plain `grid-cols-1` stack in DOM order,
-     which is also the reading and keyboard order. No measurement, no generated frame. -->
+<!-- Evidence tiers. From `lg` up "used in professional employment" is the top-left card (it is the
+     first tier a reader should meet), the long portfolio tier owns the right column across both
+     rows, and the reviewed tier sits under the professional one; below `lg` this is a plain
+     `grid-cols-1` stack in DOM order, which is also the reading and keyboard order, so the
+     professional tier stays first there too. No measurement, no generated frame. -->
 <div data-testid="skills-grid" class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-  <!-- Tier 1 — right column, top -->
+  <!-- Tier 1 — left column, top: first in the stack and first in reading order. -->
   <div
     data-testid="skills-card-professional"
-    class="rounded-2xl border p-5 lg:col-start-2 lg:row-start-1"
+    class="rounded-2xl border p-5 lg:col-start-1 lg:row-start-1"
     [class.bg-white]="!themeService.isDarkMode()"
     [class.border-slate-200]="!themeService.isDarkMode()"
     [class.bg-slate-900]="themeService.isDarkMode()"
@@ -35,10 +37,10 @@
     </ul>
   </div>
 
-  <!-- Tier 2 — left column, both rows: the longest list gets the tallest card. -->
+  <!-- Tier 2 — right column, both rows: the longest list gets the tallest card. -->
   <div
     data-testid="skills-card-portfolio"
-    class="rounded-2xl border p-5 lg:col-start-1 lg:row-start-1 lg:row-span-2"
+    class="rounded-2xl border p-5 lg:col-start-2 lg:row-start-1 lg:row-span-2"
     [class.bg-white]="!themeService.isDarkMode()"
     [class.border-slate-200]="!themeService.isDarkMode()"
     [class.bg-slate-900]="themeService.isDarkMode()"
@@ -68,10 +70,10 @@
     </ul>
   </div>
 
-  <!-- Tier 3 — right column, bottom -->
+  <!-- Tier 3 — left column, bottom -->
   <div
     data-testid="skills-card-reviewed"
-    class="rounded-2xl border p-5 lg:col-start-2 lg:row-start-2"
+    class="rounded-2xl border p-5 lg:col-start-1 lg:row-start-2"
     [class.bg-white]="!themeService.isDarkMode()"
     [class.border-slate-200]="!themeService.isDarkMode()"
     [class.bg-slate-900]="themeService.isDarkMode()"

@@ -263,28 +263,30 @@ for (const viewport of VIEWPORTS) {
         metrics.professional.width * 2 + metrics.gap,
         metrics.grid.width,
       );
-      expectWithin('left card left edge', metrics.portfolio.left, metrics.grid.left);
-      expectWithin('right column left edge', metrics.professional.left, metrics.reviewed.left);
-      expectWithin('right column right edge', metrics.professional.right, metrics.grid.right);
+      // The professional tier is the first card a reader meets, so it owns the top-left cell.
+      expectWithin('professional is top-left', metrics.professional.left, metrics.grid.left);
+      expectWithin('professional top edge', metrics.professional.top, metrics.grid.top);
+      expectWithin('left column left edge', metrics.reviewed.left, metrics.grid.left);
+      expectWithin('right column right edge', metrics.portfolio.right, metrics.grid.right);
       expectWithin(
         'column gutter',
-        metrics.professional.left - metrics.portfolio.right,
+        metrics.portfolio.left - metrics.professional.right,
         metrics.gap,
       );
 
-      // The long tier owns the left column across both rows...
+      // The long tier owns the right column across both rows...
       expectWithin('portfolio spans row 1', metrics.portfolio.top, metrics.professional.top);
       expectWithin('portfolio spans row 2', metrics.portfolio.bottom, metrics.reviewed.bottom);
       expect(metrics.portfolio.height, 'the spanning card is not the tall one').toBeGreaterThan(
         metrics.professional.height,
       );
 
-      // ...and the two short tiers stack down the right column without touching.
+      // ...and the two short tiers stack down the left column without touching.
       expect(
         metrics.reviewed.top - metrics.professional.bottom,
-        'the two right-hand cards touch',
+        'the two left-hand cards touch',
       ).toBeGreaterThanOrEqual(12);
-      expectWithin('right column row gap', metrics.reviewed.top - metrics.professional.bottom, 16);
+      expectWithin('left column row gap', metrics.reviewed.top - metrics.professional.bottom, 16);
 
       // 8. The bottom row keeps its 4 / 8 split and the section's gutter.
       expect(metrics.bottomRowTop - metrics.portfolio.bottom, 'bottom row touches the grid').toBe(
@@ -305,7 +307,7 @@ test.describe('two-column grid without reloads', () => {
   test('keeps the grid after an in-place locale switch', async ({ page }) => {
     await openSection(page, 1440, 900, 'en');
     const before = await readMetrics(page);
-    expectWithin('column gutter', before.professional.left - before.portfolio.right, before.gap);
+    expectWithin('column gutter', before.portfolio.left - before.professional.right, before.gap);
 
     await page.locator('app-language-toggle button').first().click();
     await page
@@ -327,7 +329,7 @@ test.describe('two-column grid without reloads', () => {
     await expectNoOverflow(page);
     const after = await readMetrics(page);
     expectWithin('two equal columns', after.professional.width, after.portfolio.width);
-    expectWithin('column gutter', after.professional.left - after.portfolio.right, after.gap);
+    expectWithin('column gutter', after.portfolio.left - after.professional.right, after.gap);
     expectWithin('portfolio spans row 1', after.portfolio.top, after.professional.top);
     expectWithin('portfolio spans row 2', after.portfolio.bottom, after.reviewed.bottom);
     expect(after.clippedPills, 'pills clip after the locale switch').toBe(0);
@@ -338,7 +340,7 @@ test.describe('two-column grid without reloads', () => {
   test('collapses to one column below lg and restores the grid above it', async ({ page }) => {
     await openSection(page, 1440, 900, 'en');
     const wide = await readMetrics(page);
-    expectWithin('column gutter', wide.professional.left - wide.portfolio.right, wide.gap);
+    expectWithin('column gutter', wide.portfolio.left - wide.professional.right, wide.gap);
 
     await page.setViewportSize({ width: 900, height: 900 });
     await expectNoOverflow(page);
@@ -356,7 +358,7 @@ test.describe('two-column grid without reloads', () => {
     const restored = await readMetrics(page);
     expectWithin(
       'column gutter',
-      restored.professional.left - restored.portfolio.right,
+      restored.portfolio.left - restored.professional.right,
       restored.gap,
     );
     expectWithin('portfolio spans row 2', restored.portfolio.bottom, restored.reviewed.bottom);
@@ -378,10 +380,10 @@ test.describe('two-column grid without reloads', () => {
     });
 
     const after = await readMetrics(page);
-    expect(after.professional.height, 'the right card did not shrink').toBeLessThan(
+    expect(after.professional.height, 'the left card did not shrink').toBeLessThan(
       before.professional.height,
     );
-    // The left card still spans both rows, whatever the right column does.
+    // The long card still spans both rows, whatever the other column does.
     expectWithin('portfolio spans row 1', after.portfolio.top, after.professional.top);
     expectWithin('portfolio spans row 2', after.portfolio.bottom, after.reviewed.bottom);
     expect(after.overflow).toBe(0);
