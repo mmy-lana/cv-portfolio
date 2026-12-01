@@ -17,7 +17,12 @@
         [class.text-slate-900]="!themeService.isDarkMode()"
         [class.text-white]="themeService.isDarkMode()"
       >
-        {{ project.name }}
+        @for (segment of titleSegments; track $index) {
+          <span>{{ segment }}{{ $last ? '' : '/' }}</span>
+          @if (!$last) {
+            <wbr />
+          }
+        }
       </h3>
       <p
         class="mt-1 text-xs font-mono"

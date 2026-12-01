@@ -26,6 +26,17 @@ export class ProjectCard {
   /** `feature` is the homepage treatment; `row` is the compact list treatment. */
   @Input() variant: 'feature' | 'row' = 'feature';
 
+  /**
+   * The project name split on `/`, so the template can put a `<wbr>` after every slash.
+   *
+   * `@fetch-doctor/{core,react,shared}` is one long unbroken token; `overflow-wrap: anywhere` would
+   * only break it mid-word, at an arbitrary letter. A `<wbr>` after the slash gives the browser the
+   * one break point that is actually meaningful (scope / export), and nothing else.
+   */
+  get titleSegments(): string[] {
+    return this.project.name.split('/');
+  }
+
   measurementParams(): Record<string, string | number> {
     const evidence = this.project.evidence;
     if (!evidence) return {};
