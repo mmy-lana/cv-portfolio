@@ -39,7 +39,15 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps chromium
 
-      # Build the code under review; a broken build fails the job here.
+      # The shipped CV PDF must still match the data it is rendered from (en.json, projects.ts).
+      # This runs BEFORE the build on purpose: `prebuild` regenerates the PDF, so a post-build
+      # check would pass no matter what the pull request actually committed. Here a PR that edits
+      # the CV copy without committing a regenerated artifact fails, which is the whole point.
+      - name: Verify the committed CV PDF matches its sources
+        run: npm run cv:check
+
+      # Build the code under review; a broken build fails the job here. `prebuild` regenerates the
+      # CV PDF from the current data (`npm run cv:pdf -- --if-possible`) and then re-checks it.
       - name: Build Production Application
         run: npm run build
 
