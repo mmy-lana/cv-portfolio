@@ -40,24 +40,26 @@ const MM = 3.779527559; // CSS px per millimetre at 96dpi
 const PAGE = { width: 210 * MM, height: 297 * MM };
 
 /**
- * Right-edge breathing room for the printed page.
+ * Right-edge clearance for right-aligned text.
  *
- * `.row` is `justify-content: space-between` and `.meta` is `nowrap`, so a right-aligned date or
- * "Application · Verified" tag ends exactly on the content-box edge. Chrome then clips the page to
- * that box, and the final glyph lost its rightmost pixel column. The measured rightmost ink column
- * was 778 on an 826px-wide 100dpi raster, i.e. flush against the 12mm margin with a 0.76px gap, so
- * the fix is to pull the content edge inwards: 4px of extra right margin, and the ink now stops
- * ~4px short of the clip.
+ * What was actually wrong: `.row` is `display: flex; justify-content: space-between` and `.meta` is
+ * `white-space: nowrap`, so the date / "Application · Verified" box ends exactly on the page
+ * content-box edge (measured: metaRight == rowRight == bodyRight, inset 0px). Chrome prints by
+ * clipping each page to that content box, and the final glyph's ink — the right stem of the "t" in
+ * "Present", the bowl of the "d" in "Verified" — sits on the boundary, so the last pixel column is
+ * shaved. At 200 dpi the rightmost ink column measured 1549px against a content edge of 1549.85px:
+ * 0.85px of clearance, i.e. none, with 19–34 ink pixels stacked in the last two columns, which is
+ * the signature of a severed glyph rather than a natural stroke ending.
  *
- * Expressed as four explicit pixel values rather than `calc()` in a `@page` margin, because
- * `preferCSSPageSize` hands the shorthand straight to the print engine.
+ * The earlier attempt widened the *page* right margin by 4px. That moved the content-box edge and
+ * the text together, so the clearance stayed at zero — which is why it did not fix this.
+ *
+ * The fix has to inset the text's box *inside* the clip, not move both. ROW_RIGHT_INSET is that
+ * inset, and the generator additionally asserts it (see "right-edge clearance" below) so it cannot
+ * silently regress. 6px is double the one-pixel column that was being lost, which leaves room for
+ * glyph overhang and renderer rounding at any raster resolution.
  */
-const RIGHT_PAD_PX = 4;
-const pageMargin = () => {
-  const [top, side, bottom] = FULL ? [14, 14, 12] : [12, 12, 10];
-  const px = (mm) => `${(mm * MM).toFixed(2)}px`;
-  return `${px(top)} ${(side * MM + RIGHT_PAD_PX).toFixed(2)}px ${px(bottom)} ${px(side)}`;
-};
+const ROW_RIGHT_INSET = 6; // CSS px
 
 const locales = JSON.parse(await readFile(I18N, 'utf8'));
 const { CV_PROJECTS, PROJECT_COUNTS } = await import('../src/app/data/projects.ts');
@@ -112,9 +114,10 @@ const byline = [
   .join(' · ');
 
 function pageCss() {
+  const size = FULL ? '14mm 14mm 12mm' : '12mm 12mm 10mm';
   const base = FULL ? 10 : 8.7;
   const lead = FULL ? 1.38 : 1.32;
-  return `@page { size: A4; margin: ${pageMargin()}; }
+  return `@page { size: A4; margin: ${size}; }
   * { box-sizing: border-box; }
   html { font-size: ${base}pt; }
   body {
@@ -143,7 +146,18 @@ function pageCss() {
   ul { margin: 0 0 1.4mm; padding-left: 4.4mm; }
   li { margin: 0 0 0.7mm; }
   .item { margin-bottom: ${FULL ? '3.2mm' : '2.6mm'}; break-inside: avoid; page-break-inside: avoid; }
-  .row { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
+  /*
+   * padding-right, not a page margin: this is what actually keeps the last glyph off the clip edge.
+   * Without it the right-aligned .meta box ends flush on the content box and Chrome shaves its final
+   * pixel column on every date and every "Application / Verified" label.
+   */
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 4mm;
+    align-items: baseline;
+    padding-right: ${ROW_RIGHT_INSET}px;
+  }
   .meta { font-size: 8.4pt; color: #333; white-space: nowrap; }
   .sub { font-size: 8.8pt; font-weight: 700; margin: 0.3mm 0 1mm; }
   .stack { font-size: 8.2pt; color: #333; font-family: "Courier New", monospace; }
@@ -608,6 +622,36 @@ try {
     }
   }
 
+  // Right-edge clearance. The page box is clipped at the content edge, so anything whose box ends
+  // there loses its final pixel column. Measure, in the rendered document, how far the rightmost
+  // right-aligned box actually stops short of the content edge, and refuse to print if it is not at
+  // least the inset we asked for. This is the check that would have caught the original defect:
+  // inking to the edge produced a "t" in "Present" and a "d" in "Verified" with a severed stem.
+  const clearance = await page.evaluate(() => {
+    const body = document.body;
+    const style = getComputedStyle(body);
+    const inner =
+      body.getBoundingClientRect().right -
+      Number.parseFloat(style.paddingRight || '0') -
+      Number.parseFloat(style.borderRightWidth || '0');
+    const boxes = Array.from(document.querySelectorAll('.row .meta, .meta')).map((node) =>
+      node.getBoundingClientRect(),
+    );
+    if (boxes.length === 0) return { inset: null, count: 0 };
+    const rightmost = Math.max(...boxes.map((box) => box.right));
+    return { inset: inner - rightmost, count: boxes.length, inner, rightmost };
+  });
+  if (clearance.inset === null || clearance.count === 0) {
+    throw new Error('no right-aligned .meta boxes were rendered, so right-edge clearance is unmet');
+  }
+  if (clearance.inset < ROW_RIGHT_INSET - 0.5) {
+    throw new Error(
+      `right-aligned text stops only ${clearance.inset.toFixed(2)}px short of the page content edge, ` +
+        `needs at least ${ROW_RIGHT_INSET}px: the last glyph of every date and "… / Verified" label ` +
+        'will be clipped. Widen .row padding-right.',
+    );
+  }
+
   await mkdir(dirname(OUT), { recursive: true });
   const pdf = await page.pdf({ format: 'A4', printBackground: false, preferCSSPageSize: true });
 
@@ -697,6 +741,9 @@ try {
   );
   console.log(
     `  ${headingLabels.length} headings read back from ${pages.length} page(s), none stranded at a page break`,
+  );
+  console.log(
+    `  ${clearance.count} right-aligned labels stop ${clearance.inset.toFixed(2)}px short of the content edge (>= ${ROW_RIGHT_INSET}px required)`,
   );
 } finally {
   await browser.close();
