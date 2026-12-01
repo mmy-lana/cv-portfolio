@@ -1,16 +1,11 @@
-<!-- Evidence tiers. From `lg` up the middle card is an inverted T; below `lg` this is a plain
-     `grid-cols-1` stack in DOM order, which is also the reading and keyboard order. -->
-<div
-  #tiersGrid
-  data-testid="skills-grid"
-  class="skills-t grid grid-cols-1 gap-4"
-  [class.skills-t--ready]="invertedTReady()"
->
-  <!-- Tier 1 — columns 1-4 -->
+<!-- Evidence tiers. From `lg` up the middle card owns the left column across two rows and the two
+     short tiers stack down the right; below `lg` this is a plain `grid-cols-1` stack in DOM order,
+     which is also the reading and keyboard order. No measurement, no generated frame. -->
+<div data-testid="skills-grid" class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+  <!-- Tier 1 — right column, top -->
   <div
-    #professionalCard
     data-testid="skills-card-professional"
-    class="skills-t__side skills-t__side--start rounded-2xl border p-5"
+    class="rounded-2xl border p-5 lg:col-start-2 lg:row-start-1"
     [class.bg-white]="!themeService.isDarkMode()"
     [class.border-slate-200]="!themeService.isDarkMode()"
     [class.bg-slate-900]="themeService.isDarkMode()"
@@ -40,37 +35,15 @@
     </ul>
   </div>
 
-  <!-- Tier 2 — the inverted T: stem over columns 5-8, then all 12 columns under the side cards -->
+  <!-- Tier 2 — left column, both rows: the longest list gets the tallest card. -->
   <div
-    #portfolioCard
     data-testid="skills-card-portfolio"
-    class="skills-t__t rounded-2xl border p-5"
+    class="rounded-2xl border p-5 lg:col-start-1 lg:row-start-1 lg:row-span-2"
     [class.bg-white]="!themeService.isDarkMode()"
     [class.border-slate-200]="!themeService.isDarkMode()"
     [class.bg-slate-900]="themeService.isDarkMode()"
     [class.border-slate-800]="themeService.isDarkMode()"
   >
-    @if (framePath()) {
-      <!-- One path carries the whole silhouette: a single fill and a single stroke means the
-           border can never break into a horizontal line across the middle of the card. -->
-      <svg class="skills-t__frame" aria-hidden="true" focusable="false">
-        <path
-          [attr.d]="framePath()"
-          stroke-width="1"
-          [class.fill-white]="!themeService.isDarkMode()"
-          [class.fill-slate-900]="themeService.isDarkMode()"
-          [class.stroke-slate-200]="!themeService.isDarkMode()"
-          [class.stroke-slate-800]="themeService.isDarkMode()"
-        />
-      </svg>
-    }
-
-    <!-- Corner-exclusion spacers. Floated, empty and hidden from assistive technology: they only
-         reserve the rectangle the two side cards occupy, so the heading and the pills flow inside
-         the stem and then expand across all 12 columns underneath. -->
-    <span aria-hidden="true" class="skills-t__notch"></span>
-    <span aria-hidden="true" class="skills-t__notch skills-t__notch--end"></span>
-
     <h3
       class="text-xs font-black uppercase tracking-widest"
       [class.text-slate-500]="!themeService.isDarkMode()"
@@ -78,11 +51,10 @@
     >
       {{ 'skills_tiers.portfolio.label' | translate }}
     </h3>
-    <!-- `inline-block` pills (not a flex row) so line boxes keep wrapping around the floats. -->
-    <ul class="mt-3 flex flex-wrap gap-1.5 lg:block">
+    <ul class="mt-3 flex flex-wrap gap-1.5">
       @for (item of 'skills_tiers.portfolio.items' | translate; track item) {
         <li
-          class="skills-t__pill px-2 py-1 rounded-md text-[11px] font-mono border max-w-full break-words lg:inline-block lg:align-top"
+          class="px-2 py-1 rounded-md text-[11px] font-mono border max-w-full break-words"
           [class.bg-slate-100]="!themeService.isDarkMode()"
           [class.border-slate-300]="!themeService.isDarkMode()"
           [class.text-slate-700]="!themeService.isDarkMode()"
@@ -96,11 +68,10 @@
     </ul>
   </div>
 
-  <!-- Tier 3 — columns 9-12 -->
+  <!-- Tier 3 — right column, bottom -->
   <div
-    #reviewedCard
     data-testid="skills-card-reviewed"
-    class="skills-t__side skills-t__side--end rounded-2xl border p-5"
+    class="rounded-2xl border p-5 lg:col-start-2 lg:row-start-2"
     [class.bg-white]="!themeService.isDarkMode()"
     [class.border-slate-200]="!themeService.isDarkMode()"
     [class.bg-slate-900]="themeService.isDarkMode()"

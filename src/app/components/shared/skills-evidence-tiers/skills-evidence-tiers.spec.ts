@@ -3,9 +3,10 @@ import { TranslateService, provideTranslateService } from '@ngx-translate/core';
 import { SkillsEvidenceTiers } from './skills-evidence-tiers';
 
 /**
- * DOM-level contract of the evidence-tier section. The geometry itself is covered by
- * `inverted-t-geometry.spec.ts` and by the Playwright suite (`e2e/skills-evidence-tiers.spec.ts`),
- * which is the only place a real layout exists.
+ * DOM-level contract of the evidence-tier section. The layout itself is pure CSS (two columns at
+ * `lg`, one column below), so the only place it can be measured is a real browser: see
+ * `e2e/skills-evidence-tiers.spec.ts`. What is asserted here is the markup contract — order,
+ * content, and the absence of the measurement scaffolding the inverted T used to need.
  */
 const TRANSLATIONS = {
   skills_tiers: {
@@ -56,27 +57,36 @@ describe('SkillsEvidenceTiers', () => {
     expect(cards.map((card) => card.querySelectorAll('li').length)).toEqual([2, 2, 1]);
   });
 
-  it('keeps the corner-exclusion spacers empty and hidden from assistive technology', async () => {
+  it('places the cards with CSS only — no frame, no spacers, no inline geometry', async () => {
     const host = await create();
-    const spacers = Array.from(host.querySelectorAll('.skills-t__notch'));
 
-    expect(spacers.length).toBe(2);
-    for (const spacer of spacers) {
-      expect(spacer.getAttribute('aria-hidden')).toBe('true');
-      expect(spacer.textContent?.trim()).toBe('');
-      // Nothing focusable can hide inside a decorative spacer.
-      expect(spacer.querySelector('a, button, input, [tabindex]')).toBeNull();
+    // The SVG silhouette and its two aria-hidden float spacers are gone.
+    expect(host.querySelector('svg')).toBeNull();
+    expect(host.querySelector('[aria-hidden="true"]')).toBeNull();
+
+    // Nothing writes measured custom properties or a `skills-t--ready` state any more.
+    for (const card of host.querySelectorAll<HTMLElement>('[data-testid^="skills-card-"]')) {
+      expect(card.getAttribute('style')).toBeFalsy();
     }
+    expect(host.querySelector('.skills-t--ready')).toBeNull();
+
+    // The three cards are the grid's only children, and the grid is the host's only child.
+    const grid = host.querySelector<HTMLElement>('[data-testid="skills-grid"]');
+    expect(grid).not.toBeNull();
+    expect(Array.from(grid!.children).map((child) => child.getAttribute('data-testid'))).toEqual([
+      'skills-card-professional',
+      'skills-card-portfolio',
+      'skills-card-reviewed',
+    ]);
   });
 
-  it('renders a plain stack — no frame, no notch custom properties — outside the lg breakpoint', async () => {
-    // jsdom never matches `min-width: 1024px`, which is exactly the stacked layout: the same
-    // state a real browser gets below 1024px.
+  it('gives every card its own surface, border and radius in both layouts', async () => {
     const host = await create();
-    const card = host.querySelector<HTMLElement>('[data-testid="skills-card-portfolio"]');
-
-    expect(host.querySelector('svg')).toBeNull();
-    expect(card?.getAttribute('style')).toBeFalsy();
-    expect(host.querySelector('.skills-t')?.classList.contains('skills-t--ready')).toBe(false);
+    for (const card of host.querySelectorAll<HTMLElement>('[data-testid^="skills-card-"]')) {
+      const classes = card.className;
+      expect(classes).toContain('rounded-2xl');
+      expect(classes).toContain('border');
+      expect(classes).toMatch(/\bbg-(white|slate-900)\b/);
+    }
   });
 });
