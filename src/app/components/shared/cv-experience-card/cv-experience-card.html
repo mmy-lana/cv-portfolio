@@ -1,6 +1,7 @@
 <div
   class="group relative overflow-hidden transition-all duration-300"
-  [class.p-6]="layoutVariant !== 'retro'"
+  [class.p-6]="layoutVariant === 'cyber'"
+  [class.p-5]="layoutVariant === 'clean'"
   [class.bg-transparent]="layoutVariant === 'clean'"
   [class.border-0]="layoutVariant === 'clean'"
   [class.bg-[#0b0518]/80]="layoutVariant === 'cyber'"
@@ -17,7 +18,7 @@
   [class.hover:shadow-[0_0_20px_rgba(0,240,255,0.15)]]="layoutVariant === 'cyber'"
 >
   <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-    <div class="space-y-1.5">
+    <div class="min-w-0 space-y-1.5">
       <h3
         class="text-lg font-bold leading-tight transition-colors"
         [class.text-slate-900]="layoutVariant === 'clean' && !themeService.isDarkMode()"
@@ -31,30 +32,36 @@
       </h3>
 
       <p
-        class="text-sm font-semibold flex flex-wrap items-center gap-2 transition-colors"
+        class="text-sm font-semibold transition-colors"
         [class.text-blue-600]="layoutVariant === 'clean' && !themeService.isDarkMode()"
         [class.text-blue-400]="layoutVariant === 'clean' && themeService.isDarkMode()"
         [class.text-[#00ff41]]="layoutVariant === 'cyber'"
         [class.text-zinc-300]="layoutVariant === 'retro'"
         [class.font-mono]="layoutVariant !== 'clean'"
       >
-        <span>{{ subtitle }}</span>
-        @if (data.location) {
-          <span
-            class="text-xs font-normal opacity-90 flex items-center transition-colors"
-            [class.text-slate-600]="layoutVariant === 'clean' && !themeService.isDarkMode()"
-            [class.text-slate-300]="layoutVariant === 'clean' && themeService.isDarkMode()"
-          >
-            <app-cv-icon name="location" size="w-3.5 h-3.5" class="mr-1" />
-            {{ data.location }}
-          </span>
-        }
+        {{ subtitle }}
       </p>
+
+      <!-- The location always gets its own line, directly under the company/school. Inline it was
+           only inline while it happened to fit: a long employer name ("PT Bank Mandiri (Persero)
+           Tbk — Kopra by Bank Mandiri (Outsourced by PT Lawencon International)") pushed it onto a
+           second line at 1440px, so one role carried its location in a different position from the
+           other three. One line for every role, at every width. -->
+      @if (data.location) {
+        <p
+          class="text-xs font-normal opacity-90 flex items-center transition-colors"
+          [class.text-slate-600]="layoutVariant === 'clean' && !themeService.isDarkMode()"
+          [class.text-slate-300]="layoutVariant === 'clean' && themeService.isDarkMode()"
+        >
+          <app-cv-icon name="location" size="w-3.5 h-3.5" class="mr-1" />
+          {{ data.location }}
+        </p>
+      }
     </div>
 
     <div class="flex flex-col items-start md:items-end gap-2">
       <span
-        class="inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-md transition-colors"
+        class="inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-md whitespace-nowrap shrink-0 transition-colors"
         [class.bg-slate-200/80]="layoutVariant === 'clean' && !themeService.isDarkMode()"
         [class.text-slate-800]="layoutVariant === 'clean' && !themeService.isDarkMode()"
         [class.bg-slate-800]="layoutVariant === 'clean' && themeService.isDarkMode()"

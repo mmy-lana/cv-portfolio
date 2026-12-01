@@ -10,7 +10,7 @@
     [class.border-slate-200]="!themeService.isDarkMode()"
     [class.text-slate-800]="!themeService.isDarkMode()"
     [class.hover:bg-slate-200]="!themeService.isDarkMode()"
-    aria-label="Switch Theme Panel"
+    [attr.aria-label]="('home.explore' | translate) + ' — ' + ('actions.theme_panel' | translate)"
   >
     <app-cv-icon
       name="arrow-right"

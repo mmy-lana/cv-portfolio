@@ -1,0 +1,9 @@
+/*
+ * The layout lives in `skills-evidence-tiers.html` as Tailwind placeholders; this file exists only
+ * to give the host a block box. Angular components are `display: inline` by default, and an inline
+ * host silently drops the vertical margin the page wrapper's `space-y-4` puts on it, which closes
+ * the gutter between this section and the languages/education row below it.
+ */
+:host {
+  display: block;
+}

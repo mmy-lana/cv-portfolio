@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { ThemeService } from '../../services/theme.service';
 import { CvIcon } from '../shared/atoms/cv-icon/cv-icon';
 
@@ -11,7 +12,7 @@ import { CvIcon } from '../shared/atoms/cv-icon/cv-icon';
 @Component({
   selector: 'app-not-found',
   standalone: true,
-  imports: [RouterLink, CvIcon],
+  imports: [RouterLink, TranslateModule, CvIcon],
   template: `
     <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 text-center">
       <p
@@ -19,22 +20,21 @@ import { CvIcon } from '../shared/atoms/cv-icon/cv-icon';
         [class.text-slate-400]="themeService.isDarkMode()"
         [class.text-slate-500]="!themeService.isDarkMode()"
       >
-        Error 404
+        {{ 'not_found.code' | translate }}
       </p>
       <h1
         class="mt-4 text-3xl sm:text-4xl font-black tracking-tight transition-colors"
         [class.text-white]="themeService.isDarkMode()"
         [class.text-slate-900]="!themeService.isDarkMode()"
       >
-        Page not found
+        {{ 'not_found.title' | translate }}
       </h1>
       <p
         class="mt-4 text-sm sm:text-base max-w-xl mx-auto transition-colors"
         [class.text-slate-400]="themeService.isDarkMode()"
         [class.text-slate-600]="!themeService.isDarkMode()"
       >
-        The page you are looking for does not exist or may have been moved. Head back to the
-        homepage or jump straight into one of the nine CV theme presets below.
+        {{ 'not_found.body' | translate }}
       </p>
 
       <a
@@ -46,7 +46,7 @@ import { CvIcon } from '../shared/atoms/cv-icon/cv-icon';
         [class.text-white]="!themeService.isDarkMode()"
       >
         <app-cv-icon name="back" size="w-4 h-4" />
-        <span>Back to homepage</span>
+        <span>{{ 'not_found.home' | translate }}</span>
       </a>
 
       <section class="mt-14">
@@ -55,9 +55,12 @@ import { CvIcon } from '../shared/atoms/cv-icon/cv-icon';
           [class.text-slate-400]="themeService.isDarkMode()"
           [class.text-slate-500]="!themeService.isDarkMode()"
         >
-          Theme presets
+          {{ 'not_found.themes' | translate }}
         </h2>
-        <nav class="mt-5 flex flex-wrap justify-center gap-3" aria-label="Theme presets">
+        <nav
+          class="mt-5 flex flex-wrap justify-center gap-3"
+          [attr.aria-label]="'not_found.themes' | translate"
+        >
           @for (theme of themeService.themes; track theme.id) {
             <a
               [routerLink]="['/', theme.id]"

@@ -1,4 +1,5 @@
 import { Component, signal, HostListener, ElementRef, inject, Input } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { LanguageService, LanguageOption } from '../../../../services/language.service';
 import { ThemeService } from '../../../../services/theme.service';
 import { CvIcon } from '../cv-icon/cv-icon';
@@ -6,7 +7,7 @@ import { CvIcon } from '../cv-icon/cv-icon';
 @Component({
   selector: 'app-language-toggle',
   standalone: true,
-  imports: [CvIcon],
+  imports: [CvIcon, TranslateModule],
   template: `
     <div class="relative inline-block text-left z-50">
       <button
@@ -21,7 +22,7 @@ import { CvIcon } from '../cv-icon/cv-icon';
         [class.border-slate-200]="!themeService.isDarkMode()"
         [class.text-slate-800]="!themeService.isDarkMode()"
         [class.hover:bg-slate-200]="!themeService.isDarkMode()"
-        aria-label="Select Language"
+        [attr.aria-label]="currentShortLabel() + ' — ' + ('actions.select_language' | translate)"
         [attr.aria-expanded]="isOpen()"
       >
         <app-cv-icon
@@ -63,7 +64,9 @@ import { CvIcon } from '../cv-icon/cv-icon';
             [class.border-slate-800]="themeService.isDarkMode()"
             [class.border-slate-100]="!themeService.isDarkMode()"
           >
-            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Language</p>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              {{ 'actions.language_menu' | translate }}
+            </p>
           </div>
 
           <div class="space-y-1">

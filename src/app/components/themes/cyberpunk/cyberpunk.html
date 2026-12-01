@@ -9,6 +9,8 @@
   <app-theme-nav />
 
   <main
+    id="main-content"
+    tabindex="-1"
     class="max-w-4xl mx-auto px-4 sm:px-6 md:px-12 py-8 sm:py-12 space-y-16 sm:space-y-20 relative z-10"
   >
     <!-- CRT scanlines overlay in dark mode -->
@@ -369,39 +371,6 @@
               [attr.title]="'contact.email' | translate"
             >
               {{ 'contact.email' | translate }}
-            </p>
-          </div>
-        </a>
-
-        <a
-          [href]="'tel:' + ('contact.phone' | translate)"
-          class="group flex items-center space-x-4 p-6 border transition-all min-h-[88px]"
-          [class.border-[#006666]/40]="!themeService.isDarkMode()"
-          [class.bg-white]="!themeService.isDarkMode()"
-          [class.border-[#bc00ff]/40]="themeService.isDarkMode()"
-          [class.bg-purple-950/20]="themeService.isDarkMode()"
-        >
-          <app-cv-icon
-            name="phone"
-            [class]="
-              themeService.isDarkMode() ? 'text-[#00f0ff] shrink-0' : 'text-[#006666] shrink-0'
-            "
-            size="w-6 h-6"
-          />
-          <div class="overflow-hidden min-w-0 flex-1">
-            <p
-              class="text-xs font-bold uppercase tracking-wider"
-              [class.text-slate-600]="!themeService.isDarkMode()"
-              [class.text-slate-300]="themeService.isDarkMode()"
-            >
-              COMMS_LINK
-            </p>
-            <p
-              class="text-xs sm:text-sm font-bold truncate"
-              [class.text-[#006666]]="!themeService.isDarkMode()"
-              [class.text-[#00ff41]]="themeService.isDarkMode()"
-            >
-              {{ 'contact.phone' | translate }}
             </p>
           </div>
         </a>

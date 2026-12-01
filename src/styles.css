@@ -145,6 +145,20 @@ html:not(.dark) body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  /* Footer grid: no cracks, counters, scanlines, typewriter or bursts — opacity only. */
+  .fg2-cell.is-active .fg2-crack path,
+  .fg2-cell.is-active .fg2-progress,
+  .fg2-cell.is-scanning .fg2-scanline,
+  .fg2-cell.is-burst,
+  .fg2-cell.is-flash .fg2-crack,
+  .fg2-cursor {
+    animation: none !important;
+  }
+
+  .fg2-cell:hover {
+    opacity: 0.75;
+  }
 }
 
 /* 
@@ -291,7 +305,16 @@ html:not(.dark) body {
     font-size: 12pt;
   }
 
+  /*
+   * Screen-only chrome. The theme teaser, the five exit panels and the two display toggles have no
+   * meaning on paper — and the panels were printing as four dead navigation links around a hidden
+   * Download button. The plain CV link in the identity block replaces them.
+   */
   app-theme-nav,
+  app-themes-teaser,
+  app-theme-mode-toggle,
+  app-language-toggle,
+  .fg2-section,
   button,
   .print\:hidden {
     display: none !important;
@@ -310,6 +333,16 @@ html:not(.dark) body {
   .print\:break-inside-avoid {
     break-inside: avoid;
   }
+
+  /* The unlisted cover-letter builder prints one A4 sheet of its own. */
+  .cl-page {
+    page: cover-letter;
+  }
+}
+
+@page cover-letter {
+  size: A4;
+  margin: 14mm;
 }
 
 /* Glassmorphism Spotlight Glare & Ambient Blobs */
@@ -708,4 +741,540 @@ html:not(.dark) .parallax-tilt-card:hover {
 .home-theme-card[data-theme-id='gradient-flow']:focus-visible {
   border-color: var(--color-rose);
   box-shadow: 0 12px 30px rgba(244, 63, 94, 0.25);
+}
+
+/* === themes teaser === */
+/*
+  Home-route themes teaser. Motion contract: opacity and transform only, plus the one
+  sanctioned box-shadow (the Cyberpunk card's hover glow). No `transition-all` — every
+  transition below names its properties explicitly. The entrance is driven by a single
+  IntersectionObserver that adds `.is-visible` once.
+*/
+.teaser-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.teaser-reveal.is-visible {
+  animation: teaser-fade-up 500ms ease-out var(--teaser-delay, 0ms) both;
+}
+
+/* Stagger for the card row; defaults to 0ms for the eyebrow/heading/sub group. */
+.teaser-delay-1 {
+  --teaser-delay: 80ms;
+}
+.teaser-delay-2 {
+  --teaser-delay: 160ms;
+}
+.teaser-delay-3 {
+  --teaser-delay: 240ms;
+}
+
+@keyframes teaser-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Eyebrow indicator — the only always-on animation in this section. */
+.teaser-dot {
+  animation: teaser-dot-pulse 2s ease-in-out infinite;
+}
+
+@keyframes teaser-dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Theme cards: transform + border-color only. */
+.teaser-card {
+  transition:
+    transform 200ms ease-out,
+    border-color 200ms ease-out;
+}
+
+.teaser-card:hover {
+  transform: translateY(-3px);
+}
+
+.teaser-card--cyber:hover {
+  border-color: var(--color-cyber-cyan);
+  /* Sole sanctioned box-shadow animation in this feature. */
+  transition:
+    transform 200ms ease-out,
+    border-color 200ms ease-out,
+    box-shadow 200ms ease-out;
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.15);
+}
+
+.teaser-card--flow:hover {
+  border-color: var(--color-rose);
+}
+
+.teaser-card--retro:hover {
+  border-color: var(--color-amber);
+}
+
+.teaser-arrow {
+  transition: transform 200ms ease-out;
+}
+
+.teaser-card:hover .teaser-arrow {
+  transform: translateX(3px);
+}
+
+/* "See all 9 themes" exit link. */
+.teaser-more {
+  transition:
+    transform 200ms ease-out,
+    border-color 200ms ease-out;
+}
+
+.teaser-more:hover {
+  transform: translateY(-3px);
+}
+
+html.dark .teaser-more:hover {
+  border-color: rgba(203, 213, 225, 0.55);
+}
+
+html:not(.dark) .teaser-more:hover {
+  border-color: rgba(100, 116, 139, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teaser-reveal,
+  .teaser-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .teaser-dot {
+    animation: none;
+    opacity: 1;
+  }
+
+  .teaser-card,
+  .teaser-card--cyber:hover,
+  .teaser-card--flow:hover,
+  .teaser-card--retro:hover,
+  .teaser-more,
+  .teaser-arrow {
+    transition: none;
+  }
+
+  .teaser-card:hover,
+  .teaser-more:hover {
+    transform: none;
+  }
+}
+
+/* === footer grid === */
+/*
+  Game-style character-select footer on "/". Five parallelogram panels are clipped with a
+  combined skew + corner cut, then overlapped by -6px inside an overflow-hidden row so the
+  edges read as one continuous surface with no seams and no gaps.
+
+  Motion contract: transform and opacity only. The two exceptions are the ones the brief
+  specifies — the download bar is revealed with scaleX (never an animated width), and the
+  glass crack is drawn by animating stroke-dashoffset (paint only, no geometry).
+*/
+.fg2-row {
+  display: flex;
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+
+.fg2-cell {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  /*
+   * The panel sizes to its copy: a translated label (id/su) or a longer description is allowed
+   * to grow the tile instead of being squeezed into a hard 150px box. min-height keeps the five
+   * panels visually equal when the copy is short.
+   */
+  height: auto;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px 16px 16px;
+  border: 0;
+  /*
+   * At rest the panel is a light card, not a dark one: white surface, dark copy and the deep
+   * accent variant. Hover, focus and dark mode swap in the original dark panel with the neon
+   * accent, which is what the effects below were drawn for.
+   */
+  background-color: #ffffff;
+  color: #0f172a;
+  --fg2-accent: var(--fg2-accent-deep);
+  --fg2-accent-soft: var(--fg2-accent-deep-soft);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  clip-path: polygon(8% 0%, 100% 0%, 100% 78%, 92% 100%, 0% 100%, 0% 22%);
+}
+
+/* Seamless overlap: each panel slides 6px left over its predecessor. */
+.fg2-cell + .fg2-cell {
+  margin-left: -6px;
+}
+
+/*
+  A clip-path also clips the outline, so keyboard focus is shown with an inset ring, which
+  stays inside the clipped polygon and is therefore always visible.
+*/
+.fg2-cell:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--fg2-accent);
+}
+
+/* Hover / focus: the original dark panel and its neon accent come back. */
+.fg2-cell:hover,
+.fg2-cell:focus-visible {
+  background-color: var(--theme-bg);
+  color: var(--fg2-accent);
+  --fg2-accent: var(--fg2-accent-neon);
+  --fg2-accent-soft: var(--fg2-accent-neon-soft);
+}
+
+/* Dark mode keeps the dark panel at rest, exactly as it shipped. */
+.dark .fg2-cell {
+  background-color: var(--theme-bg);
+  color: var(--fg2-accent);
+  --fg2-accent: var(--fg2-accent-neon);
+  --fg2-accent-soft: var(--fg2-accent-neon-soft);
+}
+
+.fg2-cell--download {
+  --theme-bg: #0a1628;
+  --fg2-accent-neon: #60a5fa;
+  --fg2-accent-neon-soft: rgb(96 165 250 / 0.27);
+  --fg2-accent-deep: #1e40af;
+  --fg2-accent-deep-soft: rgb(30 64 175 / 0.3);
+}
+
+.fg2-cell--themes {
+  --theme-bg: #1a0a28;
+  --fg2-accent-neon: #a78bfa;
+  --fg2-accent-neon-soft: rgb(167 139 250 / 0.27);
+  --fg2-accent-deep: #5b21b6;
+  --fg2-accent-deep-soft: rgb(91 33 182 / 0.3);
+}
+
+.fg2-cell--projects {
+  --theme-bg: #001a0a;
+  --fg2-accent-neon: #34d399;
+  --fg2-accent-neon-soft: rgb(52 211 153 / 0.27);
+  --fg2-accent-deep: #065f46;
+  --fg2-accent-deep-soft: rgb(6 95 70 / 0.32);
+}
+
+.fg2-cell--catalog {
+  --theme-bg: #1a0a00;
+  --fg2-accent-neon: #fb923c;
+  --fg2-accent-neon-soft: rgb(251 146 60 / 0.27);
+  --fg2-accent-deep: #9a3412;
+  --fg2-accent-deep-soft: rgb(154 52 18 / 0.32);
+}
+
+.fg2-cell--notes {
+  --theme-bg: #1a1a00;
+  --fg2-accent-neon: #fbbf24;
+  --fg2-accent-neon-soft: rgb(251 191 36 / 0.27);
+  --fg2-accent-deep: #92400e;
+  --fg2-accent-deep-soft: rgb(146 64 14 / 0.32);
+}
+
+/* Top-left tag */
+.fg2-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 6px;
+  border: 1px solid var(--fg2-accent-soft);
+  color: var(--fg2-accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  transition: opacity 200ms ease-out;
+}
+
+/* Top-right icon */
+.fg2-icon {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: inline-flex;
+  opacity: 0.9;
+  transition: opacity 200ms ease-out;
+}
+
+/*
+  Bottom block: label and description stacked, both starting at the tile's left padding edge, so the
+  tile reads as one block. The description used to be pushed to the right edge (`margin-left: auto`
+  + `text-align: right`), which left it floating across from the label it belongs to and made each
+  tile look like two unrelated pieces of text.
+*/
+.fg2-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: opacity 200ms ease-out;
+}
+
+.fg2-name {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.fg2-desc {
+  color: #475569;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  opacity: 1;
+  /* Left-aligned under the label it describes, not right-aligned against the tile edge. */
+  text-align: left;
+  /* The description wraps rather than running past the tile: with nowrap it used to be clipped
+     by the cell's clip-path between 640px and ~800px, where the five panels are only ~123-149px
+     wide. */
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.fg2-cell:hover .fg2-desc,
+.fg2-cell:focus-visible .fg2-desc,
+.dark .fg2-desc {
+  color: #ffffff;
+  opacity: 0.7;
+}
+
+/*
+  The typewriter used to need its own line forced (`flex: 1 0 100%`), so retyping could not reflow
+  the cell. Every description is on its own line now that `.fg2-bottom` is a column, so the rule is
+  gone — in a column flex container that basis would have meant 100% of the *height*.
+*/
+
+.fg2-typed {
+  white-space: pre;
+}
+
+/* 1. Glass crack: eight hairlines radiating from 35% / 40%, revealed by dash offset.
+   pathLength="1" normalises every line so a single keyframe draws all eight. */
+.fg2-crack {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fg2-crack path {
+  fill: none;
+  stroke: var(--fg2-accent);
+  stroke-width: 0.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.fg2-cell.is-active .fg2-crack {
+  opacity: 0.7;
+}
+
+.fg2-cell.is-active .fg2-crack path {
+  animation: fg2-crack-draw 400ms linear forwards;
+}
+
+@keyframes fg2-crack-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 1. Download bar: revealed with scaleX so no width is ever animated. */
+.fg2-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--fg2-accent);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.fg2-cell.is-active .fg2-progress {
+  opacity: 0.9;
+  animation: fg2-progress-fill 600ms linear forwards;
+}
+
+@keyframes fg2-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* 1. Activation burst + crack flash. */
+.fg2-cell.is-burst {
+  animation: fg2-burst 150ms ease-in-out;
+}
+
+@keyframes fg2-burst {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(0.95);
+  }
+}
+
+.fg2-cell.is-flash .fg2-crack {
+  animation: fg2-crack-flash 150ms ease-out forwards;
+}
+
+@keyframes fg2-crack-flash {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* 3. Kill-feed counter over a dimmed content layer. */
+.fg2-counter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg2-accent);
+  font-size: 32px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease-out;
+}
+
+.fg2-cell.is-counting .fg2-counter {
+  opacity: 1;
+}
+
+.fg2-cell.is-counting .fg2-tag,
+.fg2-cell.is-counting .fg2-icon,
+.fg2-cell.is-counting .fg2-bottom {
+  opacity: 0.3;
+}
+
+/* 4. Corrupted-data scanline. */
+.fg2-scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--fg2-accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fg2-cell.is-scanning .fg2-scanline {
+  opacity: 0.4;
+  animation: fg2-scan 300ms linear;
+}
+
+@keyframes fg2-scan {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(150px);
+  }
+}
+
+/* 5. AI typewriter cursor. */
+.fg2-cursor {
+  display: none;
+  margin-left: 1px;
+  color: var(--fg2-accent);
+  animation: fg2-blink 500ms steps(1) infinite;
+}
+
+.fg2-cell.is-typing .fg2-cursor {
+  display: inline;
+}
+
+@keyframes fg2-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/*
+  Narrow fallback: five panels across a tablet-sized row leave each one ~123-149px wide, which is
+  what used to clip the descriptions. Below 1024px the panels tile 2-up instead and the last panel
+  takes the full row, so no panel is ever narrower than half the container. The seamless -6px
+  overlap is a horizontal-row effect, so it is replaced by a matching 6px gap here.
+*/
+@media (max-width: 1023px) {
+  .fg2-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .fg2-cell {
+    flex: 0 0 calc(50% - 3px);
+  }
+
+  .fg2-cell + .fg2-cell {
+    margin-left: 0;
+  }
+
+  /* Fifth tile on its own row, at full width. */
+  .fg2-cell:last-child {
+    flex: 0 0 100%;
+  }
+}
+
+/*
+  Windows High Contrast / forced colors drops box-shadow entirely, which is the only focus
+  indicator these clipped panels have. Draw a real outline instead; the negative offset keeps it
+  inside the clip-path polygon so the chamfered corners cannot cut it away.
+*/
+@media (forced-colors: active) {
+  .fg2-cell:focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: -4px;
+  }
 }

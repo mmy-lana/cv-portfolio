@@ -17,12 +17,14 @@
   [class.border-slate-200]="!themeService.isDarkMode()"
   [class.text-slate-900]="!themeService.isDarkMode()"
 >
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+  <div
+    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4"
+  >
     <!-- LEFT: BACK TO THEMES & SECTION LINKS -->
-    <div class="flex items-center space-x-4">
+    <div class="flex items-center gap-2 sm:gap-4 min-w-0">
       <button
-        (click)="goHome()"
-        class="h-9 px-3.5 rounded-xl border text-xs font-bold flex items-center gap-2 transition-all cursor-pointer select-none"
+        (click)="goBackToCv()"
+        class="h-9 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer select-none shrink-0 min-w-11"
         [class.border-slate-800]="themeService.isDarkMode()"
         [class.bg-slate-900]="themeService.isDarkMode()"
         [class.hover:bg-slate-800]="themeService.isDarkMode()"
@@ -31,9 +33,27 @@
         [class.bg-slate-100]="!themeService.isDarkMode()"
         [class.hover:bg-slate-200]="!themeService.isDarkMode()"
         [class.text-slate-800]="!themeService.isDarkMode()"
+        [attr.aria-label]="'actions.back_to_cv' | translate"
       >
         <app-cv-icon name="arrow-left" size="w-3.5 h-3.5" />
-        <span>{{ 'actions.all_themes' | translate }}</span>
+        <span class="hidden sm:inline">{{ 'actions.back_to_cv' | translate }}</span>
+      </button>
+
+      <button
+        (click)="goToThemeGallery()"
+        class="h-9 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer select-none shrink-0 min-w-11"
+        [class.border-slate-800]="themeService.isDarkMode()"
+        [class.bg-slate-900]="themeService.isDarkMode()"
+        [class.hover:bg-slate-800]="themeService.isDarkMode()"
+        [class.text-slate-200]="themeService.isDarkMode()"
+        [class.border-slate-200]="!themeService.isDarkMode()"
+        [class.bg-slate-100]="!themeService.isDarkMode()"
+        [class.hover:bg-slate-200]="!themeService.isDarkMode()"
+        [class.text-slate-800]="!themeService.isDarkMode()"
+        [attr.aria-label]="'actions.all_themes' | translate"
+      >
+        <app-cv-icon name="palette" size="w-3.5 h-3.5" />
+        <span class="hidden sm:inline">{{ 'actions.all_themes' | translate }}</span>
       </button>
 
       <!-- DESKTOP SECTION LINKS -->
@@ -50,14 +70,14 @@
     </div>
 
     <!-- RIGHT: CONTROLS -->
-    <div class="hidden md:flex items-center space-x-2.5">
+    <div class="hidden md:flex items-center space-x-2.5 shrink-0">
       <app-theme-selector position="down" align="right" />
       <app-theme-mode-toggle />
       <app-language-toggle />
     </div>
 
     <!-- MOBILE HAMBURGER MENU -->
-    <div class="md:hidden flex items-center space-x-2">
+    <div class="md:hidden flex items-center space-x-2 shrink-0">
       <app-theme-mode-toggle />
       <button
         (click)="toggleMenu()"
@@ -134,7 +154,7 @@
           >
             <div class="flex items-center space-x-2.5">
               <app-cv-icon name="rocket" size="w-4 h-4" />
-              <span>110+ Interactive Projects Catalog</span>
+              <span>{{ 'ecosystem.projects_title' | translate }}</span>
             </div>
             <app-cv-icon name="external-link" size="w-3.5 h-3.5" />
           </a>
@@ -153,7 +173,7 @@
           >
             <div class="flex items-center space-x-2.5">
               <app-cv-icon name="book-open" size="w-4 h-4" />
-              <span>Under The Hood (285+ Topics)</span>
+              <span>{{ 'ecosystem.uth_title' | translate }}</span>
             </div>
             <app-cv-icon name="external-link" size="w-3.5 h-3.5" />
           </a>

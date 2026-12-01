@@ -20,7 +20,7 @@
 
   <app-theme-nav class="print:hidden z-30 relative" />
 
-  <div class="min-h-screen relative overflow-hidden">
+  <main id="main-content" tabindex="-1" class="min-h-screen relative overflow-hidden">
     <!-- HEADER HERO PANEL -->
     <div class="relative min-h-[70vh] flex items-center justify-center p-6 sm:p-8 overflow-hidden">
       <div
@@ -372,35 +372,6 @@
           </a>
 
           <a
-            [href]="'tel:' + ('contact.phone' | translate)"
-            class="flex items-center space-x-4 p-6 border rounded-2xl transition-all min-h-[88px]"
-            [class.bg-[#111827]/60]="themeService.isDarkMode()"
-            [class.border-white/10]="themeService.isDarkMode()"
-            [class.hover:border-purple-400]="themeService.isDarkMode()"
-            [class.bg-white]="!themeService.isDarkMode()"
-            [class.border-slate-200]="!themeService.isDarkMode()"
-            [class.hover:border-purple-500]="!themeService.isDarkMode()"
-          >
-            <app-cv-icon name="phone" class="text-purple-400 shrink-0" size="w-6 h-6" />
-            <div class="overflow-hidden min-w-0 flex-1">
-              <p
-                class="text-xs font-bold uppercase tracking-wider"
-                [class.text-slate-400]="themeService.isDarkMode()"
-                [class.text-slate-500]="!themeService.isDarkMode()"
-              >
-                Phone
-              </p>
-              <p
-                class="text-sm font-bold truncate"
-                [class.text-white]="themeService.isDarkMode()"
-                [class.text-slate-900]="!themeService.isDarkMode()"
-              >
-                {{ 'contact.phone' | translate }}
-              </p>
-            </div>
-          </a>
-
-          <a
             [href]="'https://' + ('contact.linkedin' | translate)"
             target="_blank"
             rel="noopener noreferrer"
@@ -433,5 +404,5 @@
         </div>
       </section>
     </div>
-  </div>
+  </main>
 </div>

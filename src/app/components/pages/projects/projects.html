@@ -1,0 +1,174 @@
+<a
+  href="#main-content"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-xl focus:text-sm focus:font-bold focus:bg-blue-600 focus:text-white"
+>
+  {{ 'actions.skip_to_content' | translate }}
+</a>
+
+<div
+  class="min-h-screen font-sans transition-colors duration-300"
+  [class.bg-[#070913]]="themeService.isDarkMode()"
+  [class.text-slate-200]="themeService.isDarkMode()"
+  [class.bg-[#f8fafc]]="!themeService.isDarkMode()"
+  [class.text-slate-800]="!themeService.isDarkMode()"
+>
+  <header class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
+    <nav aria-label="Breadcrumb">
+      <a
+        routerLink="/"
+        class="inline-flex items-center gap-1.5 text-xs font-bold underline underline-offset-4 decoration-1 hover:opacity-80 transition-opacity"
+        [class.text-slate-700]="!themeService.isDarkMode()"
+        [class.text-slate-300]="themeService.isDarkMode()"
+      >
+        <app-cv-icon name="arrow-left" size="w-3.5 h-3.5" />
+        <span>{{ 'actions.back_to_home' | translate }}</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+    <section aria-labelledby="projects-heading" class="space-y-3">
+      <h1
+        id="projects-heading"
+        class="text-3xl sm:text-4xl font-black tracking-tight leading-none"
+        [class.text-slate-900]="!themeService.isDarkMode()"
+        [class.text-white]="themeService.isDarkMode()"
+      >
+        {{ 'projects.title' | translate }}
+      </h1>
+      <p
+        class="text-base leading-relaxed max-w-3xl"
+        [class.text-slate-700]="!themeService.isDarkMode()"
+        [class.text-slate-300]="themeService.isDarkMode()"
+      >
+        {{ 'projects.subtitle' | translate }}
+      </p>
+      <app-download-cv-btn variant="outline" size="md" />
+    </section>
+
+    <!-- COUNTS, DERIVED (D-055) -->
+    <section aria-labelledby="counts-heading" class="space-y-3">
+      <h2
+        id="counts-heading"
+        class="text-xs font-black uppercase tracking-widest"
+        [class.text-slate-500]="!themeService.isDarkMode()"
+        [class.text-slate-400]="themeService.isDarkMode()"
+      >
+        {{ 'projects.counts.title' | translate }}
+      </h2>
+      <ul
+        class="rounded-2xl border p-5 space-y-2 text-sm leading-relaxed"
+        [class.bg-white]="!themeService.isDarkMode()"
+        [class.border-slate-200]="!themeService.isDarkMode()"
+        [class.bg-slate-900]="themeService.isDarkMode()"
+        [class.border-slate-800]="themeService.isDarkMode()"
+      >
+        <li
+          [class.text-slate-700]="!themeService.isDarkMode()"
+          [class.text-slate-300]="themeService.isDarkMode()"
+        >
+          {{ 'projects.counts.flagships' | translate: counts }}
+        </li>
+        <li
+          [class.text-slate-700]="!themeService.isDarkMode()"
+          [class.text-slate-300]="themeService.isDarkMode()"
+        >
+          {{ 'projects.counts.additional' | translate: counts }}
+        </li>
+        <li
+          [class.text-slate-700]="!themeService.isDarkMode()"
+          [class.text-slate-300]="themeService.isDarkMode()"
+        >
+          {{ 'projects.counts.applications' | translate: counts }}
+        </li>
+        <li
+          [class.text-slate-700]="!themeService.isDarkMode()"
+          [class.text-slate-300]="themeService.isDarkMode()"
+        >
+          {{ 'projects.counts.playground' | translate: counts }}
+        </li>
+        <li
+          [class.text-slate-700]="!themeService.isDarkMode()"
+          [class.text-slate-300]="themeService.isDarkMode()"
+        >
+          {{ 'projects.counts.entries' | translate: { count: totalEntries } }}
+        </li>
+      </ul>
+      <p
+        class="text-xs leading-relaxed"
+        [class.text-slate-600]="!themeService.isDarkMode()"
+        [class.text-slate-400]="themeService.isDarkMode()"
+      >
+        {{ 'projects.flagship_note' | translate }}
+      </p>
+    </section>
+
+    <!-- FLAGSHIP APPLICATIONS -->
+    <section aria-labelledby="flagship-heading" class="space-y-5">
+      <h2
+        id="flagship-heading"
+        class="text-xl sm:text-2xl font-black tracking-tight"
+        [class.text-slate-900]="!themeService.isDarkMode()"
+        [class.text-white]="themeService.isDarkMode()"
+      >
+        {{ 'projects.flagship_title' | translate }}
+      </h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        @for (project of flagshipApplications; track project.id) {
+          <app-project-card [project]="project" variant="feature" />
+        }
+      </div>
+    </section>
+
+    <!-- FLAGSHIP PACKAGE -->
+    <section aria-labelledby="package-heading" class="space-y-5">
+      <h2
+        id="package-heading"
+        class="text-xl sm:text-2xl font-black tracking-tight"
+        [class.text-slate-900]="!themeService.isDarkMode()"
+        [class.text-white]="themeService.isDarkMode()"
+      >
+        {{ 'projects.package_title' | translate }}
+      </h2>
+      <div class="grid grid-cols-1 gap-5">
+        @for (project of flagshipPackages; track project.id) {
+          <app-project-card [project]="project" variant="feature" />
+        }
+      </div>
+    </section>
+
+    <!-- SUPPORTING LIVE APPLICATIONS -->
+    <section aria-labelledby="supporting-heading" class="space-y-5">
+      <h2
+        id="supporting-heading"
+        class="text-xl sm:text-2xl font-black tracking-tight"
+        [class.text-slate-900]="!themeService.isDarkMode()"
+        [class.text-white]="themeService.isDarkMode()"
+      >
+        {{ 'projects.supporting_title' | translate }}
+      </h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        @for (project of supportingProjects; track project.id) {
+          <app-project-card [project]="project" variant="row" />
+        }
+      </div>
+    </section>
+
+    <!-- LISTED ONLY -->
+    <section aria-labelledby="listed-heading" class="space-y-5">
+      <h2
+        id="listed-heading"
+        class="text-xl sm:text-2xl font-black tracking-tight"
+        [class.text-slate-900]="!themeService.isDarkMode()"
+        [class.text-white]="themeService.isDarkMode()"
+      >
+        {{ 'projects.listed_title' | translate }}
+      </h2>
+      <div class="grid grid-cols-1 gap-5">
+        @for (project of listedProjects; track project.id) {
+          <app-project-card [project]="project" variant="row" />
+        }
+      </div>
+    </section>
+  </main>
+</div>

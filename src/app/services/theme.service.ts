@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { inject, Injectable, signal } from '@angular/core';
 import { FaviconService } from './favicon.service';
 
@@ -8,6 +9,12 @@ export interface ThemeConfig {
   iconName: CvIconName;
   isDark: boolean;
 }
+
+/** `theme-color` per mode: the browser chrome has to match the page it frames. */
+const THEME_COLOR = {
+  dark: '#070913',
+  light: '#f8fafc',
+} as const;
 
 @Injectable({
   providedIn: 'root',
@@ -32,6 +39,7 @@ export class ThemeService {
   isDarkMode = signal<boolean>(true);
 
   private faviconService = inject(FaviconService);
+  private document = inject(DOCUMENT);
 
   constructor() {
     this.initializeTheme();
@@ -77,7 +85,7 @@ export class ThemeService {
   }
 
   private applyModeToDOM(isDark: boolean): void {
-    const root = document.documentElement;
+    const root = this.document.documentElement;
     if (isDark) {
       root.classList.add('dark');
       root.style.colorScheme = 'dark';
@@ -85,5 +93,10 @@ export class ThemeService {
       root.classList.remove('dark');
       root.style.colorScheme = 'light';
     }
+    // The meta tag is static in index.html; keep it in step with the surface that is now painted,
+    // otherwise the mobile browser chrome stays dark above a light page (and vice versa).
+    this.document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', isDark ? THEME_COLOR.dark : THEME_COLOR.light);
   }
 }

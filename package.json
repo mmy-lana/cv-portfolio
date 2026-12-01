@@ -4,11 +4,14 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "prebuild": "npm run cv:pdf -- --if-possible && npm run cv:check",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:e2e": "playwright test",
     "test:lighthouse": "lhci autorun",
+    "cv:pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-cv-pdf.mjs",
+    "cv:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/cv-freshness.mjs",
     "format:check": "prettier --check ."
   },
   "private": true,

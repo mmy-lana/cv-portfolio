@@ -14,7 +14,11 @@
 >
   <app-theme-nav class="print:hidden z-30 relative" />
 
-  <div class="px-4 sm:px-6 md:px-16 py-12 sm:py-20 space-y-16 sm:space-y-24 min-h-screen">
+  <main
+    id="main-content"
+    tabindex="-1"
+    class="px-4 sm:px-6 md:px-16 py-12 sm:py-20 space-y-16 sm:space-y-24 min-h-screen"
+  >
     <!-- ABOUT -->
     <section
       id="about"
@@ -384,32 +388,6 @@
         </a>
 
         <a
-          [href]="'tel:' + ('contact.phone' | translate)"
-          (mousemove)="onMouseMove($event)"
-          (mouseenter)="onMagneticMove($event)"
-          (mouseleave)="onMagneticLeave($event)"
-          class="magnetic-btn dark-glow-card flex items-center space-x-4 p-6 min-h-[88px]"
-        >
-          <app-cv-icon name="phone" class="text-indigo-500 shrink-0" size="w-6 h-6" />
-          <div class="overflow-hidden min-w-0 flex-1">
-            <p
-              class="text-xs font-bold uppercase tracking-wider"
-              [class.text-[#52525b]]="!themeService.isDarkMode()"
-              [class.text-[#a1a1aa]]="themeService.isDarkMode()"
-            >
-              Phone
-            </p>
-            <p
-              class="text-sm font-bold truncate"
-              [class.text-[#09090b]]="!themeService.isDarkMode()"
-              [class.text-[#fafafa]]="themeService.isDarkMode()"
-            >
-              {{ 'contact.phone' | translate }}
-            </p>
-          </div>
-        </a>
-
-        <a
           [href]="'https://' + ('contact.linkedin' | translate)"
           target="_blank"
           rel="noopener noreferrer"
@@ -438,5 +416,5 @@
         </a>
       </div>
     </section>
-  </div>
+  </main>
 </div>

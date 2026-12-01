@@ -1,19 +1,21 @@
 {
   "home": {
     "title": "Satu Portofolio CV, Beragam Tema",
-    "subtitle": "Konten yang sama dengan beragam gaya visual. Pilih tema sesuai preferensi Anda.",
+    "subtitle": "Konten CV yang sama, disajikan dalam sembilan gaya visual. Ini galeri presentasi opsional — CV utamanya ada di halaman depan.",
     "badge": "Konten CV Seragam",
-    "explore": "Eksplorasi"
+    "explore": "Eksplorasi",
+    "gallery_hint": "Galeri ini adalah tampilan alternatif dari CV yang sama. Setiap preset di bawah membuka CV lengkap dengan tata letak berbeda.",
+    "back_to_cv": "Kembali ke CV"
   },
   "ecosystem": {
     "title": "Ekosistem & Platform Live",
-    "subtitle": "Platform produksi, perkakas diagnostik, dan pusat dokumentasi arsitektur",
-    "projects_title": "Katalog 110+ Proyek",
-    "projects_badge": "Aplikasi & Tools",
-    "projects_desc": "Katalog interaktif berisi 110+ aplikasi web, devtools, dan platform diagnostik unggulan (leak-doctor, fetch-doctor).",
+    "subtitle": "Aplikasi live, paket terbit, dan pusat catatan",
+    "projects_title": "Katalog Proyek",
+    "projects_badge": "Katalog & Devtools",
+    "projects_desc": "Katalog interaktif berisi aplikasi, perkakas pengembang, dan paket terbit, lengkap dengan URL live bila sudah terverifikasi.",
     "uth_title": "Under The Hood",
-    "uth_badge": "Engineering Hub",
-    "uth_desc": "Bedah arsitektur teknis mendalam mencakup 285+ konsep rekayasa perangkat lunak dengan penjelasan komprehensif."
+    "uth_badge": "Catatan berbantuan AI",
+    "uth_desc": "Pusat catatan dan pembelajaran berbantuan AI. Asal-usul konten dijelaskan di situs itu sendiri; ini kumpulan bacaan, bukan publikasi teknis atau kredensial rekayasa."
   },
   "themes_data": {
     "minimalist": {
@@ -55,66 +57,219 @@
   },
   "about": {
     "name": "Muhammad Maulana Yusuf",
-    "title": "Frontend Developer",
-    "summary": "Frontend Developer berpengalaman dengan latar belakang pendidikan Teknik Informatika (IPK: 3.54). Memiliki rekam jejak teruji dalam mentransformasikan rancangan desain Figma kompleks menjadi aplikasi web enterprise yang responsif dan berkinerja tinggi. Berpengalaman membangun dan memelihara modul perbankan korporasi (Bank Mandiri) dan platform layanan kepabeanan nasional (Bea Cukai) menggunakan Angular, React.js, dan TypeScript.",
-    "location": "Bogor Selatan, Jawa Barat",
+    "title": "Frontend Developer — Angular · React · TypeScript",
+    "summary": "Frontend Developer yang membangun aplikasi enterprise untuk sistem perbankan dan pemerintahan Indonesia — modul perbankan korporasi di Kopra by Bank Mandiri, serta platform layanan kepabeanan di Bea Cukai. Saya bekerja dengan Angular dan React, dan mengirim antarmuka yang dilengkapi pemeriksaan aksesibilitas otomatis, test suite, dan gerbang CI, bukan UI tanpa uji. Portofolio saya publik dan dapat diperiksa: aplikasi live, paket npm terbit, serta repositori yang test suite dan deployment-nya bisa dicek langsung.",
+    "location": "Bogor Selatan, Jawa Barat, Indonesia (WIB / UTC+7)",
     "email": "mmaulanayusuf777@gmail.com",
-    "phone": "+6281292316096",
     "linkedin": "linkedin.com/in/muhammad-maulana-yusuf",
     "github": "github.com/mmy-lana"
+  },
+  "availability": {
+    "title": "Ketersediaan",
+    "remote": "Terbuka untuk peluang remote dari Indonesia, termasuk peran remote internasional selama perusahaan mengizinkan bekerja dari Indonesia.",
+    "timezone": "Berbasis di WIB (UTC+7), dengan fleksibilitas untuk tumpang tindih zona waktu yang wajar.",
+    "notice": "Masa pemberitahuan sekitar satu bulan; pelepasan lebih awal dapat dinegosiasikan."
+  },
+  "evidence": {
+    "title": "Bukti yang dapat diverifikasi",
+    "a11y_label": "Aksesibilitas otomatis",
+    "a11y_body": "Satu eksekusi Playwright + axe yang tercatat menghasilkan 96 test case lulus: 72 pemindaian axe per-rute (12 rute × 3 state × 2 proyek browser — Desktop Chrome dan Pixel 5) ditambah 24 asersi tertarget. Setiap pemindaian rute memastikan nol pelanggaran axe di bawah set aturan axe-core WCAG 2.0/2.1 A+AA.",
+    "a11y_caveat": "96 adalah jumlah test case: bukan jumlah rute, bukan jumlah audit, dan bukan tinjauan manual maupun sertifikasi. Pemindaian otomatis tidak dapat mendeteksi seluruh hambatan.",
+    "build_label": "Gerbang mutu situs",
+    "build_body": "Situs ini dijaga oleh Prettier, build produksi, unit test, rangkaian Playwright + axe di atas, dan Lighthouse CI pada hasil build.",
+    "gates_note": "Setiap angka di halaman ini dapat direproduksi dengan menjalankan skrip repositori sendiri."
+  },
+  "spoken_languages": {
+    "title": "Bahasa",
+    "items": ["Bahasa Indonesia", "Bahasa Inggris"]
+  },
+  "skills_tiers": {
+    "title": "Keahlian menurut tingkat bukti",
+    "note": "Teknologi yang dipakai dalam pekerjaan profesional tidak sama dengan yang dipakai di proyek pribadi, dan keduanya tidak sama dengan yang hanya terlihat saat meninjau kode orang lain.",
+    "professional": {
+      "label": "Dipakai dalam pekerjaan profesional",
+      "items": ["Angular", "React", "Ant Design", "PrimeNG", "Tailwind CSS", "REST API"]
+    },
+    "portfolio": {
+      "label": "Dipakai dalam proyek pribadi dan portofolio",
+      "items": [
+        "TypeScript (strict — terverifikasi di konfigurasi repositori)",
+        "Vue 3",
+        "Svelte 5 / SvelteKit",
+        "Next.js",
+        "Pinia",
+        "Angular Signals",
+        "Dexie / IndexedDB",
+        "Zod",
+        "Vitest",
+        "Playwright",
+        "axe-core",
+        "node --test",
+        "GitHub Actions (SHA-pinned)",
+        "Lighthouse CI",
+        "pnpm",
+        "Turborepo",
+        "tsup",
+        "Docker"
+      ]
+    },
+    "not_claimed": {
+      "label": "Ada di proyek yang ditinjau, tidak diklaim sebagai pengalaman pribadi",
+      "items": ["Supabase", "Firebase", "Mux"]
+    }
+  },
+  "projects": {
+    "title": "Proyek",
+    "subtitle": "Aplikasi live dan paket terbit. Setiap tautan di bawah telah diperiksa saat verifikasi, dan setiap angka menyebutkan jenis pengukurannya.",
+    "home_title": "Karya pilihan",
+    "home_cta": "Semua proyek dan tautan pendukung",
+    "flagship_title": "Aplikasi unggulan",
+    "flagship_recipe": "Cara klasifikasi unggulan ditentukan",
+    "flagship_note": "Klasifikasi disalin dari daftar verifikasi, tidak pernah diperingkat ulang: dua aplikasi dan satu paket berstatus unggulan; sisanya pendukung atau hanya tercantum.",
+    "package_title": "Paket unggulan",
+    "supporting_title": "Aplikasi live pendukung",
+    "listed_title": "Tercantum, tidak dipromosikan",
+    "counts": {
+      "title": "Angka disebutkan sekali agar tidak perlu disimpulkan di tempat lain",
+      "flagships": "{{flagships}} unggulan — {{flagshipApplications}} aplikasi dan {{verifiedPackageSets}} paket",
+      "additional": "{{supportingApplications}} aplikasi live pendukung dan {{listedOnlyPackages}} proyek hanya tercantum",
+      "applications": "{{verifiedLiveApplications}} aplikasi live terverifikasi secara total",
+      "playground": "{{playgroundUrls}} URL playground, yaitu situs demo — tidak pernah dihitung sebagai aplikasi atau proyek",
+      "entries": "{{count}} entri di halaman ini"
+    },
+    "kind": {
+      "application": "Aplikasi",
+      "package": "Paket",
+      "cli": "CLI"
+    },
+    "classification": {
+      "verified": "Terverifikasi",
+      "listed": "Hanya tercantum"
+    },
+    "tier": {
+      "flagship": "Unggulan",
+      "supporting": "Pendukung",
+      "listed": "Hanya tercantum"
+    },
+    "measurement": {
+      "test_cases": "{{count}} test case otomatis ({{command}})",
+      "test_files": "{{count}} berkas uji ({{command}})",
+      "test_cases_suites": "{{count}} test case dalam {{suites}} suite ({{command}})",
+      "harness_assertions": "{{count}} asersi harness dari lima skrip verifikasi ({{command}})"
+    },
+    "links_label": "Tautan",
+    "disclosure_label": "Keterangan",
+    "items": {
+      "social-scheduler": {
+        "summary": "Perencanaan konten local-first: perhitungan antrean, kompresi media, dan logika publikasi seluruhnya berjalan di browser.",
+        "detail": "State hidup di Pinia di atas IndexedDB, sehingga setiap aturan penjadwalan dapat diuji tanpa backend — itulah yang dilakukan test suite-nya. Publikasi dimodelkan, bukan dikirim: tidak ada jejaring sosial yang dihubungi."
+      },
+      "crypto-terminal": {
+        "summary": "Terminal finansial berbasis keyboard dengan order book, ledger, analitik, dan eksekusi tersimulasi.",
+        "detail": "Pasar adalah simulasi random-walk lokal dan aplikasi tidak melakukan panggilan jaringan sama sekali, sehingga antarmukanya deterministik dan dapat diuji. Data simulasi, rekayasa interaksi nyata."
+      },
+      "fetch-doctor": {
+        "summary": "Mendeteksi zombie fetch dan AbortController yang hilang pada React 19.",
+        "detail": "Bagian tersulitnya adalah membedakan permintaan in-flight yang terlacak dan tidak terlacak, sehingga unmount melaporkan tepat satu kebocoran alih-alih sebuah hitungan — pembedaan itulah yang dikunci oleh test suite.",
+        "note": "URL playground adalah situs demo. Itu bukan paketnya dan bukan aplikasi yang dideploy."
+      },
+      "crm-workspace": {
+        "summary": "Konsol CRM Angular + NG-ZORRO dengan tampilan executive pipeline."
+      },
+      "help-desk": {
+        "summary": "Sistem tiket Angular + Supabase dengan fallback offline yang terdokumentasi.",
+        "note": "Integrasi Supabase tidak dieksekusi saat verifikasi dan dicatat sebagai belum terverifikasi; fallback offline-nya terdokumentasi dan dijalankan."
+      },
+      "svelte-reads": {
+        "summary": "Komunitas buku SvelteKit 5 Runes.",
+        "note": "Permintaan Firestore terblokir saat verifikasi, sehingga integrasi backend dicatat sebagai belum terverifikasi."
+      },
+      "form-builder": {
+        "summary": "Studio formulir drag-and-drop dengan logika kondisional."
+      },
+      "board-games": {
+        "summary": "Enam set aturan permainan papan di atas Supabase Realtime dengan antrean sinkronisasi IndexedDB.",
+        "note": "Integrasi Supabase Realtime tidak dieksekusi saat verifikasi dan dicatat sebagai belum terverifikasi."
+      },
+      "habit-grid": {
+        "summary": "Pelacak kebiasaan Vue 3."
+      },
+      "commerce-admin": {
+        "summary": "Dasbor inventaris Ant Design dengan penyimpanan Dexie offline-first.",
+        "note": "Repositori ini tidak memiliki skrip test; 4.295 asersinya berasal dari lima skrip verifikasi mandiri, jadi itu asersi harness, bukan hitungan unit test."
+      },
+      "apograph": {
+        "summary": "CLI TypeScript 17 ribu baris dengan modul crawler, harvester, synthesizer, compiler, verifier, dan MCP server.",
+        "note": "Dicantumkan, bukan diunggulkan: tidak ada deployment, dan satu klaim README yang menopang (baseline visual/struktural 75–85%) tidak dapat direproduksi."
+      }
+    }
   },
   "experience": {
     "title": "Pengalaman Kerja",
     "items": [
       {
-        "company": "Direktorat Jenderal Bea dan Cukai (Outsourced via PT Altros Teknologi)",
-        "role": "Frontend Developer",
+        "company": "Direktorat Jenderal Bea dan Cukai (Outsourced by PT Altros Teknologi)",
+        "role": "Frontend Developer · React · Ant Design",
         "period": "Februari 2025 – Sekarang",
         "location": "Jakarta, Indonesia",
         "desc": [
-          "Mengembangkan dan memelihara modul microfrontend inti pada sistem CEISA 4.0 serta Portal Pengguna Jasa menggunakan React.js dan Ant Design.",
-          "Berkolaborasi erat dengan tim backend dalam integrasi RESTful API guna menjamin keamanan data dan responsivitas antarmuka.",
-          "Menganalisis, melakukan debugging, dan menyelesaikan kendala teknis kritis guna meningkatkan stabilitas platform bagi pengguna eksternal."
+          "Membangun dan merawat layar frontend untuk CEISA 4.0 dan Portal Pengguna Jasa, platform layanan kepabeanan yang dipakai pengguna eksternal.",
+          "Mengintegrasikan endpoint REST backend ke tampilan React + Ant Design, bekerja dari kontrak API yang dimiliki tim backend.",
+          "Menyelidiki dan memperbaiki cacat frontend yang dilaporkan pada platform layanan."
         ]
       },
       {
-        "company": "PT Bank Mandiri (Persero) Tbk (Outsourced via PT Lawencon International)",
-        "role": "Software Engineer",
+        "company": "PT Bank Mandiri (Persero) Tbk — Kopra by Bank Mandiri (Outsourced by PT Lawencon International)",
+        "role": "Software Engineer · Angular · Tailwind CSS",
         "period": "April 2024 – Desember 2024",
         "location": "Jakarta, Indonesia",
         "desc": [
-          "Mengembangkan modul frontend perbankan korporasi (Export Letter of Credit, Document Tracker, Auto-Debit, EIPP, dan VA Collection) menggunakan Angular dan TypeScript.",
-          "Membangun komponen antarmuka yang responsif dan modular berbasis Tailwind CSS sesuai spesifikasi desain Figma.",
-          "Berpartisipasi dalam code review tim, mengoptimalkan arsitektur modular komponen, serta menyusun dokumentasi teknis di Confluence."
+          "Membangun modul frontend untuk Export Letter of Credit, Document Tracker, Auto-Debit, EIPP, dan VA Collection — produk perbankan korporasi.",
+          "Mengimplementasikan layar transaksi dan pelacakan dengan Angular dan Tailwind CSS, terhadap layanan backend yang dimiliki tim lain.",
+          "Meninjau dan merevisi komponen bersama agar perilaku UI tetap konsisten antar modul."
         ]
       },
       {
         "company": "PT Lawencon Internasional",
-        "role": "Frontend Developer",
+        "role": "Frontend Developer · Angular · PrimeNG",
         "period": "Februari 2024 – Maret 2024",
         "location": "Jakarta, Indonesia",
         "desc": [
-          "Mengembangkan fitur frontend HRIS (Linov) untuk modul payroll, absensi, dan manajemen karyawan menggunakan Angular dan PrimeNG.",
-          "Menerjemahkan wireframe menjadi antarmuka modular yang responsif guna meningkatkan keterpeliharaan dan efisiensi basis kode."
+          "Berkontribusi pada pekerjaan frontend HRIS (Linov) — fitur payroll, absensi, dan manajemen karyawan."
         ]
       },
       {
         "company": "PT Dyandra Promosindo",
-        "role": "Project Officer",
+        "role": "Project Officer · peran non-rekayasa",
         "period": "Juni 2021 – November 2022",
         "location": "Jakarta, Indonesia",
         "desc": [
-          "Mengelola infrastruktur teknis virtual (integrasi VMIX/Zoom) dan operasional siaran langsung (live streaming) untuk webinar berskala nasional."
+          "Mengelola infrastruktur acara virtual (VMIX/Zoom) dan logistik siaran langsung untuk webinar berskala nasional."
         ]
       }
     ]
   },
   "actions": {
     "download_cv": "Unduh CV",
-    "all_themes": "Semua Tema"
+    "all_themes": "Semua Tema",
+    "back_to_cv": "Kembali ke CV",
+    "explore_themes": "Jelajahi 9 preset tema",
+    "view_projects": "Semua proyek dan tautan",
+    "view_notes_hub": "Pusat catatan berbantuan AI",
+    "view_catalog": "Katalog proyek",
+    "back_to_home": "Kembali ke halaman CV",
+    "theme_panel": "panel preset tema",
+    "select_language": "pilih bahasa",
+    "open_dossier": "buka dossier developer",
+    "toggle_sort": "ubah urutan",
+    "skip_to_content": "Lewati ke konten",
+    "language_menu": "Bahasa",
+    "switch_to_light": "Ganti ke Mode Terang",
+    "switch_to_dark": "Ganti ke Mode Gelap"
   },
   "nav": {
     "about": "Tentang Saya",
+    "projects": "Proyek",
     "experience": "Pengalaman",
     "skills": "Keahlian",
     "education": "Pendidikan",
@@ -169,8 +324,72 @@
   "contact": {
     "title": "Kontak",
     "email": "mmaulanayusuf777@gmail.com",
-    "phone": "+6281292316096",
     "linkedin": "linkedin.com/in/muhammad-maulana-yusuf",
     "github": "github.com/mmy-lana"
+  },
+  "not_found": {
+    "code": "Galat 404",
+    "title": "Halaman tidak ditemukan",
+    "body": "Halaman yang Anda cari tidak ada atau mungkin sudah dipindahkan. Kembali ke beranda atau langsung buka salah satu dari sembilan preset tema CV di bawah ini.",
+    "home": "Kembali ke beranda",
+    "themes": "Preset tema"
+  },
+  "themes_teaser": {
+    "aria_section": "Galeri tema",
+    "eyebrow": "JUGA DIBUAT OLEH ORANG INI",
+    "heading": "CV yang sama. Sembilan cara berbeda.",
+    "sub": "Setiap tema adalah frontend yang berfungsi penuh — tata letak berbeda, animasi berbeda, data yang sama.",
+    "cyberpunk": {
+      "chip": "MATRIX DAY",
+      "name": "Cyberpunk Neon",
+      "desc": "Kanvas hujan digital · efek glitch · hanya gelap",
+      "explore": "Jelajahi tema"
+    },
+    "gradient_flow": {
+      "chip": "SUNRISE MESH",
+      "name": "Gradient Flow",
+      "desc": "Mesh aurora WebGL · reaktif terhadap kursor · terang + gelap",
+      "explore": "Jelajahi tema"
+    },
+    "retro_computer": {
+      "chip": "DOS 3.30 SHELL",
+      "name": "Retro Computer",
+      "desc": "Bingkai jendela MS-DOS · parser perintah CLI yang berfungsi · hanya gelap",
+      "explore": "Jelajahi tema"
+    },
+    "view_all": "Lihat semua 9 tema"
+  },
+  "footer_grid": {
+    "aria_section": "Pajangan footer",
+    "download": {
+      "tag": "UNDUH",
+      "label": "Unduh CV",
+      "desc": "PDF · selalu terbaru"
+    },
+    "themes": {
+      "tag": "TEMA",
+      "label": "Jelajahi tema",
+      "desc": "9 tata letak, satu CV"
+    },
+    "projects": {
+      "tag": "PROYEK",
+      "label": "Semua proyek",
+      "desc": "Semua tautan, satu tempat"
+    },
+    "catalog": {
+      "tag": "KATALOG",
+      "label": "Katalog proyek",
+      "desc": "113 entri, dengan filter"
+    },
+    "notes": {
+      "tag": "CATATAN",
+      "label": "Pusat catatan",
+      "desc": "Berbasis AI, bersumber",
+      "alts": [
+        "Berpikir terbuka, bersumber.",
+        "Setiap catatan punya rujukan.",
+        "AI menulis, manusia memverifikasi."
+      ]
+    }
   }
 }

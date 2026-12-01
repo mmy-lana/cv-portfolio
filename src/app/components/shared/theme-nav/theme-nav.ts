@@ -73,8 +73,14 @@ export class ThemeNav {
     { id: 'contact', label: 'nav.contact' },
   ];
 
-  goHome(): void {
+  /** Return to the CV itself — the canonical destination (DECISIONS.md D-050). */
+  goBackToCv(): void {
     this.router.navigate(['/']);
+  }
+
+  /** Open the `/themes` gallery, which lists all nine presets. */
+  goToThemeGallery(): void {
+    this.router.navigate(['/themes']);
   }
 
   scrollTo(id: string): void {
