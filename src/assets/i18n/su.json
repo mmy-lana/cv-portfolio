@@ -261,7 +261,11 @@
     "theme_panel": "panel prését téma",
     "select_language": "pilih basa",
     "open_dossier": "buka dossier developer",
-    "toggle_sort": "robah urutan"
+    "toggle_sort": "robah urutan",
+    "skip_to_content": "Luncat kana eusi",
+    "language_menu": "Basa",
+    "switch_to_light": "Ganti ka Modeu Caang",
+    "switch_to_dark": "Ganti ka Modeu Poék"
   },
   "nav": {
     "about": "Ngeunaan Simkuring",
@@ -323,63 +327,68 @@
     "linkedin": "linkedin.com/in/muhammad-maulana-yusuf",
     "github": "github.com/mmy-lana"
   },
+  "not_found": {
+    "code": "Galat 404",
+    "title": "Kaca teu kapanggih",
+    "body": "Kaca anu anjeun téang teu aya atawa meureun geus dipindahkeun. Balik ka beranda atawa langsung buka salah sahiji tina salapan praset téma CV di handap ieu.",
+    "home": "Balik ka beranda",
+    "themes": "Praset téma"
+  },
   "themes_teaser": {
-    "_todo": "TODO: translate themes_teaser to Sundanese. English strings duplicated below so the section never renders blank.",
-    "aria_section": "Themes showcase",
-    "eyebrow": "ALSO BUILT BY THIS PERSON",
-    "heading": "The same CV. Nine different ways.",
-    "sub": "Each theme is a fully working frontend — different layout, different motion, same data.",
+    "aria_section": "Galeri téma",
+    "eyebrow": "OGÉ DIJIEUN KU JALMA IEU",
+    "heading": "CV anu sarua. Salapan cara béda.",
+    "sub": "Unggal téma nyaéta frontend anu tiasa dianggo sapinuhna — perenah béda, animasi béda, data anu sarua.",
     "cyberpunk": {
       "chip": "MATRIX DAY",
       "name": "Cyberpunk Neon",
-      "desc": "Digital rain canvas · glitch effects · dark only",
-      "explore": "Explore theme"
+      "desc": "Kanvas hujan digital · éfék glitch · ngan poék",
+      "explore": "Jalajah téma"
     },
     "gradient_flow": {
       "chip": "SUNRISE MESH",
       "name": "Gradient Flow",
-      "desc": "WebGL aurora mesh · cursor-reactive · light + dark",
-      "explore": "Explore theme"
+      "desc": "Mesh aurora WebGL · réaktif kana kursor · caang + poék",
+      "explore": "Jalajah téma"
     },
     "retro_computer": {
       "chip": "DOS 3.30 SHELL",
       "name": "Retro Computer",
-      "desc": "Pigura jandéla MS-DOS · parser paréntah CLI anu jalan · ngan poék",
-      "explore": "Kotéktak téma"
+      "desc": "Pigura jandela MS-DOS · parser paréntah CLI anu tiasa dianggo · ngan poék",
+      "explore": "Jalajah téma"
     },
-    "view_all": "Tingali sadaya 9 téma"
+    "view_all": "Tempo sadayana 9 téma"
   },
   "footer_grid": {
-    "_todo": "TODO: translate footer_grid to Sundanese. English duplicated below.",
-    "aria_section": "Footer showcase",
+    "aria_section": "Pajang footer",
     "download": {
-      "tag": "DOWNLOAD",
-      "label": "Download CV",
-      "desc": "PDF · always current"
+      "tag": "UNDUH",
+      "label": "Unduh CV",
+      "desc": "PDF · salawasna anyar"
     },
     "themes": {
-      "tag": "THEMES",
-      "label": "Explore themes",
-      "desc": "9 layouts, one CV"
+      "tag": "TÉMA",
+      "label": "Jalajah téma",
+      "desc": "9 perenah, hiji CV"
     },
     "projects": {
-      "tag": "PROJECTS",
-      "label": "All projects",
-      "desc": "Every link, one place"
+      "tag": "PROYÉK",
+      "label": "Sadaya proyék",
+      "desc": "Sadaya tautan, hiji tempat"
     },
     "catalog": {
-      "tag": "CATALOG",
-      "label": "Project catalog",
-      "desc": "113 entries, filtered"
+      "tag": "KATALOG",
+      "label": "Katalog proyék",
+      "desc": "113 éntri, disaring"
     },
     "notes": {
-      "tag": "NOTES",
-      "label": "Notes hub",
-      "desc": "AI-assisted, sourced",
+      "tag": "CATETAN",
+      "label": "Puseur catetan",
+      "desc": "Dibantuan AI, aya sumberna",
       "alts": [
-        "Thinking out loud, sourced.",
-        "Every note has a reference.",
-        "AI writes, human verifies."
+        "Ngasongkeun pikiran, aya sumberna.",
+        "Unggal catetan aya rujukanna.",
+        "AI nulis, manusa mariksa."
       ]
     }
   }

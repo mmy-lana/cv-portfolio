@@ -1,11 +1,12 @@
 import { Component, inject } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { ThemeService } from '../../../../services/theme.service';
 import { CvIcon } from '../cv-icon/cv-icon';
 
 @Component({
   selector: 'app-theme-mode-toggle',
   standalone: true,
-  imports: [CvIcon],
+  imports: [CvIcon, TranslateModule],
   template: `
     <button
       type="button"
@@ -17,8 +18,14 @@ import { CvIcon } from '../cv-icon/cv-icon';
       [class.border-slate-700]="themeService.isDarkMode()"
       [class.bg-slate-200]="!themeService.isDarkMode()"
       [class.border-slate-300]="!themeService.isDarkMode()"
-      [attr.aria-label]="themeService.isDarkMode() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
-      [title]="themeService.isDarkMode() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+      [attr.aria-label]="
+        (themeService.isDarkMode() ? 'actions.switch_to_light' : 'actions.switch_to_dark')
+          | translate
+      "
+      [title]="
+        (themeService.isDarkMode() ? 'actions.switch_to_light' : 'actions.switch_to_dark')
+          | translate
+      "
     >
       <!-- BACKGROUND ICONS GUIDE -->
       <div class="w-full flex items-center justify-between px-1.5 text-xs pointer-events-none">

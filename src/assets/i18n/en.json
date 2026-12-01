@@ -261,7 +261,11 @@
     "theme_panel": "theme preset panel",
     "select_language": "select language",
     "open_dossier": "open developer dossier",
-    "toggle_sort": "toggle sort order"
+    "toggle_sort": "toggle sort order",
+    "skip_to_content": "Skip to content",
+    "language_menu": "Language",
+    "switch_to_light": "Switch to Light Mode",
+    "switch_to_dark": "Switch to Dark Mode"
   },
   "nav": {
     "about": "About Me",
@@ -322,6 +326,13 @@
     "email": "mmaulanayusuf777@gmail.com",
     "linkedin": "linkedin.com/in/muhammad-maulana-yusuf",
     "github": "github.com/mmy-lana"
+  },
+  "not_found": {
+    "code": "Error 404",
+    "title": "Page not found",
+    "body": "The page you are looking for does not exist or may have been moved. Head back to the homepage or jump straight into one of the nine CV theme presets below.",
+    "home": "Back to homepage",
+    "themes": "Theme presets"
   },
   "themes_teaser": {
     "aria_section": "Themes showcase",

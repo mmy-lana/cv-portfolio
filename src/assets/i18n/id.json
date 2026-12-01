@@ -261,7 +261,11 @@
     "theme_panel": "panel preset tema",
     "select_language": "pilih bahasa",
     "open_dossier": "buka dossier developer",
-    "toggle_sort": "ubah urutan"
+    "toggle_sort": "ubah urutan",
+    "skip_to_content": "Lewati ke konten",
+    "language_menu": "Bahasa",
+    "switch_to_light": "Ganti ke Mode Terang",
+    "switch_to_dark": "Ganti ke Mode Gelap"
   },
   "nav": {
     "about": "Tentang Saya",
@@ -323,23 +327,29 @@
     "linkedin": "linkedin.com/in/muhammad-maulana-yusuf",
     "github": "github.com/mmy-lana"
   },
+  "not_found": {
+    "code": "Galat 404",
+    "title": "Halaman tidak ditemukan",
+    "body": "Halaman yang Anda cari tidak ada atau mungkin sudah dipindahkan. Kembali ke beranda atau langsung buka salah satu dari sembilan preset tema CV di bawah ini.",
+    "home": "Kembali ke beranda",
+    "themes": "Preset tema"
+  },
   "themes_teaser": {
-    "_todo": "TODO: translate themes_teaser to Indonesian. English strings duplicated below so the section never renders blank.",
-    "aria_section": "Themes showcase",
-    "eyebrow": "ALSO BUILT BY THIS PERSON",
-    "heading": "The same CV. Nine different ways.",
-    "sub": "Each theme is a fully working frontend — different layout, different motion, same data.",
+    "aria_section": "Galeri tema",
+    "eyebrow": "JUGA DIBUAT OLEH ORANG INI",
+    "heading": "CV yang sama. Sembilan cara berbeda.",
+    "sub": "Setiap tema adalah frontend yang berfungsi penuh — tata letak berbeda, animasi berbeda, data yang sama.",
     "cyberpunk": {
       "chip": "MATRIX DAY",
       "name": "Cyberpunk Neon",
-      "desc": "Digital rain canvas · glitch effects · dark only",
-      "explore": "Explore theme"
+      "desc": "Kanvas hujan digital · efek glitch · hanya gelap",
+      "explore": "Jelajahi tema"
     },
     "gradient_flow": {
       "chip": "SUNRISE MESH",
       "name": "Gradient Flow",
-      "desc": "WebGL aurora mesh · cursor-reactive · light + dark",
-      "explore": "Explore theme"
+      "desc": "Mesh aurora WebGL · reaktif terhadap kursor · terang + gelap",
+      "explore": "Jelajahi tema"
     },
     "retro_computer": {
       "chip": "DOS 3.30 SHELL",
@@ -350,36 +360,35 @@
     "view_all": "Lihat semua 9 tema"
   },
   "footer_grid": {
-    "_todo": "TODO: translate footer_grid to Indonesian. English duplicated below.",
-    "aria_section": "Footer showcase",
+    "aria_section": "Pajangan footer",
     "download": {
-      "tag": "DOWNLOAD",
-      "label": "Download CV",
-      "desc": "PDF · always current"
+      "tag": "UNDUH",
+      "label": "Unduh CV",
+      "desc": "PDF · selalu terbaru"
     },
     "themes": {
-      "tag": "THEMES",
-      "label": "Explore themes",
-      "desc": "9 layouts, one CV"
+      "tag": "TEMA",
+      "label": "Jelajahi tema",
+      "desc": "9 tata letak, satu CV"
     },
     "projects": {
-      "tag": "PROJECTS",
-      "label": "All projects",
-      "desc": "Every link, one place"
+      "tag": "PROYEK",
+      "label": "Semua proyek",
+      "desc": "Semua tautan, satu tempat"
     },
     "catalog": {
-      "tag": "CATALOG",
-      "label": "Project catalog",
-      "desc": "113 entries, filtered"
+      "tag": "KATALOG",
+      "label": "Katalog proyek",
+      "desc": "113 entri, dengan filter"
     },
     "notes": {
-      "tag": "NOTES",
-      "label": "Notes hub",
-      "desc": "AI-assisted, sourced",
+      "tag": "CATATAN",
+      "label": "Pusat catatan",
+      "desc": "Berbasis AI, bersumber",
       "alts": [
-        "Thinking out loud, sourced.",
-        "Every note has a reference.",
-        "AI writes, human verifies."
+        "Berpikir terbuka, bersumber.",
+        "Setiap catatan punya rujukan.",
+        "AI menulis, manusia memverifikasi."
       ]
     }
   }

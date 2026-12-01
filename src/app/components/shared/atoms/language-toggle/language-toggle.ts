@@ -64,7 +64,9 @@ import { CvIcon } from '../cv-icon/cv-icon';
             [class.border-slate-800]="themeService.isDarkMode()"
             [class.border-slate-100]="!themeService.isDarkMode()"
           >
-            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Language</p>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              {{ 'actions.language_menu' | translate }}
+            </p>
           </div>
 
           <div class="space-y-1">
