@@ -127,19 +127,20 @@
   },
   "projects": {
     "title": "Proyek",
-    "subtitle": "Aplikasi live dan paket terbit. Setiap tautan di bawah telah diperiksa saat verifikasi, dan setiap angka menyebutkan jenis pengukurannya.",
+    "subtitle": "Aplikasi live, satu paket terbit, dan satu CLI terbit. Setiap tautan di bawah telah diperiksa saat verifikasi, dan setiap angka menyebutkan jenis pengukurannya.",
     "home_title": "Karya pilihan",
     "home_cta": "Semua proyek dan tautan pendukung",
-    "flagship_title": "Aplikasi unggulan",
+    "flagship_title": "Proyek unggulan",
     "flagship_recipe": "Cara klasifikasi unggulan ditentukan",
-    "flagship_note": "Klasifikasi disalin dari daftar verifikasi, tidak pernah diperingkat ulang: dua aplikasi dan satu paket berstatus unggulan; sisanya pendukung atau hanya tercantum.",
+    "flagship_note": "Klasifikasi disalin dari daftar verifikasi, tidak pernah diperingkat ulang: satu aplikasi live, satu paket terbit, dan satu CLI terbit berstatus unggulan; enam aplikasi live lainnya pendukung.",
+    "application_title": "Aplikasi unggulan",
     "package_title": "Paket unggulan",
+    "cli_title": "CLI unggulan",
     "supporting_title": "Aplikasi live pendukung",
-    "listed_title": "Tercantum, tidak dipromosikan",
     "counts": {
       "title": "Angka disebutkan sekali agar tidak perlu disimpulkan di tempat lain",
-      "flagships": "{{flagships}} unggulan — {{flagshipApplications}} aplikasi dan {{verifiedPackageSets}} paket",
-      "additional": "{{supportingApplications}} aplikasi live pendukung dan {{listedOnlyPackages}} proyek hanya tercantum",
+      "flagships": "{{flagships}} unggulan — aplikasi: {{flagshipApplications}} · paket: {{verifiedPackageSets}} · CLI: {{flagshipClis}}",
+      "additional": "{{supportingApplications}} aplikasi live pendukung · tidak ada entri yang hanya tercantum",
       "applications": "{{verifiedLiveApplications}} aplikasi live terverifikasi secara total",
       "playground": "{{playgroundUrls}} URL playground, yaitu situs demo — tidak pernah dihitung sebagai aplikasi atau proyek",
       "entries": "{{count}} entri di halaman ini"
@@ -171,17 +172,10 @@
         "summary": "Perencanaan konten local-first: perhitungan antrean, kompresi media, dan logika publikasi seluruhnya berjalan di browser.",
         "detail": "State hidup di Pinia di atas IndexedDB, sehingga setiap aturan penjadwalan dapat diuji tanpa backend — itulah yang dilakukan test suite-nya. Publikasi dimodelkan, bukan dikirim: tidak ada jejaring sosial yang dihubungi."
       },
-      "crypto-terminal": {
-        "summary": "Terminal finansial berbasis keyboard dengan order book, ledger, analitik, dan eksekusi tersimulasi.",
-        "detail": "Pasar adalah simulasi random-walk lokal dan aplikasi tidak melakukan panggilan jaringan sama sekali, sehingga antarmukanya deterministik dan dapat diuji. Data simulasi, rekayasa interaksi nyata."
-      },
       "fetch-doctor": {
         "summary": "Mendeteksi zombie fetch dan AbortController yang hilang pada React 19.",
         "detail": "Bagian tersulitnya adalah membedakan permintaan in-flight yang terlacak dan tidak terlacak, sehingga unmount melaporkan tepat satu kebocoran alih-alih sebuah hitungan — pembedaan itulah yang dikunci oleh test suite.",
         "note": "URL playground adalah situs demo. Itu bukan paketnya dan bukan aplikasi yang dideploy."
-      },
-      "crm-workspace": {
-        "summary": "Konsol CRM Angular + NG-ZORRO dengan tampilan executive pipeline."
       },
       "help-desk": {
         "summary": "Sistem tiket Angular + Supabase dengan fallback offline yang terdokumentasi.",
@@ -206,8 +200,8 @@
         "note": "Repositori ini tidak memiliki skrip test; 4.295 asersinya berasal dari lima skrip verifikasi mandiri, jadi itu asersi harness, bukan hitungan unit test."
       },
       "apograph": {
-        "summary": "CLI TypeScript 17 ribu baris dengan modul crawler, harvester, synthesizer, compiler, verifier, dan MCP server.",
-        "note": "Dicantumkan, bukan diunggulkan: tidak ada deployment, dan satu klaim README yang menopang (baseline visual/struktural 75–85%) tidak dapat direproduksi."
+        "summary": "Pipeline scaffolding cleanroom: crawl yang menghormati robots.txt, rencana dengan gerbang persetujuan, sintesis React 19 dengan perbaikan kompilator, lalu verifikasi tiga tingkat.",
+        "detail": "Terbit sebagai paket npm apograph-agents dengan tiga binari (apograph, apograph-agents, apograph-mcp) dan tanpa deployment web. Rekayasanya adalah pipeline itu sendiri: gerbang persetujuan, tahap perbaikan kompilator loop tertutup, dan lapisan kebersihan emisi, dengan 378 test case dalam 23 suite menahan ketiganya."
       }
     }
   },

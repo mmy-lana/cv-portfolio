@@ -127,19 +127,20 @@
   },
   "projects": {
     "title": "Proyék",
-    "subtitle": "Aplikasi live sareng pakét terbit. Unggal tautan di handap parantos ditariksa nalika verifikasi, sareng unggal angka nyebatkeun jinis pangukuranna.",
+    "subtitle": "Aplikasi live, hiji pakét terbit, sareng hiji CLI terbit. Unggal tautan di handap parantos ditariksa nalika verifikasi, sareng unggal angka nyebatkeun jinis pangukuranna.",
     "home_title": "Karya pilihan",
     "home_cta": "Sadaya proyék sareng tautan pangrojong",
-    "flagship_title": "Aplikasi unggulan",
+    "flagship_title": "Proyék unggulan",
     "flagship_recipe": "Kumaha klasifikasi unggulan ditangtukeun",
-    "flagship_note": "Klasifikasi disalin tina daptar verifikasi, henteu pernah dipeunteun deui: dua aplikasi sareng hiji pakét ngagaduhan status unggulan; sésana pangrojong atanapi ngan ukur kadaptar.",
+    "flagship_note": "Klasifikasi disalin tina daptar verifikasi, henteu pernah dipeunteun deui: hiji aplikasi live, hiji pakét terbit, sareng hiji CLI terbit ngagaduhan status unggulan; genep aplikasi live sanésna pangrojong.",
+    "application_title": "Aplikasi unggulan",
     "package_title": "Pakét unggulan",
+    "cli_title": "CLI unggulan",
     "supporting_title": "Aplikasi live pangrojong",
-    "listed_title": "Kadaptar, henteu dipromosikeun",
     "counts": {
       "title": "Angka disebatkeun sakali supados henteu kedah disimpulkeun di tempat sanés",
-      "flagships": "{{flagships}} unggulan — {{flagshipApplications}} aplikasi sareng {{verifiedPackageSets}} pakét",
-      "additional": "{{supportingApplications}} aplikasi live pangrojong sareng {{listedOnlyPackages}} proyék ngan ukur kadaptar",
+      "flagships": "{{flagships}} unggulan — aplikasi: {{flagshipApplications}} · pakét: {{verifiedPackageSets}} · CLI: {{flagshipClis}}",
+      "additional": "{{supportingApplications}} aplikasi live pangrojong · teu aya éntri anu ngan ukur kadaptar",
       "applications": "{{verifiedLiveApplications}} aplikasi live terverifikasi sadayana",
       "playground": "{{playgroundUrls}} URL playground, nyaéta situs demo — henteu pernah diitung salaku aplikasi atanapi proyék",
       "entries": "{{count}} éntri di halaman ieu"
@@ -171,17 +172,10 @@
         "summary": "Perencanaan kontén local-first: itungan antrean, komprési média, sareng logika publikasi sadayana jalan di browser.",
         "detail": "State hirup di Pinia di luhur IndexedDB, ku kituna unggal aturan penjadwalan tiasa diuji tanpa backend — éta anu dilakukeun ku test suite-na. Publikasi dimodelkeun, sanés dikirim: teu aya jejaring sosial anu dihubungan."
       },
-      "crypto-terminal": {
-        "summary": "Terminal finansial berbasis keyboard kalayan order book, ledger, analitik, sareng éksekusi tersimulasi.",
-        "detail": "Pasar téh simulasi random-walk lokal sareng aplikasi henteu ngalakukeun panggilan jaringan, ku kituna antarbeungeutna deterministik sareng tiasa diuji. Data simulasi, rékayasa interaksi nyata."
-      },
       "fetch-doctor": {
         "summary": "Ngadeteksi zombie fetch sareng AbortController anu leungit dina React 19.",
         "detail": "Bagian anu paling hese nyaéta ngabédakeun pamundut in-flight anu kalacak sareng anu henteu kalacak, ku kituna unmount ngalaporkeun persis hiji kabocoran sanés hiji itungan — bédana éta anu dikonci ku test suite.",
         "note": "URL playground téh situs demo. Éta sanés pakétna sareng sanés aplikasi anu dideploy."
-      },
-      "crm-workspace": {
-        "summary": "Konsol CRM Angular + NG-ZORRO kalayan tampilan executive pipeline."
       },
       "help-desk": {
         "summary": "Sistem tikét Angular + Supabase kalayan fallback offline anu kadokuméntasikeun.",
@@ -206,8 +200,8 @@
         "note": "Repositori ieu henteu ngagaduhan skrip test; 4.295 asersina asalna tina lima skrip verifikasi mandiri, janten éta asersi harness, sanés itungan unit test."
       },
       "apograph": {
-        "summary": "CLI TypeScript 17 rébu baris kalayan modul crawler, harvester, synthesizer, compiler, verifier, sareng MCP server.",
-        "note": "Kadaptar, sanés diunggulkeun: teu aya deployment, sareng hiji klaim README anu nopang (baseline visual/struktural 75–85%) teu tiasa direproduksi."
+        "summary": "Pipeline scaffolding cleanroom: crawl anu ngahormatan robots.txt, rencana kalayan gerbang persetujuan, sintésis React 19 kalayan perbaikan kompilator, teras verifikasi tilu tingkat.",
+        "detail": "Terbit salaku pakét npm apograph-agents kalayan tilu binari (apograph, apograph-agents, apograph-mcp) sareng teu aya deployment web. Rékayasa-na nyaéta pipeline éta sorangan: gerbang persetujuan, tahap perbaikan kompilator loop katutup, sareng lapisan kabersihan émisi, kalayan 378 test case dina 23 suite nahan tilu-tilu-na."
       }
     }
   },

@@ -36,35 +36,44 @@ export interface JdMatch {
   hook: string;
 }
 
-/** The fixed vocabulary. Every entry maps onto tags the data layer already attaches. */
+/**
+ * The fixed vocabulary. Every entry maps onto tags the data layer already attaches, and every
+ * `projects` id names a record in `data/projects.ts` — a keyword pointing at a project that is no
+ * longer on the shortlist would make `matchReason` claim a link that does not exist.
+ *
+ * The mappings stay literal: a keyword lists a project only where that project's own stack line
+ * carries it. `apograph` is TypeScript + a Node CLI + Playwright, so it appears under `typescript`
+ * and `testing` and nowhere else; `tailwind` has no flagship left that names Tailwind in its stack,
+ * so it strengthens the experience entries only.
+ */
 export const JD_KEYWORDS: JdKeyword[] = [
   {
     id: 'angular',
     label: 'Angular',
     patterns: [/\bangular\b/i, /\brxjs\b/i, /\bng-?zorro\b/i, /\bprimeng\b/i],
     experience: ['kopra', 'lawencon'],
-    projects: ['crm-workspace', 'help-desk'],
+    projects: ['help-desk'],
   },
   {
     id: 'react',
     label: 'React',
     patterns: [/\breact(\.?js)?\b/i, /\bnext\.?js\b/i, /\bhooks?\b/i],
     experience: ['bea-cukai'],
-    projects: ['crypto-terminal', 'commerce-admin', 'fetch-doctor'],
+    projects: ['commerce-admin', 'fetch-doctor'],
   },
   {
     id: 'typescript',
     label: 'TypeScript',
     patterns: [/\btypescript\b/i, /\bts\b/i, /\btype[- ]safe(ty)?\b/i],
     experience: ['bea-cukai', 'kopra', 'lawencon'],
-    projects: ['crypto-terminal', 'fetch-doctor', 'svelte-reads', 'social-scheduler'],
+    projects: ['fetch-doctor', 'svelte-reads', 'social-scheduler', 'apograph'],
   },
   {
     id: 'tailwind',
     label: 'Tailwind CSS',
     patterns: [/\btailwind\b/i, /\butility[- ]first\b/i],
     experience: ['kopra'],
-    projects: ['crm-workspace'],
+    projects: [],
   },
   {
     id: 'ant-design',
@@ -78,28 +87,30 @@ export const JD_KEYWORDS: JdKeyword[] = [
     label: 'Testing (Vitest / Playwright)',
     patterns: [/\bplaywright\b/i, /\bvitest\b/i, /\bjest\b/i, /\bcypress\b/i, /\btest(ing|s)?\b/i],
     experience: [],
-    projects: ['social-scheduler', 'crypto-terminal', 'board-games', 'form-builder'],
+    projects: ['social-scheduler', 'board-games', 'form-builder', 'apograph'],
   },
   {
     id: 'accessibility',
     label: 'Accessibility / WCAG',
     patterns: [/\baccessibility\b/i, /\ba11y\b/i, /\bwcag\b/i, /\baxe\b/i, /\bscreen[- ]reader\b/i],
     experience: [],
-    projects: ['crm-workspace', 'commerce-admin'],
+    projects: ['commerce-admin'],
   },
   {
     id: 'webgl',
     label: 'WebGL / GSAP',
     patterns: [/\bwebgl\b/i, /\bgsap\b/i, /\bshaders?\b/i, /\bcanvas\b/i, /\banimation\b/i],
     experience: [],
-    projects: ['crypto-terminal'],
+    // No shortlist project does canvas or WebGL work, so this keyword can only inform the chip
+    // list and the hook's skills line — it never claims a project backs it.
+    projects: [],
   },
   {
     id: 'banking',
     label: 'Banking / fintech',
     patterns: [/\bbank(ing)?\b/i, /\bfintech\b/i, /\bpayment\b/i, /\bledger\b/i, /\bcredit\b/i],
     experience: ['kopra'],
-    projects: ['crypto-terminal', 'commerce-admin'],
+    projects: ['commerce-admin'],
   },
   {
     id: 'enterprise',
@@ -112,7 +123,7 @@ export const JD_KEYWORDS: JdKeyword[] = [
       /\bregulator(y|ion)\b/i,
     ],
     experience: ['bea-cukai', 'kopra'],
-    projects: ['crm-workspace', 'help-desk'],
+    projects: ['help-desk', 'commerce-admin'],
   },
   {
     id: 'remote',
@@ -126,7 +137,7 @@ export const JD_KEYWORDS: JdKeyword[] = [
     label: 'Design systems',
     patterns: [/\bdesign system\b/i, /\bcomponent library\b/i, /\bstorybook\b/i],
     experience: ['kopra'],
-    projects: ['commerce-admin', 'crm-workspace'],
+    projects: ['commerce-admin'],
   },
 ];
 

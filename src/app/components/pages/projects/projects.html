@@ -103,7 +103,14 @@
       </p>
     </section>
 
-    <!-- FLAGSHIP APPLICATIONS -->
+    <!-- FLAGSHIPS: one live application, one published package, one published CLI. One section, and
+         the card's kind badge says which is which — three single-card sections would be three
+         headings for three cards.
+
+         The package card spans both columns. That is the width its scoped title
+         (`@fetch-doctor/{core,react,shared}`) needs to stay on one line at lg, which
+         e2e/project-card-title.spec.ts asserts; it is also how the page treated it before the
+         sections were merged. Spanning it leaves no hole in a two-column grid. -->
     <section aria-labelledby="flagship-heading" class="space-y-5">
       <h2
         id="flagship-heading"
@@ -114,25 +121,12 @@
         {{ 'projects.flagship_title' | translate }}
       </h2>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        @for (project of flagshipApplications; track project.id) {
-          <app-project-card [project]="project" variant="feature" />
-        }
-      </div>
-    </section>
-
-    <!-- FLAGSHIP PACKAGE -->
-    <section aria-labelledby="package-heading" class="space-y-5">
-      <h2
-        id="package-heading"
-        class="text-xl sm:text-2xl font-black tracking-tight"
-        [class.text-slate-900]="!themeService.isDarkMode()"
-        [class.text-white]="themeService.isDarkMode()"
-      >
-        {{ 'projects.package_title' | translate }}
-      </h2>
-      <div class="grid grid-cols-1 gap-5">
-        @for (project of flagshipPackages; track project.id) {
-          <app-project-card [project]="project" variant="feature" />
+        @for (project of flagshipProjects; track project.id) {
+          <app-project-card
+            [project]="project"
+            variant="feature"
+            [class.lg:col-span-2]="project.kind === 'package'"
+          />
         }
       </div>
     </section>
@@ -149,23 +143,6 @@
       </h2>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         @for (project of supportingProjects; track project.id) {
-          <app-project-card [project]="project" variant="row" />
-        }
-      </div>
-    </section>
-
-    <!-- LISTED ONLY -->
-    <section aria-labelledby="listed-heading" class="space-y-5">
-      <h2
-        id="listed-heading"
-        class="text-xl sm:text-2xl font-black tracking-tight"
-        [class.text-slate-900]="!themeService.isDarkMode()"
-        [class.text-white]="themeService.isDarkMode()"
-      >
-        {{ 'projects.listed_title' | translate }}
-      </h2>
-      <div class="grid grid-cols-1 gap-5">
-        @for (project of listedProjects; track project.id) {
           <app-project-card [project]="project" variant="row" />
         }
       </div>

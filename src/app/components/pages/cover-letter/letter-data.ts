@@ -103,7 +103,7 @@ export const LETTER_CRAFT = {
   lines: [en.evidence.a11y_body, en.evidence.build_body, en.evidence.gates_note],
 };
 
-/** Flagship applications and packages plus every supporting live application. */
+/** Every flagship (one application, one package, one CLI) plus every supporting live application. */
 export const LETTER_PROJECTS: LetterProject[] = [...FLAGSHIP_PROJECTS, ...supportingLive()]
   .map(toLetterProject)
   .filter((project): project is LetterProject => project !== null);

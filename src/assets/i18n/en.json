@@ -127,19 +127,20 @@
   },
   "projects": {
     "title": "Projects",
-    "subtitle": "Live applications and published packages. Every link below was probed during verification, and every figure names its measurement type.",
+    "subtitle": "Live applications, a published package and a published CLI. Every link below was probed during verification, and every figure names its measurement type.",
     "home_title": "Selected work",
     "home_cta": "All projects and supporting links",
-    "flagship_title": "Flagship applications",
+    "flagship_title": "Flagship projects",
     "flagship_recipe": "How the flagship classification works",
-    "flagship_note": "Classification is copied from the verification shortlist, never re-ranked: two applications and one package are flagships; everything else is supporting or listed-only.",
+    "flagship_note": "Classification is copied from the verification shortlist, never re-ranked: one live application, one published package and one published CLI are flagships; the other six live applications are supporting.",
+    "application_title": "Flagship application",
     "package_title": "Flagship package",
+    "cli_title": "Flagship CLI",
     "supporting_title": "Supporting live applications",
-    "listed_title": "Listed, not promoted",
     "counts": {
       "title": "Counts, stated once so nothing downstream has to infer them",
-      "flagships": "{{flagships}} flagships — {{flagshipApplications}} applications and {{verifiedPackageSets}} package",
-      "additional": "{{supportingApplications}} supporting live applications and {{listedOnlyPackages}} listed-only project",
+      "flagships": "{{flagships}} flagships — applications: {{flagshipApplications}} · packages: {{verifiedPackageSets}} · CLIs: {{flagshipClis}}",
+      "additional": "{{supportingApplications}} supporting live applications · no listed-only entries",
       "applications": "{{verifiedLiveApplications}} verified live applications in total",
       "playground": "{{playgroundUrls}} playground URL, which is a demo site — never counted as an application or as a project",
       "entries": "{{count}} entries on this page"
@@ -171,17 +172,10 @@
         "summary": "Local-first content planning: queue maths, media compression and publication logic all run in the browser.",
         "detail": "State lives in Pinia over IndexedDB, so every scheduling rule is exercisable without a backend — which is what the test suite does. Publishing is modelled, not delivered: no social network is contacted."
       },
-      "crypto-terminal": {
-        "summary": "Keyboard-first financial terminal with an order book, ledger, analytics and simulated execution.",
-        "detail": "The market is a local random-walk simulation and the app makes zero network calls, so the interface is deterministic and testable. Simulated data, real interaction engineering."
-      },
       "fetch-doctor": {
         "summary": "Detects zombie fetches and missing AbortControllers in React 19.",
         "detail": "The hard part was distinguishing tracked from untracked in-flight requests, so an unmount reports exactly one leak instead of a count — that distinction is what the suite pins down.",
         "note": "The playground URL is a demo site. It is not the package and not a deployed application."
-      },
-      "crm-workspace": {
-        "summary": "Angular + NG-ZORRO CRM console with an executive pipeline view."
       },
       "help-desk": {
         "summary": "Angular + Supabase ticketing system with a documented offline fallback.",
@@ -206,8 +200,8 @@
         "note": "The repository has no test script; its 4,295 assertions come from five standalone verify scripts, so they are harness assertions rather than a unit-test count."
       },
       "apograph": {
-        "summary": "A 17k-line TypeScript CLI with crawler, harvester, synthesizer, compiler, verifier and MCP server modules.",
-        "note": "Listed rather than promoted: there is no deployment, and one load-bearing README claim (a 75–85% visual/structural baseline) could not be reproduced."
+        "summary": "Cleanroom scaffolding pipeline: a robots.txt-honouring crawl, an approval-gated plan, React 19 synthesis with compiler repair, then a three-tier verify.",
+        "detail": "Published as the npm package apograph-agents with three binaries (apograph, apograph-agents, apograph-mcp) and no web deployment to point at. The engineering is the pipeline: an approval gate, a closed-loop compiler repair stage and an emission-hygiene layer, with 378 tests across 23 suites holding all three down."
       }
     }
   },

@@ -456,7 +456,7 @@
           }
 
           <p class="cl-letter__greeting mt-4">{{ letter().greeting }}</p>
-          <p class="cl-letter__body mt-3">{{ letter().hook }}</p>
+          <p class="cl-letter__body mt-3 break-words">{{ letter().hook }}</p>
 
           @for (block of letter().blocks; track block.id) {
             @if (block.lead) {
@@ -466,7 +466,12 @@
               <p class="cl-letter__body mt-3">{{ paragraph }}</p>
             }
             @if (block.bullets.length) {
-              <ul class="cl-letter__list mt-1.5 list-disc pl-4">
+              <!-- `break-words` is load-bearing: a project bullet carries its measurement and an
+                   absolute URL, and `https://www.npmjs.com/package/apograph-agents` is a single
+                   unbreakable token wider than the list on a 320px screen. Without it the letter
+                   pushes the whole builder sideways, which e2e/cover-letter.spec.ts catches at
+                   every breakpoint. -->
+              <ul class="cl-letter__list mt-1.5 list-disc pl-4 break-words">
                 @for (bullet of block.bullets; track $index) {
                   <li>{{ bullet }}</li>
                 }

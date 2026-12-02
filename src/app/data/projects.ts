@@ -11,6 +11,14 @@
  * - a listed-only project never links as if it were a deployment;
  * - every URL below was probed during Stage 1, so no URL is invented.
  *
+ * Shortlist revision (this file's current shape): the CV only carries work its author can
+ * defend in an interview. `crypto-terminal` and `crm-workspace` are withheld, and
+ * `apograph-agents` is promoted to the first flagship because the two blockers recorded in
+ * `APOGRAPH_ASSESSMENT.md` §3 were cleared by the Stage 4 remediation: `robots.txt` is now
+ * enforced before the first request (`src/crawler/robots.ts`) with its verdict written into the
+ * evidence manifest, the unreproducible "75–85% baseline" claim is gone from the README, and the
+ * suite is the reproducible evidence instead (378 tests across 23 suites, `node --test`).
+ *
  * `tier`, `kind` and `classification` drive the computed counts on `/projects`;
  * nothing in this file is a marketing figure.
  */
@@ -57,24 +65,25 @@ export interface CvProject {
 
 /**
  * Shortlist order is presentation order: `/`, `/projects` and the PDF all render this array in place
- * rather than re-sorting it. The React + TypeScript flagship leads so the first project a reader
- * meets under the headline (`Frontend Developer — Angular · React · TypeScript`) is built from that
- * stack; the Vue flagship, the package, the supporting applications and the listed-only entry follow.
+ * rather than re-sorting it. The cleanroom pipeline leads: it is the entry whose engineering (an
+ * approval gate, a closed-loop compiler repair stage, three verification tiers, 378 tests) is the
+ * most defensible thing on this CV. The Vue application and the React package follow as flagships,
+ * then the six supporting live applications.
  */
 export const CV_PROJECTS: CvProject[] = [
   {
-    id: 'crypto-terminal',
-    name: 'Crypto Terminal',
+    id: 'apograph',
+    name: 'apograph-agents',
     tier: 'flagship',
-    kind: 'application',
+    kind: 'cli',
     classification: 'verified',
-    stack: 'React · TypeScript · Vite',
+    stack: 'TypeScript · Node CLI · Playwright',
     primaryLink: {
-      url: 'https://crypto-terminal-analyzer.vercel.app',
-      label: 'crypto-terminal-analyzer.vercel.app',
+      url: 'https://www.npmjs.com/package/apograph-agents',
+      label: 'npmjs.com/package/apograph-agents',
     },
     secondaryLinks: [],
-    evidence: { count: 311, unit: 'test_cases', command: 'vitest run' },
+    evidence: { count: 378, unit: 'test_cases_suites', command: 'node --test', suites: 23 },
   },
   {
     id: 'social-scheduler',
@@ -110,20 +119,6 @@ export const CV_PROJECTS: CvProject[] = [
     ],
     evidence: { count: 16, unit: 'test_files', command: 'node --test' },
     disclosureKey: 'projects.items.fetch-doctor.note',
-  },
-  {
-    id: 'crm-workspace',
-    name: 'CRM Workspace',
-    tier: 'supporting',
-    kind: 'application',
-    classification: 'verified',
-    stack: 'Angular · NG-ZORRO · Tailwind CSS',
-    primaryLink: {
-      url: 'https://angular-ngzorro-crm-workspace.vercel.app',
-      label: 'angular-ngzorro-crm-workspace.vercel.app',
-    },
-    secondaryLinks: [],
-    evidence: { count: 34, unit: 'test_cases', command: 'ng test' },
   },
   {
     id: 'help-desk',
@@ -213,24 +208,9 @@ export const CV_PROJECTS: CvProject[] = [
     evidence: { count: 4295, unit: 'harness_assertions', command: 'verify:*' },
     disclosureKey: 'projects.items.commerce-admin.note',
   },
-  {
-    id: 'apograph',
-    name: 'apograph-agents',
-    tier: 'listed',
-    kind: 'cli',
-    classification: 'listed',
-    stack: 'TypeScript CLI · three npm command names, two entry files',
-    primaryLink: {
-      url: 'https://www.npmjs.com/package/apograph-agents',
-      label: 'npmjs.com/package/apograph-agents',
-    },
-    secondaryLinks: [],
-    evidence: { count: 351, unit: 'test_cases_suites', command: 'node --test', suites: 23 },
-    disclosureKey: 'projects.items.apograph.note',
-  },
 ];
 
-/** Flagship entries: the two applications plus the package. */
+/** Flagship entries: one live application, one published package and one published CLI. */
 export const FLAGSHIP_PROJECTS: CvProject[] = CV_PROJECTS.filter(
   (project) => project.tier === 'flagship',
 );
@@ -240,7 +220,14 @@ export const SUPPORTING_PROJECTS: CvProject[] = CV_PROJECTS.filter(
   (project) => project.tier === 'supporting',
 );
 
-/** Listed-only entries: published, but with no deployment to point at. */
+/**
+ * Listed-only entries: published, but with no deployment to point at.
+ *
+ * Empty after the shortlist revision — `apograph-agents` was the only listed entry and it is now a
+ * flagship — and kept deliberately: the tier is the vocabulary that stops a package being counted
+ * as a deployed application, so the compact CV asks this count whether it has anything to add to its
+ * rolled-up line instead of hard-coding "and none".
+ */
 export const LISTED_PROJECTS: CvProject[] = CV_PROJECTS.filter(
   (project) => project.tier === 'listed',
 );
@@ -258,9 +245,10 @@ export const PROJECT_COUNTS = {
   flagshipApplications: FLAGSHIP_PROJECTS.filter((project) => project.kind === 'application')
     .length,
   verifiedPackageSets: FLAGSHIP_PROJECTS.filter((project) => project.kind === 'package').length,
+  flagshipClis: FLAGSHIP_PROJECTS.filter((project) => project.kind === 'cli').length,
   supportingApplications: SUPPORTING_PROJECTS.filter((project) => project.kind === 'application')
     .length,
-  listedOnlyPackages: LISTED_PROJECTS.length,
+  listedOnlyEntries: LISTED_PROJECTS.length,
   verifiedLiveApplications: CV_PROJECTS.filter(
     (project) => project.kind === 'application' && project.classification === 'verified',
   ).length,

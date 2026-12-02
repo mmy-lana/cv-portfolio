@@ -8,7 +8,6 @@ import { ProjectCard } from '../../shared/project-card/project-card';
 import {
   CV_PROJECTS,
   FLAGSHIP_PROJECTS,
-  LISTED_PROJECTS,
   PROJECT_COUNTS,
   SUPPORTING_PROJECTS,
 } from '../../../data/projects';
@@ -16,9 +15,13 @@ import {
 /**
  * The shareable project destination at `/projects` (DECISIONS.md D-052).
  *
- * Structure is copied from `SHORTLIST.md` and never re-ranked (D-056): two flagship
- * applications plus one flagship package, seven supporting live applications, and one
- * listed-only package. Every count below is computed from `data/projects.ts` (D-055).
+ * Structure is copied from `SHORTLIST.md` as revised and never re-ranked (D-056): three flagships
+ * (one live application, one published package, one published CLI) and six supporting live
+ * applications. Every count below is computed from `data/projects.ts` (D-055).
+ *
+ * The flagships share one section on purpose. With one project per kind, three single-card sections
+ * would be three headings for three cards, and a two-column grid would leave a visible hole next to
+ * the lone application; the card's own kind badge already states which is which.
  */
 @Component({
   selector: 'app-projects-page',
@@ -29,12 +32,8 @@ import {
 export class ProjectsPage {
   public themeService = inject(ThemeService);
 
-  readonly flagshipApplications = FLAGSHIP_PROJECTS.filter(
-    (project) => project.kind === 'application',
-  );
-  readonly flagshipPackages = FLAGSHIP_PROJECTS.filter((project) => project.kind === 'package');
+  readonly flagshipProjects = FLAGSHIP_PROJECTS;
   readonly supportingProjects = SUPPORTING_PROJECTS;
-  readonly listedProjects = LISTED_PROJECTS;
   readonly counts = PROJECT_COUNTS;
   readonly totalEntries = CV_PROJECTS.length;
 }

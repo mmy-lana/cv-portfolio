@@ -26,7 +26,7 @@ function input(overrides: Partial<LetterInput> = {}): LetterInput {
     phone: '',
     blocks: ['experience', 'projects', 'availability'],
     experienceIds: ['kopra'],
-    projectIds: ['crypto-terminal'],
+    projectIds: ['apograph'],
     today,
     ...overrides,
   };
@@ -136,10 +136,10 @@ describe('buildLetterModel', () => {
     const line = model.blocks[0].bullets[0];
 
     expect(model.blocks[0].lead).toBe('Public work & verification:');
-    expect(line).toContain('Crypto Terminal');
-    expect(line).toContain('React, TypeScript, Vite');
-    expect(line).toContain('backed by 311 automated test cases');
-    expect(line).toContain('(https://crypto-terminal-analyzer.vercel.app).');
+    expect(line).toContain('apograph-agents');
+    expect(line).toContain('TypeScript, Node CLI, Playwright');
+    expect(line).toContain('backed by 378 test cases across 23 suites');
+    expect(line).toContain('(https://www.npmjs.com/package/apograph-agents).');
     // One em-dash separates the project from its description; nothing ends up "view., backed by".
     expect(line.match(/—/g) ?? []).toHaveLength(1);
     expect(line).not.toMatch(/\.,/);
@@ -218,8 +218,8 @@ describe('markdown output', () => {
 
   it('keeps the same content as the plain-text export', () => {
     const text = toPlainText(buildLetterModel(input(), angularMatch));
-    expect(markdown).toContain('311 automated test cases');
-    expect(text).toContain('311 automated test cases');
+    expect(markdown).toContain('378 test cases across 23 suites');
+    expect(text).toContain('378 test cases across 23 suites');
   });
 });
 
@@ -248,9 +248,11 @@ describe('letterFileName', () => {
 });
 
 describe('defaults', () => {
-  it('defaults the projects to the two flagship applications', () => {
+  it('defaults the projects to the flagship applications', () => {
+    // One flagship is an application now (Social Scheduler); the other two are a package and a CLI,
+    // which the default deliberately leaves out — a letter opens on live applications.
     const ids = defaultProjectIds();
-    expect(ids.length).toBe(2);
+    expect(ids).toEqual(['social-scheduler']);
     for (const id of ids) {
       const project = LETTER_PROJECTS.find((entry) => entry.id === id);
       expect(project?.tags).toContain('flagship');

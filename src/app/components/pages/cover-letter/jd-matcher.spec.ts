@@ -1,4 +1,5 @@
 import { JD_KEYWORDS, matchJobDescription, matchReason } from './jd-matcher';
+import { LETTER_PROJECTS } from './letter-data';
 
 const ANGULAR_JD =
   'Senior Angular engineer. You will use RxJS and Tailwind CSS on corporate banking products, ' +
@@ -20,7 +21,7 @@ describe('matchJobDescription', () => {
     expect(match.matched.map((hit) => hit.id)).toEqual(
       expect.arrayContaining(['angular', 'tailwind', 'banking', 'remote']),
     );
-    expect(match.projects).toContain('crm-workspace');
+    expect(match.projects).toContain('help-desk');
   });
 
   it('leads with Bea Cukai when the description is React and government', () => {
@@ -31,7 +32,9 @@ describe('matchJobDescription', () => {
     expect(match.matched.map((hit) => hit.id)).toEqual(
       expect.arrayContaining(['react', 'typescript', 'ant-design', 'testing', 'accessibility']),
     );
-    expect(match.projects[0]).toBe('crypto-terminal');
+    // Ant Design + accessibility + enterprise + React all land on Commerce Admin, which outranks the
+    // flagship CLI: React and Testing are the only keywords that reach apograph-agents.
+    expect(match.projects[0]).toBe('commerce-admin');
     expect(match.projects.length).toBeLessThanOrEqual(2);
   });
 
@@ -90,6 +93,18 @@ describe('matchJobDescription', () => {
     expect(match.projects.length).toBeLessThanOrEqual(2);
   });
 
+  it('never names a project that is not on the shortlist any more', () => {
+    // The regression this guards: a keyword still pointing at a withheld project silently
+    // under-recommends, and `matchReason` then explains a recommendation it cannot back.
+    const known = new Set(LETTER_PROJECTS.map((project) => project.id));
+    for (const keyword of JD_KEYWORDS) {
+      for (const id of keyword.projects) {
+        expect(known, `keyword "${keyword.id}" names unknown project "${id}"`).toContain(id);
+      }
+    }
+    expect(JD_KEYWORDS.some((keyword) => keyword.projects.includes('apograph'))).toBe(true);
+  });
+
   it('ranks every keyword in the table at most once', () => {
     const ids = JD_KEYWORDS.map((keyword) => keyword.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -106,9 +121,15 @@ describe('matchReason', () => {
 
   it('explains which keywords recommended a project', () => {
     const match = matchJobDescription(REACT_JD);
-    expect(matchReason(match.matched, { kind: 'project', id: 'crypto-terminal' })).toEqual(
+    expect(matchReason(match.matched, { kind: 'project', id: 'commerce-admin' })).toEqual(
       expect.arrayContaining(['React']),
     );
+    // The keyword table only names projects whose own stack line carries the keyword, so a React
+    // description reaches apograph-agents through TypeScript/Testing and never through React.
+    expect(matchReason(match.matched, { kind: 'project', id: 'apograph' })).toEqual(
+      expect.arrayContaining(['TypeScript', 'Testing (Vitest / Playwright)']),
+    );
+    expect(matchReason(match.matched, { kind: 'project', id: 'apograph' })).not.toContain('React');
   });
 
   it('returns nothing for an entity the description never mentions', () => {

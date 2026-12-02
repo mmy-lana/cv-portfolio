@@ -169,8 +169,9 @@
         </a>
       </div>
 
-      <!-- Three flagships, so the grid is deliberately 3-up at lg: no orphan card and no
-           stretched full-width card with an unreadable line length. -->
+      <!-- Three flagships — a CLI, a live application and a package — so the grid is deliberately
+           3-up at lg: no orphan card and no stretched full-width card with an unreadable line
+           length. -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         @for (project of visibleProjects; track project.id) {
           <app-project-card [project]="project" variant="feature" />
@@ -189,6 +190,9 @@
         {{ 'evidence.title' | translate }}
       </h2>
 
+      <!-- The strip breaks the flagship count down by kind (application, package, CLI) and then
+           counts the supporting applications, so no card ever reads "0": every figure here is a
+           category the shortlist actually populates. -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div
           class="rounded-xl border p-4"
@@ -209,7 +213,7 @@
             [class.text-slate-600]="!themeService.isDarkMode()"
             [class.text-slate-400]="themeService.isDarkMode()"
           >
-            {{ 'projects.flagship_title' | translate }}
+            {{ 'projects.application_title' | translate }}
           </p>
         </div>
         <div
@@ -246,14 +250,14 @@
             [class.text-slate-900]="!themeService.isDarkMode()"
             [class.text-white]="themeService.isDarkMode()"
           >
-            {{ counts.supportingApplications }}
+            {{ counts.flagshipClis }}
           </p>
           <p
             class="text-xs font-medium mt-1"
             [class.text-slate-600]="!themeService.isDarkMode()"
             [class.text-slate-400]="themeService.isDarkMode()"
           >
-            {{ 'projects.supporting_title' | translate }}
+            {{ 'projects.cli_title' | translate }}
           </p>
         </div>
         <div
@@ -268,14 +272,14 @@
             [class.text-slate-900]="!themeService.isDarkMode()"
             [class.text-white]="themeService.isDarkMode()"
           >
-            {{ counts.listedOnlyPackages }}
+            {{ counts.supportingApplications }}
           </p>
           <p
             class="text-xs font-medium mt-1"
             [class.text-slate-600]="!themeService.isDarkMode()"
             [class.text-slate-400]="themeService.isDarkMode()"
           >
-            {{ 'projects.listed_title' | translate }}
+            {{ 'projects.supporting_title' | translate }}
           </p>
         </div>
       </div>

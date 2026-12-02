@@ -1,7 +1,7 @@
 {
   "generatedFrom": {
-    "./src/assets/i18n/en.json": "20eb01833cff313db3228c63241d66c9df5bcd669be82d1a16f6f7a03fca87f6",
-    "./src/app/data/projects.ts": "0d5462cc0169c2e9047682a47babf1b29dcdf8137cca8a16c84f87f99f621537"
+    "./src/assets/i18n/en.json": "676569c09f6194da8d229380bc2fc6b81a0bcd4fbefd5a55fe9b66bef90ebbb0",
+    "./src/app/data/projects.ts": "19e6f988bbd58238cc90781b51359f748f343fe0889a5de342cc450fa1a6db1b"
   },
   "mode": "compact",
   "pages": 2

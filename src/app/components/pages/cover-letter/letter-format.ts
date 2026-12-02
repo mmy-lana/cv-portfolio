@@ -296,8 +296,10 @@ export function letterFileName(model: LetterModel, extension: 'txt' | 'md'): str
 }
 
 /**
- * Default project picks for a letter with no job description yet: the two flagship applications.
- * Without this the first visit shows a letter with no project evidence at all.
+ * Default project picks for a letter with no job description yet: the flagship applications, at most
+ * two. Without this the first visit shows a letter with no project evidence at all. The flagship
+ * package and the flagship CLI are deliberately not defaulted — a letter's project block opens on
+ * live applications, and the writer can switch to either of the other two from the picker.
  */
 export function defaultProjectIds(): string[] {
   return LETTER_PROJECTS.filter(

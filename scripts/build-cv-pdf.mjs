@@ -129,15 +129,15 @@ function measurement(project) {
  * their job next to the other two cards, where a reader can see the boundary being drawn. On paper
  * they would be a disclaimer paragraph and a third list competing for lines a two-page budget does
  * not have, so the PDF states the two tiers it can actually defend on a page and drops the rest.
- * `apograph-agents` and the disclosures are handled the same way: kept out of the compact artefact
- * by construction, and asserted to be gone rather than assumed to be.
+ * The supporting applications' disclosures are handled the same way: kept out of the compact
+ * artefact by construction, and asserted to be gone rather than assumed to be.
  */
 const TIERS = ['skills_tiers.professional', 'skills_tiers.portfolio'];
 
-/** The three flagships, in shortlist order: two applications and the package. */
+/** The three flagships, in shortlist order: the CLI, the live application and the package. */
 const FLAGSHIP = CV_PROJECTS.filter((project) => project.tier === 'flagship');
 
-/** Everything else, rolled up into one line in compact mode. `apograph-agents` is never listed. */
+/** Everything else, rolled up into one line in compact mode. */
 const OTHER = CV_PROJECTS.filter((project) => project.tier !== 'flagship');
 
 const PROJECTS_URL = 'www.mmylana.my.id/projects';
@@ -297,19 +297,27 @@ const education = `<section id="education">
 </section>`;
 
 /**
- * The one rolled-up line for everything that is not a flagship: "8 more entries — 7 supporting live
- * applications and 1 listed-only package — are listed at …".
+ * The one rolled-up line for everything that is not a flagship: "6 more entries — 6 supporting live
+ * applications — are listed at …".
  *
  * The playground URL is *not* an entry — it is the demo site of `@fetch-doctor`, already counted as
- * the flagship package — so it is deliberately absent from this sentence, and the two figures add
- * up to the entry count by construction (7 + 1 = 8).
+ * the flagship package — so it is deliberately absent from this sentence, and the entry count is
+ * exactly the sum of the sub-counts by construction (6 + 0 = 6).
+ *
+ * The listed-only clause is emitted only when that count is non-zero. It is zero today (the only
+ * listed entry, `apograph-agents`, is a flagship now), and "and 0 listed-only packages" is exactly
+ * the kind of claim this project refuses to print: the sentence is assembled from the shortlist, so
+ * re-adding a listed entry restores the clause instead of printing a stale one.
  */
 const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
+const listedClause =
+  PROJECT_COUNTS.listedOnlyEntries > 0
+    ? ` and ${plural(PROJECT_COUNTS.listedOnlyEntries, 'listed-only entry', 'listed-only entries')}`
+    : '';
 const MORE_ENTRIES_LINE =
   `${plural(OTHER.length, 'more entry', 'more entries')} — ` +
-  `${plural(PROJECT_COUNTS.supportingApplications, 'supporting live application', 'supporting live applications')} ` +
-  `and ${plural(PROJECT_COUNTS.listedOnlyPackages, 'listed-only package', 'listed-only packages')} — ` +
-  `are listed at ${PROJECTS_URL}.`;
+  `${plural(PROJECT_COUNTS.supportingApplications, 'supporting live application', 'supporting live applications')}` +
+  `${listedClause} — are listed at ${PROJECTS_URL}.`;
 
 /**
  * The published wording, spelled out independently of the `plural()` helper above. Asserting the
@@ -320,7 +328,7 @@ const MORE_ENTRIES_LINE =
  */
 const PUBLISHED_MORE_ENTRIES_LINE =
   `${OTHER.length} more entries — ${PROJECT_COUNTS.supportingApplications} supporting live applications ` +
-  `and ${PROJECT_COUNTS.listedOnlyPackages} listed-only package — are listed at ${PROJECTS_URL}.`;
+  `— are listed at ${PROJECTS_URL}.`;
 if (MORE_ENTRIES_LINE !== PUBLISHED_MORE_ENTRIES_LINE) {
   throw new Error(
     'the rolled-up project line no longer matches its published wording:\n' +
@@ -610,8 +618,8 @@ if (FULL) {
       locales.projects.items[project.id]?.summary ?? '',
     ]),
     PROJECTS_URL,
-    // The rolled-up line is asserted whole: its exact wording is a published claim (8 entries = 7
-    // supporting applications + 1 listed-only package, playground URL excluded), so drift must
+    // The rolled-up line is asserted whole: its exact wording is a published claim (6 entries = 6
+    // supporting applications, playground URL excluded, no listed-only entries left), so drift must
     // fail the build rather than ship.
     MORE_ENTRIES_LINE,
   );
@@ -693,8 +701,8 @@ try {
   }
 
   if (!FULL) {
-    // Exactly one disclosure survives: the fetch-doctor playground note. Nothing else, and
-    // apograph-agents is not part of the compact CV at all.
+    // Exactly one disclosure survives: the fetch-doctor playground note. The supporting
+    // applications' disclosures are web-only, so the compact CV must carry none of them.
     const notes = await page.evaluate(() =>
       Array.from(document.querySelectorAll('.note')).map((node) => node.textContent.trim()),
     );
@@ -707,8 +715,13 @@ try {
         `compact CV must keep exactly the fetch-doctor playground note, found ${notes.length}: ${JSON.stringify(notes)}`,
       );
     }
-    if (text.includes('apograph-agents')) {
-      throw new Error('compact CV must not list apograph-agents');
+    // The flagship CLI leads the project section, so it must be printed — the old rule excluded it.
+    if (!text.includes('apograph-agents')) {
+      throw new Error('compact CV must list the flagship CLI apograph-agents and does not');
+    }
+    // ...and the withdrawn unverified-claim disclosure must not have come back with it.
+    if (text.includes('could not be reproduced') || text.includes('75–85%')) {
+      throw new Error('compact CV still prints the withdrawn apograph fidelity disclosure');
     }
   }
 
