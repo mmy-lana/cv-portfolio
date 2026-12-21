@@ -33,6 +33,15 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
+      # The workflow is named "Portfolio Quality & Security CI" — this is the
+      # security step. Scoped to production dependencies on purpose: the
+      # dev-tree (Angular CLI, Playwright, Lighthouse) reports advisories that
+      # never ship to the browser bundle. `--audit-level high` fails the build
+      # on high/critical only; the current prod tree has low-severity findings
+      # only, so this gate is green today and will catch a high one.
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level high
+
       - name: Check Formatting
         run: npm run format:check
 
