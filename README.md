@@ -128,6 +128,24 @@ Every theme preset exposes cross-linked navigation to the **Flagship Project Cat
 
 ---
 
+## Known limitations
+
+- **Unknown paths return HTTP 200.** The SPA fallback serves the application shell for any
+  path, so a typo or a stale link shows the app rather than a 404. Deep links to real routes
+  (`/projects`, `/themes`, `/<theme>`) work correctly; only the _error_ response is missing.
+  This is a host/rewrite configuration issue, not a routing bug in the app.
+- **The CV PDF is regenerated on build.** `prebuild` runs `npm run cv:pdf -- --if-possible`,
+  so `npm run build` refreshes `src/assets/cv/CV_Muhammad_Maulana_Yusuf.pdf`. The generator is
+  content-deterministic but not byte-deterministic (the embedded `CreationDate`/`ModDate`
+  metadata changes). `npm run cv:check` compares _content_ freshness and is the gate that
+  matters; `cv:check` runs **before** the build in CI so a PR that edits the CV copy without
+  committing a regenerated artifact fails.
+- **Dev-tree advisories.** `npm install` reports advisories in the development toolchain
+  (Angular CLI, Playwright, Lighthouse). They do not ship to the browser bundle; CI audits
+  **production** dependencies only (`npm audit --omit=dev --audit-level high`).
+
+---
+
 ## Author & License
 
 Developed by **Muhammad Maulana Yusuf**
