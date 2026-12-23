@@ -20,9 +20,9 @@ export const themeResolver: ResolveFn<boolean> = (route: ActivatedRouteSnapshot)
 /** Per-route document metadata so each URL presents a unique title/description. */
 const routeMeta: Record<string, { title: string; description: string }> = {
   '': {
-    title: 'Muhammad Maulana Yusuf — Frontend Developer',
+    title: 'Muhammad Maulana Yusuf — Software Engineer',
     description:
-      'Frontend Developer building enterprise applications for Indonesian banking and government systems — Angular and React, with automated accessibility checks, test suites and CI gates.',
+      'Software Engineer building enterprise applications for Indonesian banking and government systems — Angular and React, with automated accessibility checks, test suites and CI gates.',
   },
   themes: {
     title: 'Theme gallery — Muhammad Maulana Yusuf',
