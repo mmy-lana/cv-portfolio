@@ -9,7 +9,7 @@
 
 > **Live Demo:** [https://www.mmylana.my.id](https://www.mmylana.my.id)
 
-An enterprise-grade developer portfolio built with **Modern Angular v21**, **Zoneless Signals**, **Tailwind CSS v4**, **WebGL Shaders**, and **Atomic Component Architecture**.
+A developer portfolio built with **Angular v21**, **Zoneless Signals**, **Tailwind CSS v4**, **WebGL shaders**, and an atomic component architecture.
 
 The site is **CV-first**: the homepage is the CV itself, and the nine interactive presentations are an optional gallery one click away.
 
